@@ -41,7 +41,7 @@ Issues and pull requests are welcome. Good places to start:
 
 If you change a page's content, bump its date in `src/config/content-dates.ts` so the sitemap's `lastmod` stays accurate.
 
-Open an issue first for anything larger so we can agree on the approach.
+Open an issue first for anything larger so we can agree on the approach. [CONTRIBUTING.md](CONTRIBUTING.md) covers picking an issue, running the site and opening a pull request.
 
 ## Support
 
