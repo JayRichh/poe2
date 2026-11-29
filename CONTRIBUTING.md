@@ -19,7 +19,7 @@ npm ci
 npm run dev        # http://localhost:3000
 ```
 
-No environment variables are needed to run the site or the tests.
+The pages, build and tests run without environment variables. `NEXT_PUBLIC_POE_CLIENT_ID` (`src/config/env.ts`) is only for sign-in, which is switched off (issue #1).
 
 ## Before you open a pull request
 
