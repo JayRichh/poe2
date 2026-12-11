@@ -3,7 +3,6 @@ import { type NextRequest, NextResponse } from "next/server";
 /* ─────────────────────────  CONFIG  ────────────────────────── */
 
 const RATE_LIMITS: Record<string, number> = {
-  "/api/revalidate/": 50,
   "/api/": 500,
   "/*": 2000,
 };
