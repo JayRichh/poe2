@@ -24,16 +24,19 @@ export function parseStatLine(line: string): { key: string; value: number | null
 }
 
 const DEFENCE_TYPES = ["armour", "evasion", "energy shield"];
-// #65: lines that name Armour or Energy Shield as the enemy's, such as Armour Break, are offence.
-const TARGETS_DEFENCE = /armour ?break|break.*armour|broken armour|against|ignore enemy/;
+// #65: a defence word that names the enemy's defence, such as Armour Break, is offence;
+// Armour Break taken by you stays defence.
+const TARGETS_DEFENCE = /armour ?break|break.*armour|broken armour|ignore enemy|damage against/;
+const TAKEN = /break\]? taken/;
 const OFFENSIVE = ["damage", "attack", "spell", "critical", "speed"];
 const DEFENSIVE = ["life", "mana", "resistance", "defence", "block"];
 
 export function statCategory(key: string): StatCategory {
   const text = key.toLowerCase();
   const has = (words: string[]) => words.some((word) => text.includes(word));
-  if (TARGETS_DEFENCE.test(text)) return "Offensive";
-  if (has(DEFENCE_TYPES)) return "Defensive";
+  if (has(DEFENCE_TYPES)) {
+    return TARGETS_DEFENCE.test(text) && !TAKEN.test(text) ? "Offensive" : "Defensive";
+  }
   if (has(OFFENSIVE)) return "Offensive";
   if (has(DEFENSIVE)) return "Defensive";
   return "Other";

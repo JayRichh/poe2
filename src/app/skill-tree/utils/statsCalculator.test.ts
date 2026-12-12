@@ -75,5 +75,7 @@ describe("calculateNodeStats (PD.26)", () => {
     expect(statCategory("[ArmourBreak|Break] #% increased [Armour|Armour]")).toBe("Offensive");
     expect(statCategory("#% increased Damage against Enemies with Energy Shield")).toBe("Offensive");
     expect(statCategory("#% increased Armour")).toBe("Defensive");
+    expect(statCategory("#% reduced [ArmourBreak|Armour Break] taken")).toBe("Defensive");
+    expect(statCategory("Defend with #% of [Armour] against [Critical|Critical Hits]")).toBe("Defensive");
   });
 });
