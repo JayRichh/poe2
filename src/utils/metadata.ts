@@ -21,7 +21,8 @@ export interface BaseMetadata {
   description: string;
   path: string;
   openGraph?: {
-    images?: string[];
+    /** A bare URL is published without a size; pass width and height only when they are the file's real size. */
+    images?: (string | { url: string; width: number; height: number })[];
     type?:
       | "website"
       | "article"
@@ -89,10 +90,9 @@ export async function generateDynamicMetadata(
         authors: data.openGraph.authors,
       }),
     ...(data.openGraph?.images && {
-      // No width/height: callers pass images of mixed sizes (square ascendancy art, a 512px icon),
-      // so a fixed 1200x630 label was wrong for most of them (issue #42).
+      // No fixed 1200x630 label: images differ in size, so each carries its own real size or none (#42).
       images: data.openGraph.images.map((image) => ({
-        url: image,
+        ...(typeof image === "string" ? { url: image } : image),
         alt: data.title,
       })),
     }),
@@ -110,7 +110,7 @@ export async function generateDynamicMetadata(
       title: data.title,
       description: data.description,
       ...(data.openGraph?.images && {
-        images: data.openGraph.images,
+        images: data.openGraph.images.map((image) => (typeof image === "string" ? image : image.url)),
       }),
     },
     robots: {
