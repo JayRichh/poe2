@@ -1,57 +1,23 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { DPSCalc } from "~/lib/calculations";
+import {
+  type CalculatorSetup,
+  decodeSetup,
+  defaultSettings,
+  defaultWeapon,
+  DPS_SHARE_PARAM,
+  encodeSetup,
+  type GlobalSettings,
+  normalizeSettings,
+  normalizeWeapon,
+  type WeaponInputs,
+} from "~/lib/calculations-state";
 
 import { useLocalStorage } from "./useLocalStorage";
 
-export interface WeaponInputs {
-  physicalMin: number;
-  physicalMax: number;
-  lightningMin: number;
-  lightningMax: number;
-  fireMin: number;
-  fireMax: number;
-  coldMin: number;
-  coldMax: number;
-  chaosMin: number;
-  chaosMax: number;
-}
-
-export interface GlobalSettings {
-  // Attack Settings
-  attackSpeed: number;
-  attackSpeedIncrease: number;
-  totalSkillProjectiles: number;
-  damageMultiplier: number;
-
-  // Critical Strike
-  critChance: number;
-  critDamage: number;
-  resPenetration: number;
-
-  // Damage Modifiers
-  bowDamage: number;
-  physicalDamageIncrease: number;
-  elementalDamageIncrease: number;
-  attackDamageIncrease: number;
-  projectileDamageIncrease: number;
-
-  // Support Gems
-  supportGems: {
-    martialTempo: boolean;
-    primalArmament: boolean;
-    lightningInfusion: boolean;
-    iceBite: boolean;
-  };
-
-  // Status Effects
-  shock: boolean;
-  shockMagnitude: number;
-  electrocution: boolean;
-  electrocutionDuration: number;
-  exposure: boolean;
-  exposureMagnitude: number;
-}
+export type { GlobalSettings, WeaponInputs } from "~/lib/calculations-state";
+export { defaultSettings, defaultWeapon } from "~/lib/calculations-state";
 
 export interface DPSState {
   weapon1: WeaponInputs;
@@ -60,193 +26,83 @@ export interface DPSState {
   results?: ReturnType<DPSCalc["getResults"]>;
 }
 
-const defaultWeapon: WeaponInputs = {
-  physicalMin: 0,
-  physicalMax: 0,
-  lightningMin: 0,
-  lightningMax: 0,
-  fireMin: 0,
-  fireMax: 0,
-  coldMin: 0,
-  coldMax: 0,
-  chaosMin: 0,
-  chaosMax: 0,
-};
-
-const defaultSettings: GlobalSettings = {
-  // Attack Settings
-  attackSpeed: 1.0,
-  attackSpeedIncrease: 0,
-  totalSkillProjectiles: 1,
-  damageMultiplier: 1.0,
-
-  // Critical Strike
-  critChance: 5,
-  critDamage: 150,
-  resPenetration: 0,
-
-  // Damage Modifiers
-  // bowDamage is applied to ALL weapons (no weapon-type gating yet), so a
-  // non-zero default silently inflated every comparison — start neutral.
-  bowDamage: 0,
-  physicalDamageIncrease: 0,
-  elementalDamageIncrease: 0,
-  attackDamageIncrease: 0,
-  projectileDamageIncrease: 0,
-
-  // Support Gems
-  supportGems: {
-    martialTempo: false,
-    primalArmament: false,
-    lightningInfusion: false,
-    iceBite: false,
-  },
-
-  // Status Effects — defaults must be valid on their slider's range/step or the
-  // displayed thumb value desyncs from the value the engine actually uses.
-  shock: false,
-  shockMagnitude: 20, // verified PoE2: shock = +20% increased damage taken
-  electrocution: false,
-  electrocutionDuration: 20,
-  exposure: false,
-  exposureMagnitude: 30, // valid within the 10-40 slider range
-};
-
 const deepClone = <T>(obj: T): T => JSON.parse(JSON.stringify(obj));
 
-const sanitizeNumber = (value: number): number => {
-  if (typeof value !== "number" || isNaN(value)) return 0;
-  return value;
-};
+const hasDamage = (w: WeaponInputs) =>
+  w.physicalMax + w.lightningMax + w.fireMax + w.coldMax + w.chaosMax > 0;
 
-const sanitizeWeapon = (weapon: WeaponInputs): WeaponInputs => ({
-  physicalMin: sanitizeNumber(weapon.physicalMin),
-  physicalMax: sanitizeNumber(weapon.physicalMax),
-  lightningMin: sanitizeNumber(weapon.lightningMin),
-  lightningMax: sanitizeNumber(weapon.lightningMax),
-  fireMin: sanitizeNumber(weapon.fireMin),
-  fireMax: sanitizeNumber(weapon.fireMax),
-  coldMin: sanitizeNumber(weapon.coldMin),
-  coldMax: sanitizeNumber(weapon.coldMax),
-  chaosMin: sanitizeNumber(weapon.chaosMin),
-  chaosMax: sanitizeNumber(weapon.chaosMax),
-});
+function compute(weapon1: WeaponInputs, weapon2: WeaponInputs, settings: GlobalSettings) {
+  const inputs: Record<string, number | boolean> = { ...settings };
+  for (const [n, w] of [
+    [1, weapon1],
+    [2, weapon2],
+  ] as const) {
+    for (const [key, value] of Object.entries(w)) {
+      // physicalMin -> weapon1PhysicalMin, isBow -> weapon1IsBow
+      inputs[`weapon${n}${key.charAt(0).toUpperCase()}${key.slice(1)}`] = value;
+    }
+  }
+  return new DPSCalc(inputs).getResults();
+}
 
-const sanitizeSettings = (settings: GlobalSettings): GlobalSettings => ({
-  ...settings,
-  attackSpeed: Math.max(0.1, sanitizeNumber(settings.attackSpeed)),
-  attackSpeedIncrease: sanitizeNumber(settings.attackSpeedIncrease),
-  totalSkillProjectiles: Math.max(1, sanitizeNumber(settings.totalSkillProjectiles)),
-  damageMultiplier: Math.max(0, sanitizeNumber(settings.damageMultiplier)),
-  critChance: Math.min(100, Math.max(0, sanitizeNumber(settings.critChance))),
-  critDamage: Math.max(100, sanitizeNumber(settings.critDamage)),
-  resPenetration: sanitizeNumber(settings.resPenetration),
-});
+/** Read a shared setup from the URL hash (`#s=<token>`). */
+function readSetupFromUrl(): CalculatorSetup | null {
+  const token = new URLSearchParams(window.location.hash.slice(1)).get(DPS_SHARE_PARAM);
+  return token ? decodeSetup(token) : null;
+}
 
 export function useDPSCalculator() {
   const [history, setHistory] = useLocalStorage<DPSState[]>("dps-calculator-history", []);
-  const [weapon1, setWeapon1] = useState<WeaponInputs>(sanitizeWeapon(defaultWeapon));
-  const [weapon2, setWeapon2] = useState<WeaponInputs>(sanitizeWeapon(defaultWeapon));
-  const [settings, setSettings] = useState<GlobalSettings>(sanitizeSettings(defaultSettings));
-  const [results, setResults] = useState<ReturnType<DPSCalc["getResults"]> | null>(null);
+  const [weapon1, setWeapon1] = useState<WeaponInputs>(defaultWeapon);
+  const [weapon2, setWeapon2] = useState<WeaponInputs>(defaultWeapon);
+  const [settings, setSettings] = useState<GlobalSettings>(defaultSettings);
+  const urlLoaded = useRef(false);
 
-  const calculateDPS = useCallback(() => {
-    const sanitizedWeapon1 = sanitizeWeapon(weapon1);
-    const sanitizedWeapon2 = sanitizeWeapon(weapon2);
-    const sanitizedSettings = sanitizeSettings(settings);
+  // Results are derived, so they exist from the first render (server and client).
+  const results = useMemo(() => compute(weapon1, weapon2, settings), [weapon1, weapon2, settings]);
+  const hasWeaponDamage = hasDamage(weapon1) || hasDamage(weapon2);
 
-    const calc = new DPSCalc({
-      // Weapon 1 per-type damage (min + max; engine averages them)
-      weapon1PhysicalMin: sanitizedWeapon1.physicalMin,
-      weapon1PhysicalMax: sanitizedWeapon1.physicalMax,
-      weapon1LightningMin: sanitizedWeapon1.lightningMin,
-      weapon1LightningMax: sanitizedWeapon1.lightningMax,
-      weapon1FireMin: sanitizedWeapon1.fireMin,
-      weapon1FireMax: sanitizedWeapon1.fireMax,
-      weapon1ColdMin: sanitizedWeapon1.coldMin,
-      weapon1ColdMax: sanitizedWeapon1.coldMax,
-      weapon1ChaosMin: sanitizedWeapon1.chaosMin,
-      weapon1ChaosMax: sanitizedWeapon1.chaosMax,
+  // Load a shared setup once on mount.
+  useEffect(() => {
+    const shared = readSetupFromUrl();
+    if (shared) {
+      setWeapon1(shared.weapon1);
+      setWeapon2(shared.weapon2);
+      setSettings(shared.settings);
+    }
+    urlLoaded.current = true;
+  }, []);
 
-      // Weapon 2 per-type damage (min + max; engine averages them)
-      weapon2PhysicalMin: sanitizedWeapon2.physicalMin,
-      weapon2PhysicalMax: sanitizedWeapon2.physicalMax,
-      weapon2LightningMin: sanitizedWeapon2.lightningMin,
-      weapon2LightningMax: sanitizedWeapon2.lightningMax,
-      weapon2FireMin: sanitizedWeapon2.fireMin,
-      weapon2FireMax: sanitizedWeapon2.fireMax,
-      weapon2ColdMin: sanitizedWeapon2.coldMin,
-      weapon2ColdMax: sanitizedWeapon2.coldMax,
-      weapon2ChaosMin: sanitizedWeapon2.chaosMin,
-      weapon2ChaosMax: sanitizedWeapon2.chaosMax,
+  // Keep the URL in step with the inputs so the address bar is always a share link.
+  useEffect(() => {
+    if (!urlLoaded.current) return;
+    const timer = setTimeout(() => {
+      const token = encodeSetup({ weapon1, weapon2, settings });
+      const url = new URL(window.location.href);
+      url.hash = token ? `${DPS_SHARE_PARAM}=${token}` : "";
+      window.history.replaceState(window.history.state, "", url.toString());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [weapon1, weapon2, settings]);
 
-      // Attack settings
-      attackSpeed: sanitizedSettings.attackSpeed,
-      attackSpeedIncrease: sanitizedSettings.attackSpeedIncrease,
-      totalSkillProjectiles: sanitizedSettings.totalSkillProjectiles,
-
-      // Global "more" damage multiplier (raw factor: 1.0x = no-op)
-      damageMultiplier: sanitizedSettings.damageMultiplier,
-
-      // Critical strike
-      critChance: sanitizedSettings.critChance,
-      critDamage: sanitizedSettings.critDamage,
-
-      // Resistance penetration
-      resPenetration: sanitizedSettings.resPenetration,
-
-      // Increased-damage buckets (additive)
-      bowDamage: sanitizedSettings.bowDamage,
-      physicalDamageIncrease: sanitizedSettings.physicalDamageIncrease,
-      elementalDamageIncrease: sanitizedSettings.elementalDamageIncrease,
-      attackDamageIncrease: sanitizedSettings.attackDamageIncrease,
-      projectileDamageIncrease: sanitizedSettings.projectileDamageIncrease,
-
-      // Status effects
-      shock: sanitizedSettings.shock,
-      shockMagnitude: sanitizedSettings.shockMagnitude,
-      electrocution: sanitizedSettings.electrocution,
-      electrocutionDuration: sanitizedSettings.electrocutionDuration,
-      exposure: sanitizedSettings.exposure,
-      exposureMagnitude: sanitizedSettings.exposureMagnitude,
-
-      // Support gems ("more" damage)
-      lightningInfusion: sanitizedSettings.supportGems.lightningInfusion,
-      primalArmament: sanitizedSettings.supportGems.primalArmament,
-      iceBite: sanitizedSettings.supportGems.iceBite,
-      martialTempo: sanitizedSettings.supportGems.martialTempo,
-    });
-
-    const newResults = calc.getResults();
-    setResults(newResults);
-
-    if (!Number.isNaN(newResults.dpsIncrease) && Math.abs(newResults.dpsIncrease) > 0.001) {
+  // Record meaningful comparisons in history (debounced so slider drags make one entry).
+  useEffect(() => {
+    if (Number.isNaN(results.dpsIncrease) || Math.abs(results.dpsIncrease) <= 0.001) return;
+    const timer = setTimeout(() => {
       setHistory((prev: DPSState[]) => {
-        const newState: DPSState = {
-          weapon1: deepClone(sanitizedWeapon1),
-          weapon2: deepClone(sanitizedWeapon2),
-          settings: deepClone(sanitizedSettings),
-          results: deepClone(newResults),
-        };
-
         const lastEntry = prev[prev.length - 1];
         if (
           lastEntry?.results &&
-          Math.abs(lastEntry.results.dpsIncrease - newResults.dpsIncrease) < 0.001
+          Math.abs(lastEntry.results.dpsIncrease - results.dpsIncrease) < 0.001
         ) {
           return prev;
         }
-
-        const newHistory = [...prev, newState];
-        return newHistory.slice(-10);
+        const newState: DPSState = deepClone({ weapon1, weapon2, settings, results });
+        return [...prev, newState].slice(-10);
       });
-    }
-  }, [weapon1, weapon2, settings, setHistory]);
-
-  useEffect(() => {
-    const timer = setTimeout(calculateDPS, 100);
+    }, 500);
     return () => clearTimeout(timer);
-  }, [calculateDPS]);
+  }, [results, weapon1, weapon2, settings, setHistory]);
 
   const getDamageTypePercentages = useCallback(
     (weaponResults: {
@@ -256,28 +112,21 @@ export function useDPSCalculator() {
       finalColdDamage: number;
       finalChaosDamage: number;
     }) => {
-      const total =
-        sanitizeNumber(weaponResults.finalPhysicalDamage) +
-        sanitizeNumber(weaponResults.finalLightningDamage) +
-        sanitizeNumber(weaponResults.finalFireDamage) +
-        sanitizeNumber(weaponResults.finalColdDamage) +
-        sanitizeNumber(weaponResults.finalChaosDamage);
-
-      if (total === 0)
-        return {
-          physical: 0,
-          lightning: 0,
-          fire: 0,
-          cold: 0,
-          chaos: 0,
-        };
-
+      const values = {
+        physical: weaponResults.finalPhysicalDamage || 0,
+        lightning: weaponResults.finalLightningDamage || 0,
+        fire: weaponResults.finalFireDamage || 0,
+        cold: weaponResults.finalColdDamage || 0,
+        chaos: weaponResults.finalChaosDamage || 0,
+      };
+      const total = Object.values(values).reduce((s, v) => s + v, 0);
+      if (total === 0) return { physical: 0, lightning: 0, fire: 0, cold: 0, chaos: 0 };
       return {
-        physical: (sanitizeNumber(weaponResults.finalPhysicalDamage) / total) * 100,
-        lightning: (sanitizeNumber(weaponResults.finalLightningDamage) / total) * 100,
-        fire: (sanitizeNumber(weaponResults.finalFireDamage) / total) * 100,
-        cold: (sanitizeNumber(weaponResults.finalColdDamage) / total) * 100,
-        chaos: (sanitizeNumber(weaponResults.finalChaosDamage) / total) * 100,
+        physical: (values.physical / total) * 100,
+        lightning: (values.lightning / total) * 100,
+        fire: (values.fire / total) * 100,
+        cold: (values.cold / total) * 100,
+        chaos: (values.chaos / total) * 100,
       };
     },
     []
@@ -288,10 +137,13 @@ export function useDPSCalculator() {
     weapon2,
     settings,
     results,
+    hasWeaponDamage,
     history,
-    setWeapon1: (w: WeaponInputs) => setWeapon1(sanitizeWeapon(w)),
-    setWeapon2: (w: WeaponInputs) => setWeapon2(sanitizeWeapon(w)),
-    setSettings: (s: GlobalSettings) => setSettings(sanitizeSettings(s)),
+    // Inputs from panels, test cases and old saved state all pass through the normalisers.
+    setWeapon1: (w: Partial<WeaponInputs>) => setWeapon1(normalizeWeapon(w)),
+    setWeapon2: (w: Partial<WeaponInputs>) => setWeapon2(normalizeWeapon(w)),
+    setSettings: (s: Partial<GlobalSettings> | Record<string, unknown>) =>
+      setSettings(normalizeSettings(s)),
     getDamageTypePercentages,
   };
 }

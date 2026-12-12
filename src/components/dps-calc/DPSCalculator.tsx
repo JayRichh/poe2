@@ -2,10 +2,12 @@
 
 import dynamic from "next/dynamic";
 
-import { useDPSCalculator } from "~/hooks/useDPSCalculator";
+import { defaultSettings, defaultWeapon, useDPSCalculator } from "~/hooks/useDPSCalculator";
 import type { GlobalSettings, WeaponInputs } from "~/hooks/useDPSCalculator";
 
 import { TEST_CASES } from "~/lib/test-cases";
+
+import { formatDiff, formatDps, ResultsPanel } from "./ResultsPanel";
 
 const DPSCalculatorHeader = dynamic(
   () => import("./DPSCalculatorHeader").then((mod) => mod.DPSCalculatorHeader),
@@ -25,44 +27,29 @@ const HistoryPanel = dynamic(() => import("./HistoryPanel").then((mod) => mod.Hi
   loading: () => <div className="h-48 bg-primary/5 animate-pulse rounded-lg" />,
 });
 
-const ResultsPanel = dynamic(() => import("./ResultsPanel").then((mod) => mod.ResultsPanel), {
-  loading: () => <div className="h-32 bg-primary/5 animate-pulse rounded-lg" />,
-});
-
 const WeaponPanel = dynamic(() => import("./WeaponPanel").then((mod) => mod.WeaponPanel), {
   loading: () => <div className="h-64 bg-primary/5 animate-pulse rounded-lg" />,
 });
 
-// Ensure numeric values are valid
-const sanitizeNumber = (value: number | undefined): number => {
-  if (typeof value !== "number" || isNaN(value)) return 0;
-  return value;
-};
-
-// Type-safe sanitize functions
+// Keep only numbers and booleans from panel updates (isBow is a boolean).
 const sanitizeWeaponUpdates = (updates: Partial<WeaponInputs>): Partial<WeaponInputs> => {
-  const result: Partial<WeaponInputs> = {};
+  const result: Record<string, number | boolean> = {};
   for (const [key, value] of Object.entries(updates)) {
-    if (typeof value === "number" && !isNaN(value)) {
-      result[key as keyof WeaponInputs] = value;
+    if (typeof value === "boolean" || (typeof value === "number" && !isNaN(value))) {
+      result[key] = value;
     }
   }
-  return result;
+  return result as Partial<WeaponInputs>;
 };
 
 const sanitizeSettingsUpdates = (updates: Partial<GlobalSettings>): Partial<GlobalSettings> => {
-  const result: Partial<GlobalSettings> = {};
-  // The nested supportGems object would be dropped by the scalar loop below,
-  // so toggling a support gem never reached state — pass it through first.
-  if (updates.supportGems && typeof updates.supportGems === "object") {
-    result.supportGems = updates.supportGems;
-  }
+  const result: Record<string, number | boolean> = {};
   for (const [key, value] of Object.entries(updates)) {
     if (typeof value === "boolean" || (typeof value === "number" && !isNaN(value))) {
-      (result as any)[key] = value;
+      result[key] = value;
     }
   }
-  return result;
+  return result as Partial<GlobalSettings>;
 };
 
 export function DPSCalculator() {
@@ -71,6 +58,7 @@ export function DPSCalculator() {
     weapon2,
     settings,
     results,
+    hasWeaponDamage,
     history,
     setWeapon1,
     setWeapon2,
@@ -78,7 +66,6 @@ export function DPSCalculator() {
     getDamageTypePercentages,
   } = useDPSCalculator();
 
-  // Handle loading test cases
   const handleLoadTestCase = (testCase: string) => {
     if (testCase in TEST_CASES) {
       const config = TEST_CASES[testCase as keyof typeof TEST_CASES];
@@ -88,48 +75,10 @@ export function DPSCalculator() {
     }
   };
 
-  // Handle resetting calculator
   const handleReset = () => {
-    const emptyWeapon: WeaponInputs = {
-      physicalMin: 0,
-      physicalMax: 0,
-      lightningMin: 0,
-      lightningMax: 0,
-      fireMin: 0,
-      fireMax: 0,
-      coldMin: 0,
-      coldMax: 0,
-      chaosMin: 0,
-      chaosMax: 0,
-    };
-    setWeapon1({ ...emptyWeapon });
-    setWeapon2({ ...emptyWeapon });
-    setSettings({
-      attackSpeed: 1.0,
-      attackSpeedIncrease: 0,
-      totalSkillProjectiles: 1,
-      damageMultiplier: 1.0,
-      critChance: 5,
-      critDamage: 150,
-      resPenetration: 0,
-      bowDamage: 0,
-      physicalDamageIncrease: 0,
-      elementalDamageIncrease: 0,
-      attackDamageIncrease: 0,
-      projectileDamageIncrease: 0,
-      supportGems: {
-        martialTempo: false,
-        primalArmament: false,
-        lightningInfusion: false,
-        iceBite: false,
-      },
-      shock: false,
-      shockMagnitude: 0,
-      electrocution: false,
-      electrocutionDuration: 0,
-      exposure: false,
-      exposureMagnitude: 0,
-    });
+    setWeapon1(defaultWeapon);
+    setWeapon2(defaultWeapon);
+    setSettings(defaultSettings);
   };
 
   const handleWeapon1Change = (updates: Partial<WeaponInputs>) => {
@@ -153,66 +102,72 @@ export function DPSCalculator() {
     }
   };
 
+  const percentagesFor = (weapon: 1 | 2) => {
+    const s = weapon === 2 ? "2" : "";
+    return getDamageTypePercentages({
+      finalPhysicalDamage: results[`finalPhysicalDamage${s}`],
+      finalLightningDamage: results[`finalLightningDamage${s}`],
+      finalFireDamage: results[`finalFireDamage${s}`],
+      finalColdDamage: results[`finalColdDamage${s}`],
+      finalChaosDamage: results[`finalChaosDamage${s}`],
+    });
+  };
+
   return (
-    <div className="min-h-screen">
-      <div className="mx-auto space-y-6">
-        {/* Header with Controls */}
-        <DPSCalculatorHeader onLoadTestCase={handleLoadTestCase} onReset={handleReset} />
+    <div className="space-y-6">
+      <DPSCalculatorHeader onLoadTestCase={handleLoadTestCase} onReset={handleReset} />
 
-        {/* Main Content */}
-        <div className="grid grid-cols-1 xl:grid-cols-[1fr_300px] gap-6">
-          {/* Left Column - Calculator */}
-          <div className="space-y-6">
-            {/* Weapons Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {/* Weapon 1 */}
-              <WeaponPanel
-                weapon={weapon1}
-                onChange={handleWeapon1Change}
-                label="Weapon 1"
-                percentages={
-                  results
-                    ? getDamageTypePercentages({
-                        finalPhysicalDamage: sanitizeNumber(results.finalPhysicalDamage),
-                        finalLightningDamage: sanitizeNumber(results.finalLightningDamage),
-                        finalFireDamage: sanitizeNumber(results.finalFireDamage),
-                        finalColdDamage: sanitizeNumber(results.finalColdDamage),
-                        finalChaosDamage: sanitizeNumber(results.finalChaosDamage),
-                      })
-                    : null
-                }
-              />
+      {/* Phone and tablet: a compact summary that stays in view under the site header. It sits
+          at the top because the AdSense anchor ad takes the bottom of the screen. */}
+      <div
+        className="sticky top-12 sm:top-16 z-30 -mx-4 sm:-mx-6 lg:-mx-8 border-y border-border/60 bg-background/95 px-4 sm:px-6 lg:px-8 py-2 backdrop-blur-md xl:hidden"
+        aria-hidden="true"
+      >
+        {/* Right padding keeps the figures clear of the site's fixed BETA ribbon. */}
+        <div className="flex items-baseline gap-3 pr-32 text-sm tabular-nums">
+          <span
+            className={`shrink-0 text-base font-semibold ${
+              !hasWeaponDamage ? "text-foreground-secondary" : results.dpsIncrease >= 0 ? "text-success" : "text-error"
+            }`}
+          >
+            {hasWeaponDamage ? formatDiff(results.dpsIncrease) : "Add weapon damage"}
+          </span>
+          {hasWeaponDamage && (
+            <span className="min-w-0 truncate">
+              {formatDps(results.totalDpsWeapon1)}
+              <span className="text-foreground-secondary"> vs </span>
+              {formatDps(results.totalDpsWeapon2)}
+              <span className="text-foreground-secondary"> DPS</span>
+            </span>
+          )}
+        </div>
+      </div>
 
-              {/* Weapon 2 */}
-              <WeaponPanel
-                weapon={weapon2}
-                onChange={handleWeapon2Change}
-                label="Weapon 2"
-                percentages={
-                  results
-                    ? getDamageTypePercentages({
-                        finalPhysicalDamage: sanitizeNumber(results.finalPhysicalDamage2),
-                        finalLightningDamage: sanitizeNumber(results.finalLightningDamage2),
-                        finalFireDamage: sanitizeNumber(results.finalFireDamage2),
-                        finalColdDamage: sanitizeNumber(results.finalColdDamage2),
-                        finalChaosDamage: sanitizeNumber(results.finalChaosDamage2),
-                      })
-                    : null
-                }
-              />
-            </div>
-
-            {/* Global Settings */}
-            <GlobalSettingsPanel settings={settings} onChange={handleSettingsChange} />
-
-            {/* Results Panel */}
-            {results && <ResultsPanel results={results} />}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
+        {/* Inputs */}
+        <div className="min-w-0 space-y-6">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <WeaponPanel
+              weapon={weapon1}
+              onChange={handleWeapon1Change}
+              label="Weapon 1"
+              percentages={percentagesFor(1)}
+            />
+            <WeaponPanel
+              weapon={weapon2}
+              onChange={handleWeapon2Change}
+              label="Weapon 2"
+              percentages={percentagesFor(2)}
+            />
           </div>
 
-          {/* Right Column - History */}
-          <div className="xl:border-l xl:border-border/60 xl:pl-6">
-            <HistoryPanel history={history} />
-          </div>
+          <GlobalSettingsPanel settings={settings} onChange={handleSettingsChange} />
+        </div>
+
+        {/* Results beside the inputs on wide screens; after them on narrow ones. */}
+        <div className="min-w-0 space-y-6 xl:sticky xl:top-20 xl:self-start">
+          <ResultsPanel results={results} hasWeaponDamage={hasWeaponDamage} />
+          <HistoryPanel history={history} />
         </div>
       </div>
     </div>

@@ -1,12 +1,12 @@
 "use client";
 
-import { RotateCcw, Save, Share2 } from "lucide-react";
+import { Check, RotateCcw, Share2 } from "lucide-react";
+
+import { useState } from "react";
 
 import { Button } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
 import { Select } from "~/components/ui/Select";
-import { Text } from "~/components/ui/Text";
-import { Tooltip } from "~/components/ui/Tooltip";
 
 const TEST_CASES = [
   { value: "noob", label: "Early Game (1-20): Physical vs Lightning Split" },
@@ -23,66 +23,54 @@ interface DPSCalculatorHeaderProps {
 }
 
 export function DPSCalculatorHeader({ onLoadTestCase, onReset }: DPSCalculatorHeaderProps) {
+  const [copied, setCopied] = useState<"idle" | "copied" | "failed">("idle");
+
+  // The address bar always holds the current setup (see useDPSCalculator), so sharing is a copy.
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied("copied");
+    } catch {
+      setCopied("failed");
+    }
+    setTimeout(() => setCopied("idle"), 2500);
+  };
+
   return (
-    <Card className="mb-6">
-      <div className="px-4 py-3 border-b border-border/60">
-        <div className="flex items-center justify-between">
-          <Text className="text-lg font-semibold tracking-tight">Calculator Controls</Text>
-          <div className="flex items-center gap-2">
-            <Tooltip content="Coming soon">
-              <Button variant="outline" size="sm" disabled>
-                <Share2 className="h-4 w-4 mr-2" />
-                Share
-              </Button>
-            </Tooltip>
-            <Tooltip content="Coming soon">
-              <Button variant="outline" size="sm" disabled>
-                <Save className="h-4 w-4 mr-2" />
-                Save
-              </Button>
-            </Tooltip>
-          </div>
+    <Card>
+      <div className="flex flex-wrap items-center gap-3 p-4">
+        <div className="w-full sm:w-72">
+          <span className="sr-only" id="test-case-label">
+            Load an example comparison
+          </span>
+          <Select
+            value=""
+            onChange={(value) => onLoadTestCase(value)}
+            options={[
+              { value: "", label: "Load an example comparison..." },
+              ...TEST_CASES.map((tc) => ({ value: tc.value, label: tc.label })),
+            ]}
+            className="w-full"
+            aria-labelledby="test-case-label"
+          />
         </div>
-      </div>
 
-      <div className="p-4">
-        <div className="flex flex-wrap items-center gap-4">
-          {/* Test Cases */}
-          <div className="w-64">
-            <span className="sr-only" id="test-case-label">
-              Load test case
-            </span>
-            <Select
-              value=""
-              onChange={(value) => onLoadTestCase(value)}
-              options={[
-                { value: "", label: "Load Weapon Comparison..." },
-                ...TEST_CASES.map((tc) => ({ value: tc.value, label: tc.label })),
-              ]}
-              className="w-full"
-              aria-labelledby="test-case-label"
-            />
-          </div>
+        <Button variant="outline" size="md" onClick={onReset} className="flex items-center gap-2">
+          <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          Reset all
+        </Button>
 
-          {/* Reset Button */}
-          <Button variant="outline" size="md" onClick={onReset} className="flex items-center gap-2">
-            <RotateCcw className="h-4 w-4" />
-            Reset All
-          </Button>
-
-          {/* Status Badges */}
-          <div className="flex flex-wrap items-center gap-2 ml-auto">
-            <span className="px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full">
-              Manual Mode
-            </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full">
-              <span>Import from Game</span>
-              <span className="px-1.5 py-0.5 text-[10px] font-medium bg-primary text-primary-foreground rounded-full">
-                Soon
-              </span>
-            </span>
-          </div>
-        </div>
+        <Button variant="outline" size="md" onClick={handleShare} className="flex items-center gap-2">
+          {copied === "copied" ? (
+            <Check className="h-4 w-4" aria-hidden="true" />
+          ) : (
+            <Share2 className="h-4 w-4" aria-hidden="true" />
+          )}
+          {copied === "copied" ? "Link copied" : "Copy share link"}
+        </Button>
+        <span className="text-xs text-foreground-secondary" aria-live="polite">
+          {copied === "failed" ? "Copy failed. The address bar holds the share link." : ""}
+        </span>
       </div>
     </Card>
   );

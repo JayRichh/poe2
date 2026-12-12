@@ -4,9 +4,12 @@ import { DPSCalculator } from "~/components/dps-calc/DPSCalculator";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 
+import { FORMULA_GAME_VERSION } from "~/lib/calculations";
+
 export default function DPSCalcPage() {
   return (
-    <Container className="py-6 md:py-8 min-w-[80vw]">
+    <Container className="pt-6 md:pt-8 pb-32 sm:pb-32 lg:pb-32 min-w-[80vw]">
+      {/* pb-32 keeps the last results clear of the AdSense anchor ad at the bottom of the screen. */}
       <div className="space-y-8">
         {/* Header */}
         <div>
@@ -19,17 +22,9 @@ export default function DPSCalcPage() {
               types. Input weapon stats and modifiers to see the total DPS and percentage increase
               between weapons.
             </Text>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full">
-                Manual Mode
-              </span>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full">
-                <span>Live Data Import</span>
-                <span className="px-1.5 py-0.5 text-[10px] font-medium bg-primary text-primary-foreground rounded-full">
-                  Soon
-                </span>
-              </span>
-            </div>
+            <Text className="text-sm text-foreground-secondary">
+              Formulas checked against Path of Exile 2 version {FORMULA_GAME_VERSION}.
+            </Text>
           </div>
         </div>
 

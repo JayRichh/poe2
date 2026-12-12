@@ -2,161 +2,124 @@
 
 import { Card } from "~/components/ui/Card";
 import { Text } from "~/components/ui/Text";
-import { Tooltip } from "~/components/ui/Tooltip";
 
 import type { DPSCalc } from "~/lib/calculations";
 
+type Results = ReturnType<DPSCalc["getResults"]>;
+
 interface ResultsPanelProps {
-  results: ReturnType<DPSCalc["getResults"]>;
+  results: Results;
+  hasWeaponDamage: boolean;
 }
 
-interface DamageTypeBar {
-  type: "Physical" | "Lightning" | "Fire" | "Cold" | "Chaos";
-  value: number;
-  total: number;
-}
+const TYPES = [
+  { label: "Physical", key: "Physical", className: "bg-damage-physical" },
+  { label: "Fire", key: "Fire", className: "bg-damage-fire" },
+  { label: "Cold", key: "Cold", className: "bg-damage-cold" },
+  { label: "Lightning", key: "Lightning", className: "bg-damage-lightning" },
+  { label: "Chaos", key: "Chaos", className: "bg-damage-chaos" },
+] as const;
 
-// Ensure numeric values are valid
-const sanitizeNumber = (value: number | undefined): number => {
-  if (typeof value !== "number" || isNaN(value)) return 0;
-  return value;
+const safe = (value: number | undefined): number =>
+  typeof value === "number" && Number.isFinite(value) ? value : 0;
+
+export const formatDps = (value: number): string => {
+  const n = safe(value);
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
+  if (n >= 10_000) return `${(n / 1_000).toFixed(1)}K`;
+  return Math.round(n).toLocaleString("en-US");
 };
 
-export function ResultsPanel({ results }: ResultsPanelProps) {
-  const formatNumber = (num: number): string => {
-    const sanitized = sanitizeNumber(num);
-    if (sanitized >= 1_000_000) {
-      return `${(sanitized / 1_000_000).toFixed(2)}M`;
-    }
-    if (sanitized >= 1_000) {
-      return `${(sanitized / 1_000).toFixed(1)}K`;
-    }
-    return Math.round(sanitized).toLocaleString();
-  };
+export const formatDiff = (dpsIncrease: number): string => {
+  const d = safe(dpsIncrease);
+  return `${d >= 0 ? "+" : ""}${(d * 100).toFixed(1)}%`;
+};
 
-  const getDamageTypeColor = (type: string): string => {
-    switch (type.toLowerCase()) {
-      case "physical":
-        return "bg-damage-physical";
-      case "lightning":
-        return "bg-damage-lightning";
-      case "fire":
-        return "bg-damage-fire";
-      case "cold":
-        return "bg-damage-cold";
-      case "chaos":
-        return "bg-damage-chaos";
-      default:
-        return "bg-foreground/20";
-    }
-  };
+function WeaponBreakdown({ results, weapon }: { results: Results; weapon: 1 | 2 }) {
+  const suffix = weapon === 2 ? "2" : "";
+  const total = safe(weapon === 1 ? results.totalDpsWeapon1 : results.totalDpsWeapon2);
+  const rows = TYPES.map((t) => ({
+    ...t,
+    value: safe(results[`final${t.key}Damage${suffix}` as keyof Results] as number),
+  })).filter((r) => r.value > 0);
 
-  const renderDamageBar = (bars: DamageTypeBar[]) => (
-    <div className="flex gap-0.5 h-2">
-      {bars.map(({ type, value, total }) => {
-        const sanitizedValue = sanitizeNumber(value);
-        const sanitizedTotal = sanitizeNumber(total);
-        const percentage = sanitizedTotal > 0 ? (sanitizedValue / sanitizedTotal) * 100 : 0;
-        if (percentage < 0.5) return null;
-        return (
-          <Tooltip
-            key={type}
-            content={`${type}: ${formatNumber(sanitizedValue)} (${percentage.toFixed(1)}%)`}
-          >
-            <div
-              className={`h-full ${getDamageTypeColor(type)} rounded-full transition-all duration-200`}
-              style={{ width: `${percentage}%` }}
-            />
-          </Tooltip>
-        );
-      })}
+  return (
+    <div className="min-w-0 space-y-3">
+      <div className="flex items-baseline justify-between gap-2">
+        <Text as="h3" className="text-sm font-medium text-foreground-secondary">
+          Weapon {weapon}
+        </Text>
+        <Text className="text-xl font-semibold tabular-nums tracking-tight">
+          {formatDps(total)} <span className="text-sm font-normal text-foreground-secondary">DPS</span>
+        </Text>
+      </div>
+      {rows.length > 0 && (
+        <ul className="space-y-1.5">
+          {rows.map((r) => {
+            const pct = total > 0 ? (r.value / total) * 100 : 0;
+            return (
+              <li key={r.key} className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-2 text-xs">
+                <span className="text-foreground-secondary">{r.label}</span>
+                <span className="h-1.5 overflow-hidden rounded-full bg-background-secondary" aria-hidden="true">
+                  <span className={`block h-full rounded-full ${r.className}`} style={{ width: `${pct}%` }} />
+                </span>
+                <span className="tabular-nums text-right">
+                  {formatDps(r.value)} <span className="text-foreground-secondary">({pct.toFixed(0)}%)</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
+}
 
-  // Sanitize all damage values
-  const weapon1Total = sanitizeNumber(results.totalDpsWeapon1);
-  const weapon2Total = sanitizeNumber(results.totalDpsWeapon2);
-  const dpsIncrease = sanitizeNumber(results.dpsIncrease);
-
-  const weapon1Bars: DamageTypeBar[] = [
-    { type: "Physical", value: sanitizeNumber(results.finalPhysicalDamage), total: weapon1Total },
-    { type: "Lightning", value: sanitizeNumber(results.finalLightningDamage), total: weapon1Total },
-    { type: "Fire", value: sanitizeNumber(results.finalFireDamage), total: weapon1Total },
-    { type: "Cold", value: sanitizeNumber(results.finalColdDamage), total: weapon1Total },
-    { type: "Chaos", value: sanitizeNumber(results.finalChaosDamage), total: weapon1Total },
-  ];
-
-  const weapon2Bars: DamageTypeBar[] = [
-    { type: "Physical", value: sanitizeNumber(results.finalPhysicalDamage2), total: weapon2Total },
-    {
-      type: "Lightning",
-      value: sanitizeNumber(results.finalLightningDamage2),
-      total: weapon2Total,
-    },
-    { type: "Fire", value: sanitizeNumber(results.finalFireDamage2), total: weapon2Total },
-    { type: "Cold", value: sanitizeNumber(results.finalColdDamage2), total: weapon2Total },
-    { type: "Chaos", value: sanitizeNumber(results.finalChaosDamage2), total: weapon2Total },
-  ];
+export function ResultsPanel({ results, hasWeaponDamage }: ResultsPanelProps) {
+  const dpsIncrease = safe(results.dpsIncrease);
+  const w2 = safe(results.totalDpsWeapon2);
+  const verdict =
+    !hasWeaponDamage
+      ? "Enter weapon damage to compare."
+      : safe(results.totalDpsWeapon1) <= 0
+        ? w2 > 0
+          ? "Only weapon 2 has damage."
+          : "Equal performance"
+        : dpsIncrease > 0
+          ? "Weapon 2 deals more damage"
+          : dpsIncrease < 0
+            ? "Weapon 1 deals more damage"
+            : "Equal performance";
 
   return (
     <Card className="overflow-hidden">
       <div className="px-4 py-3 border-b border-border/60">
-        <Text className="text-lg font-semibold tracking-tight">Results</Text>
+        <Text as="h2" className="text-lg font-semibold tracking-tight">
+          Results
+        </Text>
       </div>
 
-      <div className="p-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* DPS Comparison */}
-          <div className="space-y-2">
-            <Text className="text-sm font-medium text-foreground-secondary">Weapon Comparison</Text>
-            <div className="space-y-2">
-              <div className="flex items-baseline gap-2">
-                <Text
-                  className={`text-2xl font-bold tabular-nums tracking-tight ${dpsIncrease >= 0 ? "text-success" : "text-error"}`}
-                >
-                  {dpsIncrease >= 0 ? "+" : ""}
-                  {(dpsIncrease * 100).toFixed(1)}%
-                </Text>
-                <Text className="text-sm text-foreground-secondary">DPS Difference</Text>
-              </div>
-              <div className="text-sm text-foreground-secondary">
-                {dpsIncrease > 0
-                  ? "Weapon 2 performs better"
-                  : dpsIncrease < 0
-                    ? "Weapon 1 performs better"
-                    : "Equal performance"}
-              </div>
-            </div>
-          </div>
-
-          {/* Weapon 1 Breakdown */}
-          <div className="space-y-3">
-            <Text className="text-sm font-medium text-foreground-secondary">Weapon 1 Output</Text>
-            <div className="space-y-2">
-              <div className="flex items-baseline justify-between">
-                <Text className="text-sm font-medium">Total DPS</Text>
-                <Text className="text-lg font-semibold tabular-nums tracking-tight">
-                  {formatNumber(weapon1Total)}
-                </Text>
-              </div>
-              {renderDamageBar(weapon1Bars)}
-            </div>
-          </div>
-
-          {/* Weapon 2 Breakdown */}
-          <div className="space-y-3">
-            <Text className="text-sm font-medium text-foreground-secondary">Weapon 2 Output</Text>
-            <div className="space-y-2">
-              <div className="flex items-baseline justify-between">
-                <Text className="text-sm font-medium">Total DPS</Text>
-                <Text className="text-lg font-semibold tabular-nums tracking-tight">
-                  {formatNumber(weapon2Total)}
-                </Text>
-              </div>
-              {renderDamageBar(weapon2Bars)}
-            </div>
-          </div>
+      <div className="space-y-5 p-4" aria-live="polite" aria-atomic="true">
+        <div>
+          <Text
+            className={`text-3xl font-bold tabular-nums tracking-tight ${
+              !hasWeaponDamage ? "text-foreground-secondary" : dpsIncrease >= 0 ? "text-success" : "text-error"
+            }`}
+          >
+            {formatDiff(dpsIncrease)}
+          </Text>
+          <Text className="text-sm text-foreground-secondary">{verdict}</Text>
         </div>
+
+        {!hasWeaponDamage && (
+          <p className="rounded-lg bg-background-secondary/60 p-3 text-sm text-foreground-secondary">
+            No weapon damage is set yet. Enter the damage rolls for weapon 1 and weapon 2, or load an
+            example comparison.
+          </p>
+        )}
+
+        <WeaponBreakdown results={results} weapon={1} />
+        <WeaponBreakdown results={results} weapon={2} />
       </div>
     </Card>
   );
