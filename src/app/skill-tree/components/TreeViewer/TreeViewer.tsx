@@ -492,7 +492,8 @@ export function TreeViewer({
   return (
     <div
       ref={containerRef}
-      className="w-full h-full relative bg-background overflow-hidden"
+      // #68: see-through until the tree is placed, so the server-rendered first frame shows instead.
+      className={`w-full h-full relative overflow-hidden ${hasLoaded ? "bg-background" : ""}`}
       style={{ cursor: isPanning ? "grabbing" : "grab", touchAction: "none" }}
       onPointerDown={handlePointerDown}
       onClickCapture={handleClickCapture}
@@ -531,6 +532,7 @@ export function TreeViewer({
           transform: `translate3d(${panOffset.x}px, ${panOffset.y}px, 0) scale(${scale})`,
           transformOrigin: "0 0",
           position: "absolute",
+          visibility: hasLoaded ? undefined : "hidden",
           width: imageSize.width || "100%",
           height: imageSize.height || "100%",
           willChange: "transform",
@@ -553,7 +555,8 @@ export function TreeViewer({
             alt="Skill Tree"
             width={2048}
             height={2048}
-            className="w-full h-full pointer-events-none"
+            // #68: no loading blur or zoom; the server first frame already shows the sharp tree.
+            className="w-full h-full pointer-events-none !blur-0 !scale-100"
             onLoad={handleImageLoad}
             onError={(error) => {
               console.error("Failed to load skill tree image:", error);

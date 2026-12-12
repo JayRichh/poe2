@@ -13,6 +13,8 @@ export function useSidebarWidth() {
 
   // Only run after mount
   useEffect(() => {
+    // Set the real width in the same render as the mount, so a phone never gets one 320px frame.
+    if (window.innerWidth < MOBILE_BREAKPOINT) setSidebarWidth(0);
     setIsMounted(true);
   }, []);
 
@@ -49,7 +51,9 @@ export function useSidebarWidth() {
   // Default values for SSR
   if (!isMounted) {
     return {
-      width: `${EXPANDED_WIDTH}px`,
+      // #69: 0 below the mobile breakpoint, expanded above it, in CSS alone, so the server
+      // render already has the width the effect sets and mobile content does not animate in.
+      width: `clamp(0px, (100vw - ${MOBILE_BREAKPOINT - 1}px) * 1000, ${EXPANDED_WIDTH}px)`,
       className: "transition-all duration-300 ease-in-out",
       isCollapsed: false,
       toggleCollapse: () => setIsCollapsed((prev) => !prev),

@@ -30,6 +30,17 @@ function ScrollingRow({
   const direction = reverse ? 1 : -1;
   const [failedImages, setFailedImages] = useState<Set<string>>(new Set());
   const reduceMotion = useReducedMotion();
+  // #69: the frame loop runs only while the row is on screen; off screen it cost seconds of
+  // main-thread time on the home page (framer-motion frameloop in the commons chunk).
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const row = containerRef.current?.parentElement;
+    if (!row) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (items.length === 0) return;
@@ -51,7 +62,7 @@ function ScrollingRow({
 
   useEffect(() => {
     // #26: with reduced motion the rows stand still.
-    if (reduceMotion) return;
+    if (reduceMotion || !inView) return;
     let frameId: number;
     let lastTime = performance.now();
 
@@ -87,7 +98,7 @@ function ScrollingRow({
 
     frameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frameId);
-  }, [paused, reverse, contentWidth, speed, x, direction, reduceMotion]);
+  }, [paused, reverse, contentWidth, speed, x, direction, reduceMotion, inView]);
 
   const handleImageError = (itemUrl: string) => {
     failedImageCache.add(itemUrl);
