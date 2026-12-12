@@ -105,15 +105,18 @@ describe("poe2db data version (fixture saved 2026-12-12)", () => {
     expect(parseVersionPages(home)).toEqual(["Version_1.0.0"]);
   });
 
-  it("reads a version page's notes with absolute links", () => {
+  it("reads a version page's notes, unwrapping poe2db links and dropping heading anchors", () => {
     const doc = toDocument(
       '<div class="card-body markdown-body"><a href="marked?id=Version_1.0.0">Edit</a>' +
-        '<div id="markContent"><p>Fixed <a href="Briarpatch" data-hover="?s=x">Briarpatch</a>.</p>' +
+        '<div id="markContent"><h2>Campaign<a href="#campaign"></a></h2>' +
+        '<p>Fixed <a href="Briarpatch" data-hover="?s=x">Briarpatch</a>.</p>' +
+        '<a href="https://pathofexile2.com/purchase">Buy</a>' +
         '<img src="/image/a.webp"></div></div>',
       "https://poe2db.tw/us/Version_1.0.0"
     );
     expect(parseVersionNotes(doc)).toBe(
-      '<p>Fixed <a href="https://poe2db.tw/us/Briarpatch">Briarpatch</a>.</p>' +
+      "<h2>Campaign</h2><p>Fixed Briarpatch.</p>" +
+        '<a href="https://pathofexile2.com/purchase">Buy</a>' +
         '<img src="https://poe2db.tw/image/a.webp">'
     );
     expect(parseVersionNotes(toDocument("<p>none</p>", "https://poe2db.tw/us/x"))).toBe("");

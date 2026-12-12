@@ -224,8 +224,14 @@ export function parseVersionNotes(doc: Document): string {
   const base = `${POE2DB_BASE}/us/`;
   // Hover-popup keys are poe2db's own and do nothing off poe2db.
   for (const el of Array.from(body.querySelectorAll("[data-hover]"))) el.removeAttribute("data-hover");
-  for (const a of Array.from(body.querySelectorAll("a[href]")))
-    a.setAttribute("href", new URL(a.getAttribute("href")!, base).href);
+  for (const a of Array.from(body.querySelectorAll("a[href]"))) {
+    const url = new URL(a.getAttribute("href")!, base);
+    // Heading anchors point at fragments that only exist on poe2db (#80): drop them.
+    if (url.href.startsWith(`${base}#`) && !a.textContent?.trim()) a.remove();
+    // Keyword links to poe2db pages become plain text, so the page sends no links there (#80).
+    else if (url.hostname === "poe2db.tw") a.replaceWith(...Array.from(a.childNodes));
+    else a.setAttribute("href", url.href);
+  }
   for (const img of Array.from(body.querySelectorAll("img[src]")))
     img.setAttribute("src", new URL(img.getAttribute("src")!, base).href);
   return body.innerHTML.trim();
