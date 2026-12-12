@@ -7,6 +7,8 @@ import {
   parseItemCards,
   parseModifiers,
   parseSkillGems,
+  parseVersionNotes,
+  parseVersionPages,
 } from "./parse-poe2db";
 import { toDocument } from "./scrape-guard";
 
@@ -95,5 +97,24 @@ describe("poe2db data version (fixture saved 2026-12-12)", () => {
   it("home page names the 1.0.0 league", () => {
     const html = fs.readFileSync(path.join(__dirname, "__fixtures__", "poe2db-home.html"), "utf8");
     expect(html).toContain('<a href="/us/Version_1.0.0">Version 1.0.0');
+  });
+
+  it("lists the version pages the home page links", () => {
+    const home = fixture("poe2db-home.html", "https://poe2db.tw/us/");
+    expect(parseVersionPages(home)).toEqual(["Version_1.0.0"]);
+  });
+
+  it("reads a version page's notes with absolute links", () => {
+    const doc = toDocument(
+      '<div class="card-body markdown-body"><a href="marked?id=Version_1.0.0">Edit</a>' +
+        '<div id="markContent"><p>Fixed <a href="Briarpatch" data-hover="?s=x">Briarpatch</a>.</p>' +
+        '<img src="/image/a.webp"></div></div>',
+      "https://poe2db.tw/us/Version_1.0.0"
+    );
+    expect(parseVersionNotes(doc)).toBe(
+      '<p>Fixed <a href="https://poe2db.tw/us/Briarpatch">Briarpatch</a>.</p>' +
+        '<img src="https://poe2db.tw/image/a.webp">'
+    );
+    expect(parseVersionNotes(toDocument("<p>none</p>", "https://poe2db.tw/us/x"))).toBe("");
   });
 });

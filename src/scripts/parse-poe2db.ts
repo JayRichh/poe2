@@ -203,3 +203,31 @@ export function parseSkillGems(doc: Document): SkillGem[] {
   }
   return gems;
 }
+
+/** "Version_1.0.0"-style page names linked from a poe2db page (the home page lists live ones). */
+export function parseVersionPages(doc: Document): string[] {
+  const names = Array.from(doc.querySelectorAll('a[href*="Version_"]'))
+    .map((a) => a.getAttribute("href")?.match(/(?:^|\/us\/)(Version_[\w.]+)$/)?.[1])
+    .filter((n): n is string => !!n);
+  return [...new Set(names)];
+}
+
+/**
+ * The patch-note body of a poe2db Version_<x> page (a copy of the official notes), with
+ * links and images made absolute so they still resolve off poe2db.
+ */
+export function parseVersionNotes(doc: Document): string {
+  const card = doc.querySelector(".card-body.markdown-body");
+  // #markContent holds the notes; the card also has poe2db's own Edit button.
+  const body = card?.querySelector("#markContent") ?? card;
+  if (!body) return "";
+  const base = `${POE2DB_BASE}/us/`;
+  // Hover-popup keys are poe2db's own and do nothing off poe2db.
+  for (const el of Array.from(body.querySelectorAll("[data-hover]"))) el.removeAttribute("data-hover");
+  for (const a of Array.from(body.querySelectorAll("a[href]")))
+    a.setAttribute("href", new URL(a.getAttribute("href")!, base).href);
+  for (const img of Array.from(body.querySelectorAll("img[src]")))
+    img.setAttribute("src", new URL(img.getAttribute("src")!, base).href);
+  return body.innerHTML.trim();
+}
+

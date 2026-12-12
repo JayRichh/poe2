@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 
 import { isPatchNoteTitle, parseForumThreads, parseStaffPost } from "../src/scripts/parse-forum";
+import { POE2DB_BASE, parseVersionNotes, parseVersionPages } from "../src/scripts/parse-poe2db";
 import { politeFetch, toDocument } from "../src/scripts/scrape-guard";
 
 interface NewsPost {
@@ -17,6 +18,8 @@ interface NewsPost {
   lastReplyDate?: string;
   type: "announcement" | "patch-note";
   imageUrl?: string;
+  /** Where `content` was read from, when that is not `url` (a poe2db copy of the notes). */
+  source?: string;
 }
 
 type PatchNote = NewsPost;
@@ -29,8 +32,8 @@ const FORUM_BASE = "https://www.pathofexile.com";
  * Forum 2212 (Early Access Patch Notes) holds every PoE2 note up to the 1.0.0 pointer
  * post (thread 4023062, Dec 8 2026). From 1.0.0 on, GGG posts notes at
  * pathofexile2.com/community/post/<id>: a JavaScript-only page whose data comes from
- * /api/, which pathofexile2.com/robots.txt disallows. Those are not scraped (P-E rule:
- * no browser automation, no robots-disallowed paths).
+ * /api/, which pathofexile2.com/robots.txt disallows, so they are not fetched. Their text
+ * is read from poe2db.tw/us/Version_<x> instead (attachPoe2dbNotes, #44).
  */
 const PATCHNOTES_FORUM_ID = process.env.POE2_PATCHNOTES_FORUM_ID ?? "2212";
 const ANNOUNCEMENTS_FORUM_ID = process.env.POE2_ANNOUNCEMENTS_FORUM_ID ?? "2211";
@@ -81,7 +84,6 @@ export async function scrapePatchNotes(
   );
 }
 
-/** Union by id (incoming wins on a shared id), newest first. Curated entries survive. */
 /** Required fields of a scraped note; returns the first bad id, if any. */
 export function findMalformedNote(posts: NewsPost[]): string | undefined {
   return posts.find(
@@ -89,6 +91,38 @@ export function findMalformedNote(posts: NewsPost[]): string | undefined {
   )?.id;
 }
 
+/** The forum note for a poe2db version page: its title names the version ("Content Update 1.0.0"). */
+export function noteForVersion(notes: NewsPost[], page: string): NewsPost | undefined {
+  const version = page.replace(/^Version_/, "").replace(/\./g, "\\.");
+  const re = new RegExp(`(^|\\s)${version}(\\s|$)`);
+  return notes.find((n) => n.type === "patch-note" && !n.source && re.test(n.title));
+}
+
+/**
+ * From 1.0.0 the forum holds only a pointer post per release. For each Version_<x> page the
+ * poe2db home page links, the matching pointer post gets the full notes from poe2db as its
+ * content, keeping its forum id, title and date. A page with no matching forum post is
+ * skipped: its date would not come from a source.
+ */
+export async function attachPoe2dbNotes(notes: NewsPost[]): Promise<NewsPost[]> {
+  const home = `${POE2DB_BASE}/us/`;
+  const pages = parseVersionPages(toDocument(await politeFetch(home), home));
+  const updated: NewsPost[] = [];
+  for (const page of pages) {
+    const note = noteForVersion(notes, page);
+    if (!note) {
+      console.error(`${page}: no forum post names this version; skipped`);
+      continue;
+    }
+    const url = `${POE2DB_BASE}/us/${page}`;
+    const content = parseVersionNotes(toDocument(await politeFetch(url), url));
+    if (!content) throw new Error(`${url}: no notes body found (markup change?)`);
+    updated.push({ ...note, content, source: url });
+  }
+  return updated;
+}
+
+/** Union by id (incoming wins on a shared id), newest first. Curated entries survive. */
 export function mergeById(existing: NewsPost[], incoming: NewsPost[]): NewsPost[] {
   const byId = new Map(existing.map((p) => [p.id, p]));
   for (const p of incoming) byId.set(p.id, p);
