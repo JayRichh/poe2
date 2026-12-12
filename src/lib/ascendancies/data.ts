@@ -1,9 +1,14 @@
-// Path of Exile 2 ascendancy data — verified against the 0.5.x ("Return of the
-// Ancients") roster. Live game has 8 base classes and 23 distinct ascendancies.
-// Source of truth: docs/poe2-2026-reference.md (cross-checked vs maxroll,
-// poe2db, official patch notes). Templar was never shipped and is excluded.
+// Path of Exile 2 ascendancy data. Roster: the official 1.0.0 passive tree export
+// (grindinggear/poe2-skilltree-export tag 1.0.0) lists 10 base classes with 26
+// ascendancies plus the Abyssal Lich variant. Marauder and Templar have no
+// ascendancies in that export and are excluded. Descriptions of the 0.5.x
+// ascendancies come from docs/poe2-2026-reference.md; the 1.0.0 additions
+// (Duelist, Shadow and their ascendancies) use only notable names and class
+// attributes from the export, plus forum thread 4022027 for the Infiltrator.
 
-export const POE2_DATA_VERSION = "0.5.x";
+import { DATA_VERSION } from "~/config/game-version";
+
+export const POE2_DATA_VERSION = DATA_VERSION.ascendancies;
 
 export type BaseClassId =
   | "warrior"
@@ -13,7 +18,9 @@ export type BaseClassId =
   | "monk"
   | "sorceress"
   | "huntress"
-  | "druid";
+  | "druid"
+  | "duelist"
+  | "shadow";
 
 export type AscendancyClass =
   // Warrior
@@ -45,7 +52,13 @@ export type AscendancyClass =
   | "spirit-walker"
   // Druid
   | "shaman"
-  | "oracle";
+  | "oracle"
+  // Duelist
+  | "master-at-arms"
+  | "knight"
+  // Shadow
+  | "assassin"
+  | "infiltrator";
 
 export interface BaseClass {
   id: BaseClassId;
@@ -128,6 +141,20 @@ export const baseClasses: Record<BaseClassId, BaseClass> = {
     attributes: "Strength / Intelligence",
     description:
       "A Strength/Intelligence shapeshifter added in 0.4.0 (The Last of the Druids) who transforms into Bear, Wolf and Wyvern forms. PoE2's first STR/INT hybrid class.",
+  },
+  duelist: {
+    id: "duelist",
+    name: "Duelist",
+    attributes: "Strength / Dexterity",
+    description:
+      "A Strength/Dexterity class whose ascendancies arrived in the 1.0.0 full release: Master at Arms and Knight.",
+  },
+  shadow: {
+    id: "shadow",
+    name: "Shadow",
+    attributes: "Dexterity / Intelligence",
+    description:
+      "A Dexterity/Intelligence class whose ascendancies arrived in the 1.0.0 full release: Assassin and Infiltrator.",
   },
 };
 
@@ -388,6 +415,54 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     keyFeatures: ["Shapeshift forms", "Thematic mystic bonuses"],
     mechanics: ["Form transformation"],
     buildTypes: ["Shapeshifter"],
+  },
+
+  // ----- Duelist (1.0.0) -----
+  "master-at-arms": {
+    title: "Master at Arms",
+    baseClass: "duelist",
+    introduced: "1.0.0",
+    description:
+      "A Duelist ascendancy from the 1.0.0 full release built on Weapon Masteries and Warbands. Manifold Master grants an additional Weapon Set, and Warband notables reveal new Passive Skills.",
+    playstyle: "Weapon-set and Warband-driven Duelist",
+    keyFeatures: ["Manifold Master", "Weapon Masteries", "Warband notables", "Lessons in War"],
+    mechanics: ["Additional Weapon Set", "Selectable Warband passives"],
+    buildTypes: ["Weapon Mastery"],
+  },
+  knight: {
+    title: "Knight",
+    baseClass: "duelist",
+    introduced: "1.0.0",
+    description:
+      "A Duelist ascendancy from the 1.0.0 full release built on Glory and Valour. Honourbound grants the Honourbound Blade skill, Esteemed Mentor grants Summon Squire and Glorious Entrance grants Liberator's Chariot.",
+    playstyle: "Glory- and Valour-driven Duelist",
+    keyFeatures: ["Honourbound", "Esteemed Mentor", "Glorious Entrance", "Righteous Bastion"],
+    mechanics: ["Glory generation", "Valour", "Guard from blocked damage"],
+    buildTypes: ["Glory Skills"],
+  },
+
+  // ----- Shadow (1.0.0) -----
+  assassin: {
+    title: "Assassin",
+    baseClass: "shadow",
+    introduced: "1.0.0",
+    description:
+      "A Shadow ascendancy from the 1.0.0 full release. Marked for Death grants Assassin's Mark, First Blood grants Bloodstalker, Lethal Venom gives non-Necrotic Poison a chance to be re-inflicted as Necrotic Poison and Reaper's Touch adds more damage against Rare and Unique enemies.",
+    playstyle: "Poison and single-target Shadow",
+    keyFeatures: ["Marked for Death", "Lethal Venom", "Reaper's Touch", "Prospero's Blade"],
+    mechanics: ["Necrotic Poison", "Darkness", "Killstreaks"],
+    buildTypes: ["Poison"],
+  },
+  infiltrator: {
+    title: "Infiltrator",
+    baseClass: "shadow",
+    introduced: "1.0.0",
+    description:
+      "A Shadow ascendancy from the 1.0.0 full release. The official reveal calls it a master thief and covert operative using Poison and Chaos damage or an army of Shades, with poisonous dart traps, mechanical Totems and Kalguuran armour magic.",
+    playstyle: "Poison, Chaos and Shade Shadow",
+    keyFeatures: ["Perfect Crime", "Target: The Lord's Labyrinth", "Target: Cadigan's Forge", "Expert Planning"],
+    mechanics: ["Shades", "Dart Traps", "Runic Ward"],
+    buildTypes: ["Poison", "Chaos", "Traps"],
   },
 };
 

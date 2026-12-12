@@ -90,6 +90,15 @@ describe("Abyssal Lich", () => {
   });
 });
 
+describe("1.0.0 Duelist and Shadow ascendancies", () => {
+  it("maps the export ids to their names", () => {
+    expect(normalizeAscendancy("Duelist1")).toBe("Master at Arms");
+    expect(normalizeAscendancy("Duelist2")).toBe("Knight");
+    expect(normalizeAscendancy("Shadow1")).toBe("Assassin");
+    expect(normalizeAscendancy("Shadow2")).toBe("Infiltrator");
+  });
+});
+
 describe("pruneUnknownNodes", () => {
   const nodes = { a: 1, b: 2 };
 

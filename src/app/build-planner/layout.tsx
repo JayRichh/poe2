@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 
 import { Container } from "~/components/ui/Container";
 
+import { DATA_VERSION } from "~/config/game-version";
+
 import { useHeaderScroll } from "~/hooks/useHeaderScroll";
 
 import { cn } from "~/utils/cn";
@@ -51,6 +53,9 @@ export default function BuildPlannerLayout({ children }: { children: React.React
                   </Link>
                 );
               })}
+              <span className="ml-auto shrink-0 px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full">
+                Data: {DATA_VERSION.buildPlanner}
+              </span>
             </div>
           </Container>
         </div>

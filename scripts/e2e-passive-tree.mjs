@@ -59,7 +59,17 @@ try {
     text: document.body.innerText,
   }));
   assert.equal(autoLoadState.allocated, 123);
-  assert.equal(autoLoadState.connections, 117);
+  // Expected links come from the tree data, so a tree update does not need a new magic number.
+  const allocatedIds = new Set(
+    JSON.parse(fs.readFileSync(buildPath, "utf8")).passives.map((p) => (typeof p === "string" ? p : p.id))
+  );
+  const treeNodes = JSON.parse(
+    fs.readFileSync(path.join(repositoryRoot, "public", "data", "nodes.json"), "utf8")
+  );
+  const expectedConnections = treeNodes.connections.filter(
+    ([from, to]) => allocatedIds.has(from) && allocatedIds.has(to)
+  ).length;
+  assert.equal(autoLoadState.connections, expectedConnections);
   assert.match(autoLoadState.text, /Ascendancy:\s*Gemling Legionnaire/);
   const treeVersion = JSON.parse(
     fs.readFileSync(

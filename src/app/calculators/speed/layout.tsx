@@ -7,7 +7,7 @@ import { type BaseMetadata, generateDynamicMetadata, generateSchemaData } from "
 const page: BaseMetadata = {
   title: "POE2 Speed Calculator - Movement & Attack/Cast Speed",
   description:
-    "Path of Exile 2 speed calculator (0.5.x). Compute effective movement speed and attack/cast speed: 'increased/reduced' modifiers stack additively (base × (1 + sum %)), 'more' modifiers multiply. Enter your own base values and modifiers, including chill and temporal slows as reductions.",
+    "Path of Exile 2 speed calculator. Compute effective movement speed and attack/cast speed: 'increased/reduced' modifiers stack additively (base × (1 + sum %)), 'more' modifiers multiply. Enter your own base values and modifiers, including chill and temporal slows as reductions.",
   path: "/calculators/speed",
   openGraph: {
     type: "website",
