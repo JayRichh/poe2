@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 
 import { defaultSettings, defaultWeapon, useDPSCalculator } from "~/hooks/useDPSCalculator";
+import { useHeaderScroll } from "~/hooks/useHeaderScroll";
 import type { GlobalSettings, WeaponInputs } from "~/hooks/useDPSCalculator";
 
 import { TEST_CASES } from "~/lib/test-cases";
@@ -65,6 +66,7 @@ export function DPSCalculator() {
     setSettings,
     getDamageTypePercentages,
   } = useDPSCalculator();
+  const headerVisible = useHeaderScroll();
 
   const handleLoadTestCase = (testCase: string) => {
     if (testCase in TEST_CASES) {
@@ -118,9 +120,10 @@ export function DPSCalculator() {
       <DPSCalculatorHeader onLoadTestCase={handleLoadTestCase} onReset={handleReset} />
 
       {/* Phone and tablet: a compact summary that stays in view under the site header. It sits
-          at the top because the AdSense anchor ad takes the bottom of the screen. */}
+          at the top because the AdSense anchor ad takes the bottom of the screen. Offsets are the
+          measured bottom of the fixed nav + search bar: 93px / 109px shown, 45px when the nav hides. */}
       <div
-        className="sticky top-12 sm:top-16 z-30 -mx-4 sm:-mx-6 lg:-mx-8 border-y border-border/60 bg-background/95 px-4 sm:px-6 lg:px-8 py-2 backdrop-blur-md xl:hidden"
+        className={`sticky ${headerVisible ? "top-[93px] sm:top-[109px]" : "top-[45px]"} transition-[top] duration-300 z-30 -mx-4 sm:-mx-6 lg:-mx-8 border-y border-border/60 bg-background/95 px-4 sm:px-6 lg:px-8 py-2 backdrop-blur-md xl:hidden`}
         aria-hidden="true"
       >
         {/* Right padding keeps the figures clear of the site's fixed BETA ribbon. */}

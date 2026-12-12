@@ -99,8 +99,9 @@ export function ResultsPanel({ results, hasWeaponDamage }: ResultsPanelProps) {
         </Text>
       </div>
 
-      <div className="space-y-5 p-4" aria-live="polite" aria-atomic="true">
-        <div>
+      <div className="space-y-5 p-4">
+        {/* Only the headline is live, so a slider drag does not re-read every breakdown row. */}
+        <div aria-live="polite" aria-atomic="true">
           <Text
             className={`text-3xl font-bold tabular-nums tracking-tight ${
               !hasWeaponDamage ? "text-foreground-secondary" : dpsIncrease >= 0 ? "text-success" : "text-error"
