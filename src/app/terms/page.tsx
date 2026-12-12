@@ -10,11 +10,25 @@ export const metadata: Metadata = {
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 
+import { PAGE_LAST_MODIFIED } from "~/config/content-dates";
+
 export default function TermsOfService() {
   return (
     <Container size="md" className="py-16">
-      <Text as="h1" variant="h1" className="text-4xl font-bold mb-8">
+      <Text as="h1" variant="h1" className="text-4xl font-bold mb-2">
         Terms of Service
+      </Text>
+      {/* Same date the sitemap reports for this page (config/content-dates.ts), PD.24. */}
+      <Text className="mb-8 text-sm text-foreground-secondary">
+        Last updated{" "}
+        <time dateTime={PAGE_LAST_MODIFIED["/terms"]}>
+          {new Date(`${PAGE_LAST_MODIFIED["/terms"]}T00:00:00Z`).toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC",
+          })}
+        </time>
       </Text>
 
       <div className="prose prose-invert max-w-none space-y-8">
