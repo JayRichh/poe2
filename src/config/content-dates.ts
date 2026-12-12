@@ -11,7 +11,7 @@
  * dates below are only their fallback when the feed is empty.
  */
 export const PAGE_LAST_MODIFIED = {
-  "/": "2026-10-30",
+  "/": "2026-12-12",
   "/build-planner": "2026-12-12",
   "/build-planner/equipment": "2026-06-26",
   "/build-planner/skills": "2026-06-26",

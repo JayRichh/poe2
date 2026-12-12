@@ -180,11 +180,11 @@ export default async function AscendancyPage({ params }: PageProps) {
                     </Text>
                   </Card>
                 </Link>
-                <Link href="/skill-tree" className="block group">
+                <Link href={`/skill-tree?a=${ascendancyClass}`} className="block group">
                   <Card className="p-4 border-border/50 transition-colors hover:border-primary">
-                    <Text className="font-medium">Explore Skill Tree</Text>
+                    <Text className="font-medium">Open in Skill Tree</Text>
                     <Text className="text-sm text-foreground/70">
-                      Plan your passive skill tree progression
+                      Plan a {ascendancy.title} passive tree in the skill tree planner
                     </Text>
                   </Card>
                 </Link>
