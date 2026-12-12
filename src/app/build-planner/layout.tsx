@@ -23,12 +23,14 @@ export default function BuildPlannerLayout({ children }: { children: React.React
   const pathname = usePathname();
   const isVisible = useHeaderScroll();
 
+  // Content clears nav (48/64px) + sub-nav (48px) + search bar (45px) at every breakpoint (PD.11).
   return (
-    <div className="min-h-screen pt-12">
+    <div className="min-h-screen pt-12 sm:pt-16">
         <div
           className={cn(
             "fixed top-12 sm:top-16 left-0 right-0 h-12 bg-background/95 backdrop-blur-md border-b border-border/50 z-20 transition-all duration-300",
-            !isVisible ? "-translate-y-[calc(100%+20px)]" : "translate-y-0"
+            // Hidden: slide up by its own top offset plus height so no strip is left under the search bar.
+            !isVisible ? "-translate-y-24 sm:-translate-y-28" : "translate-y-0"
           )}
         >
           <Container size="xl" noPadding>
@@ -41,7 +43,7 @@ export default function BuildPlannerLayout({ children }: { children: React.React
                     key={href}
                     href={href}
                     className={cn(
-                      "text-sm font-medium transition-colors duration-200 relative group h-full flex items-center py-3",
+                      "text-sm font-medium transition-colors duration-200 relative group h-full flex items-center py-3 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary",
                       isActive ? "text-primary" : "text-foreground/70 hover:text-foreground"
                     )}
                   >

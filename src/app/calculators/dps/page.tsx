@@ -19,7 +19,7 @@ const faq = [
 
 export default function DPSCalcPage() {
   return (
-    <Container className="pt-6 md:pt-8 pb-32 sm:pb-32 lg:pb-32 min-w-[80vw]">
+    <Container className="pt-6 md:pt-8 pb-32 sm:pb-32 lg:pb-32 w-full">
       {/* pb-32 keeps the last results clear of the AdSense anchor ad at the bottom of the screen. */}
       <div className="space-y-8">
         {/* Header */}

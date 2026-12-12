@@ -204,11 +204,6 @@ export function GlobalSearch() {
                   onFocus={handleFocus}
                   onBlur={handleBlur}
                   onValueChange={setQuery}
-                  aria-expanded={isOpen}
-                  aria-controls="search-results"
-                  aria-activedescendant={
-                    selectedIndex >= 0 ? `result-${searchResults[selectedIndex].id}` : undefined
-                  }
                 />
               </div>
             </div>
@@ -240,6 +235,10 @@ export function GlobalSearch() {
             </div>
           </div>
         </div>
+
+        {/* cmdk always points the input's aria-controls at its list id, so keep an empty list
+            in the DOM while no visible list is open (PD.40, aria-valid-attr-value). */}
+        {(!isOpen || (query && isSearching)) && <Command.List hidden />}
 
         <AnimatePresence mode="wait">
           {isOpen && (
@@ -291,7 +290,6 @@ export function GlobalSearch() {
 
               {query && !isSearching && (
                 <Command.List
-                  id="search-results"
                   className={cn(
                     "absolute top-full left-0 right-0 z-[30]",
                     "mt-1 max-h-[60vh] overflow-y-auto",

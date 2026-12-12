@@ -104,7 +104,7 @@ export default function StatsLoading() {
       </div>
 
       {/* Sidebar */}
-      <div className="fixed top-0 right-0 h-screen w-64 border-l border-border/50 bg-background p-4 space-y-4">
+      <div className="fixed top-0 right-0 hidden lg:block h-screen w-64 border-l border-border/50 bg-background p-4 space-y-4">
         <Text className="font-medium">Stat Allocation</Text>
         <div className="space-y-4">
           {Array.from({ length: 3 }).map((_, i) => (

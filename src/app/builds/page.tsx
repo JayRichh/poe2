@@ -39,10 +39,10 @@ export default function BuildsPage() {
                 Ladder Snapshot
               </span>
               <span className="px-2 py-1 bg-background/95 border border-border/50 rounded">
-                All Leagues
+                Standard, Hardcore, SSF, HC SSF
               </span>
               <span className="px-2 py-1 bg-primary/10 text-primary font-medium rounded">
-                Data: {DATA_VERSION.builds}
+                Game version {DATA_VERSION.builds}
               </span>
             </div>
           </header>

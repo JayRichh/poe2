@@ -34,7 +34,6 @@ function formatAsOf(date: string) {
   return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
-export const dynamic = "force-dynamic";
 export const revalidate = 3600; // Revalidate every hour
 
 interface PageProps {

@@ -1,3 +1,5 @@
+import { track } from "@vercel/analytics";
+
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { DPSCalc } from "~/lib/calculations";
@@ -100,6 +102,8 @@ export function useDPSCalculator() {
         const newState: DPSState = deepClone({ weapon1, weapon2, settings, results });
         return [...prev, newState].slice(-10);
       });
+      // One event per settled comparison, from a browser-only timer (issue #40).
+      track("calculate", { tool: "dps" });
     }, 500);
     return () => clearTimeout(timer);
   }, [results, weapon1, weapon2, settings, setHistory]);

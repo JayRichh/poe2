@@ -12,7 +12,6 @@ import { ContextSelector } from "~/components/shared/ContextSelector";
 import { GlobalSearch } from "~/components/shared/GlobalSearch";
 import { GradientBackground } from "~/components/ui/GradientBackground";
 import { Spinner } from "~/components/ui/Spinner";
-import { WIPBanner } from "~/components/ui/WIPBanner";
 
 import { useDefaultDarkMode } from "~/hooks/useDefaultDarkMode";
 import { useHeaderScroll } from "~/hooks/useHeaderScroll";
@@ -113,7 +112,6 @@ export default function ClientLayout({
       >
         <QueryProvider>
           <>
-            <WIPBanner />
             {/* Background gradient */}
             <div className="fixed inset-0 z-[5] pointer-events-none">
               <GradientBackground variant="mesh" interactive={false} />

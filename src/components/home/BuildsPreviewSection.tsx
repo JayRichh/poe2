@@ -113,7 +113,7 @@ export function BuildsPreviewSection() {
                 <div key={entry.className} className="flex items-center gap-4">
                   <div className="w-40 shrink-0 truncate text-sm font-medium text-foreground/90 sm:w-48">
                     {isLeader && (
-                      <span className="mr-2 rounded-sm bg-primary/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary">
+                      <span className="mr-2 rounded-sm bg-primary/15 px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-primary">
                         Top
                       </span>
                     )}

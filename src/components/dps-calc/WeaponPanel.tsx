@@ -238,10 +238,7 @@ export function WeaponPanel({ weapon, onChange, label, percentages }: WeaponPane
           {clientPercentages && (
             <div
               className="flex h-2 w-28 overflow-hidden rounded-full bg-background-secondary"
-              role="img"
-              aria-label={`Damage composition: ${damageTypes
-                .map(({ id, label }) => `${label} ${clientPercentages[id as keyof typeof clientPercentages].toFixed(0)}%`)
-                .join(", ")}`}
+              aria-hidden="true"
             >
               {damageTypes.map(({ id, color }) => {
                 const value = clientPercentages[id as keyof typeof clientPercentages];
@@ -257,6 +254,15 @@ export function WeaponPanel({ weapon, onChange, label, percentages }: WeaponPane
             </div>
           )}
         </div>
+        {/* The bar's values as text, so colour is not the only carrier (issue #53). */}
+        {clientPercentages && damageTypes.some(({ id }) => clientPercentages[id as keyof typeof clientPercentages] > 0) && (
+          <Text className="mt-1 text-xs text-foreground-secondary tabular-nums">
+            {damageTypes
+              .filter(({ id }) => clientPercentages[id as keyof typeof clientPercentages] > 0)
+              .map(({ id, label }) => `${label} ${clientPercentages[id as keyof typeof clientPercentages].toFixed(0)}%`)
+              .join(" · ")}
+          </Text>
+        )}
       </div>
 
       <div className="divide-y divide-border/60">

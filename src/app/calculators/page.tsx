@@ -49,7 +49,7 @@ const calculators = [
 
 export default function CalculatorsPage() {
   return (
-    <Container className="py-6 md:py-8 min-w-[80vw] mt-4">
+    <Container className="py-6 md:py-8 w-full mt-4">
       <div className="mx-auto space-y-12">
         {/* Header */}
         <div className="mx-auto">

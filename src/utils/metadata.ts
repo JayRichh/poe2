@@ -89,10 +89,10 @@ export async function generateDynamicMetadata(
         authors: data.openGraph.authors,
       }),
     ...(data.openGraph?.images && {
+      // No width/height: callers pass images of mixed sizes (square ascendancy art, a 512px icon),
+      // so a fixed 1200x630 label was wrong for most of them (issue #42).
       images: data.openGraph.images.map((image) => ({
         url: image,
-        width: 1200,
-        height: 630,
         alt: data.title,
       })),
     }),

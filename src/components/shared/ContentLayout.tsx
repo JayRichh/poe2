@@ -75,6 +75,8 @@ export function ContentLayout({
                 variant="ghost"
                 size="icon"
                 onClick={sidebarState.toggleCollapse}
+                aria-label={sidebarState.isCollapsed ? "Expand categories" : "Collapse categories"}
+                aria-expanded={!sidebarState.isCollapsed}
                 className={`p-2 hover:bg-primary/10 rounded-lg transition-colors ${
                   sidebarState.isCollapsed
                     ? "w-full flex justify-center bg-primary/5"
@@ -82,9 +84,9 @@ export function ContentLayout({
                 }`}
               >
                 {sidebarState.isCollapsed ? (
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
                 ) : (
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
                 )}
               </Button>
             </div>

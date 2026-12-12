@@ -22,15 +22,15 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
       {
         title: "Keyboard Shortcuts",
         content: [
-          "CRTL clicking on map in waypoint view forces the map to reset right away",
-          "CRTL clicking items for fast selling/moving to stash in trade windows",
+          "CTRL clicking on map in waypoint view forces the map to reset right away",
+          "CTRL clicking items for fast selling/moving to stash in trade windows",
           "Double click portal icon on party member portrait to fast teleport",
           "Use checkpoints to teleport to other checkpoints in a dungeon",
           "ALT shows loot on the floor, Z toggles always showing loot",
-          "CRTL + ALT + left click links items to chat",
-          "CRTL + click The Hooded One to automatically ID inventory",
+          "CTRL + ALT + left click links items to chat",
+          "CTRL + click The Hooded One to automatically ID inventory",
           "Hold SHIFT on skill tree nodes to see stat changes before committing",
-          "CRTL + ENTER opens whisper to last message sender",
+          "CTRL + ENTER opens whisper to last message sender",
           "Press P to pause game in solo play while allowing chat",
         ],
       },
@@ -41,6 +41,12 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         description: "Learn about core character statistics and mechanics",
         href: "/mechanics/character-stats",
         type: "mechanic",
+      },
+      {
+        title: "Skill Tree",
+        description: "Interactive passive tree viewer",
+        href: "/skill-tree",
+        type: "tool",
       },
     ],
   },
@@ -82,6 +88,12 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         href: "/mechanics/economy",
         type: "mechanic",
       },
+      {
+        title: "Currency Calculator",
+        description: "Reference orb values and ratios",
+        href: "/calculators/currency",
+        type: "tool",
+      },
     ],
   },
   "character-building": {
@@ -119,6 +131,18 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         href: "/mechanics/character-stats",
         type: "mechanic",
       },
+      {
+        title: "Skill Tree",
+        description: "Interactive passive tree viewer",
+        href: "/skill-tree",
+        type: "tool",
+      },
+      {
+        title: "Build Planner",
+        description: "Plan gear, gems, stats and notes",
+        href: "/build-planner/equipment",
+        type: "tool",
+      },
     ],
   },
   equipment: {
@@ -144,6 +168,12 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         href: "/mechanics/economy",
         type: "mechanic",
       },
+      {
+        title: "Build Planner",
+        description: "Plan gear, gems, stats and notes",
+        href: "/build-planner/equipment",
+        type: "tool",
+      },
     ],
   },
   combat: {
@@ -155,7 +185,6 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         content: [
           "Some melee skills allow direction changes while casting",
           "Hold skill button instead of clicking for directional control",
-          "Use level 2 support hinder on DoT abilities for boss slows",
           "Slows affect action speed instead of movement speed",
           "Blink provides both clearspeed and survivability benefits",
           "Consider swapping gems between mapping and bossing",
@@ -174,6 +203,18 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         description: "Understanding status effects and ailments",
         href: "/mechanics/status-effects",
         type: "mechanic",
+      },
+      {
+        title: "DPS Calculator",
+        description: "Compare weapons and damage output",
+        href: "/calculators/dps",
+        type: "tool",
+      },
+      {
+        title: "Speed Calculator",
+        description: "Attack, cast and movement speed",
+        href: "/calculators/speed",
+        type: "tool",
       },
     ],
   },
@@ -200,6 +241,12 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         href: "/mechanics/combat",
         type: "mechanic",
       },
+      {
+        title: "DPS Calculator",
+        description: "Compare weapons and damage output",
+        href: "/calculators/dps",
+        type: "tool",
+      },
     ],
   },
   progression: {
@@ -208,6 +255,7 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
     sections: [
       {
         title: "Leveling Strategy",
+        steps: true,
         content: [
           "Don't rush side quests - return when stronger if needed",
           "Overlevel zones for smoother progression",
@@ -224,6 +272,12 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         description: "Understanding character statistics and scaling",
         href: "/mechanics/character-stats",
         type: "mechanic",
+      },
+      {
+        title: "Skill Tree",
+        description: "Interactive passive tree viewer",
+        href: "/skill-tree",
+        type: "tool",
       },
     ],
   },

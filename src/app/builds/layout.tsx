@@ -15,7 +15,6 @@ export const metadata: Metadata = {
     "path of exile 2 meta",
     "poe2 build tier list",
     "strongest poe2 builds",
-    "current poe2 meta",
     "poe2 class tier list",
     "best poe2 classes",
     "poe2 ladder builds",
@@ -29,8 +28,7 @@ export const metadata: Metadata = {
     "poe2 starter builds",
     "poe2 endgame builds",
     "poe2 hardcore builds",
-    "poe2 ssf builds",
-    "poe2 league starter"
+    "poe2 ssf builds"
   ],
   alternates: { canonical: "/builds" },
   openGraph: {
