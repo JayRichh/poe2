@@ -1,4 +1,5 @@
 import type { Metadata, ResolvingMetadata } from "next";
+import { getImageProps } from "next/image";
 
 import { generateDynamicMetadata } from "~/utils/metadata";
 
@@ -32,6 +33,30 @@ export async function generateMetadata(
   });
 }
 
+// #68: the tree canvas is client-only, so the browser found its image only after the JS ran.
+// Preloading the same srcset from the server HTML starts the LCP image download at once.
+const { props: treeImage } = getImageProps({
+  src: "/skill-tree.png",
+  alt: "",
+  width: 2048,
+  height: 2048,
+  quality: 75,
+  sizes: "100vw",
+});
+
 export default function SkillTreePage() {
-  return <SkillTreeClient />;
+  return (
+    <>
+      <link
+        rel="preload"
+        as="image"
+        href={treeImage.src}
+        imageSrcSet={treeImage.srcSet}
+        imageSizes={treeImage.sizes}
+        fetchPriority="high"
+        crossOrigin="anonymous"
+      />
+      <SkillTreeClient />
+    </>
+  );
 }
