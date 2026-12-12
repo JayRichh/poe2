@@ -218,8 +218,17 @@ export function TreeViewer({
       (container.clientWidth - VIEWPORT_PADDING * 2) / image.naturalWidth,
       (container.clientHeight - VIEWPORT_PADDING * 2 - BOTTOM_BAR_HEIGHT) / image.naturalHeight
     );
-    handleZoom(newScale);
-  }, [handleZoom]);
+    const fitScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
+    // #78: a fitting tree can sit off-centre after a pan, so fit also recentres it.
+    setScale(fitScale);
+    setPanOffset(
+      calculateInitialPanOffset(
+        { width: container.clientWidth, height: container.clientHeight },
+        { width: image.naturalWidth, height: image.naturalHeight },
+        fitScale
+      )
+    );
+  }, []);
 
   const handleWheel = useMemo(
     () =>
