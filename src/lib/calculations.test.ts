@@ -323,7 +323,7 @@ function weaponOnly(types: Partial<Record<"Physical" | "Fire" | "Cold" | "Lightn
   return out;
 }
 
-describe("PB.1 per-type increased and more buckets", () => {
+describe("per-type increased and more buckets", () => {
   it("physical increase does not apply to fire, cold, lightning or chaos", () => {
     const calc = new DPSCalc(
       makeInputs({ ...weaponOnly({ Fire: 100, Cold: 100, Lightning: 100, Chaos: 100 }), physicalDamageIncrease: 50 })
@@ -371,7 +371,7 @@ describe("PB.1 per-type increased and more buckets", () => {
   });
 });
 
-describe("PB.2 enemy resistance, penetration and exposure", () => {
+describe("enemy resistance, penetration and exposure", () => {
   it("enemy elemental resistance reduces fire damage", () => {
     const calc = new DPSCalc(makeInputs({ ...weaponOnly({ Fire: 100 }), enemyElementalResistance: 50 }));
     expect(calc.totalDpsWeapon1).toBeCloseTo(50, 6);
@@ -430,7 +430,47 @@ describe("PB.2 enemy resistance, penetration and exposure", () => {
   });
 });
 
-describe("PB.3 shock is a separate damage-taken multiplier", () => {
+describe("per-element exposure and penetration (#52)", () => {
+  it("fire exposure lowers fire resistance only: 50 - 30 = 20% fire, cold stays at 50%", () => {
+    const r = new DPSCalc(
+      makeInputs({ ...weaponOnly({ Fire: 100, Cold: 100 }), enemyElementalResistance: 50, fireExposure: 30 })
+    ).getResults();
+    expect(r.finalFireDamage).toBeCloseTo(80, 9);
+    expect(r.finalColdDamage).toBeCloseTo(50, 9);
+    expect(r.totalDpsWeapon1).toBeCloseTo(130, 9);
+  });
+
+  it("cold penetration adds to all-elements penetration for cold only", () => {
+    // cold: 50 - (10 + 25) = 15% => 85 ; lightning: 50 - 10 = 40% => 60
+    const r = new DPSCalc(
+      makeInputs({
+        ...weaponOnly({ Cold: 100, Lightning: 100 }),
+        enemyElementalResistance: 50,
+        resPenetration: 10,
+        coldPenetration: 25,
+      })
+    ).getResults();
+    expect(r.finalColdDamage).toBeCloseTo(85, 9);
+    expect(r.finalLightningDamage).toBeCloseTo(60, 9);
+  });
+
+  it("exposure does not stack: the stronger of all-elements and lightning exposure applies; penetration then stops below 0", () => {
+    // 20 - max(30, 15) = -10% => x1.1 ; 40 lightning penetration cannot lower it further
+    const inputs = {
+      ...weaponOnly({ Lightning: 100 }),
+      enemyElementalResistance: 20,
+      exposure: true,
+      exposureMagnitude: 30,
+      lightningExposure: 15,
+      lightningPenetration: 40,
+    };
+    expect(new DPSCalc(makeInputs(inputs)).totalDpsWeapon1).toBeCloseTo(110, 9);
+    // a stronger single-element exposure wins: 20 - 45 = -25% => x1.25
+    expect(new DPSCalc(makeInputs({ ...inputs, lightningExposure: 45 })).totalDpsWeapon1).toBeCloseTo(125, 9);
+  });
+});
+
+describe("shock is a separate damage-taken multiplier", () => {
   it("100 base, 50% increased physical, 20% shock => 180 (old additive model gave 170)", () => {
     const calc = new DPSCalc(makeInputs({ physicalDamageIncrease: 50, shock: true, shockMagnitude: 20 }));
     expect(calc.totalDpsWeapon1).toBeCloseTo(180, 6);
@@ -442,7 +482,7 @@ describe("PB.3 shock is a separate damage-taken multiplier", () => {
   });
 });
 
-describe("PB.4 and PB.5 removed multipliers", () => {
+describe("removed multipliers", () => {
   it("electrocution and the old support toggles no longer change damage", () => {
     const calc = new DPSCalc(
       makeInputs({
@@ -458,7 +498,7 @@ describe("PB.4 and PB.5 removed multipliers", () => {
   });
 });
 
-describe("PB.6 bow damage and projectiles", () => {
+describe("bow damage and projectiles", () => {
   it("bow damage applies only when the weapon is a bow", () => {
     expect(new DPSCalc(makeInputs({ bowDamage: 50 })).totalDpsWeapon1).toBeCloseTo(100, 6);
     expect(new DPSCalc(makeInputs({ bowDamage: 50, weapon1IsBow: true })).totalDpsWeapon1).toBeCloseTo(150, 6);
@@ -476,7 +516,7 @@ describe("PB.6 bow damage and projectiles", () => {
   });
 });
 
-describe("PB.7 crit model", () => {
+describe("crit model", () => {
   it("defaults to a 200% multiplier (+100% Critical Damage Bonus)", () => {
     const calc = new DPSCalc(makeInputs({ critChance: 50, critDamage: undefined }));
     expect(calc.totalDpsWeapon1).toBeCloseTo(150, 6);

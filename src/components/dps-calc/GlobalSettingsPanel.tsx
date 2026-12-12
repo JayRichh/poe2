@@ -139,8 +139,64 @@ export function GlobalSettingsPanel({ settings, onChange }: GlobalSettingsPanelP
                 label: "Exposure",
                 unit: "%",
                 sliderMax: 60,
-                hint: "Lowers elemental resistance. Default 30% (1.0.0).",
+                hint: "Lowers elemental resistance. Default 30% (1.0.0). Magic, rare and unique monsters take 15%, 30% and 50% less exposure effect; enter the reduced value for them.",
               })}
+              <table className="w-full text-sm">
+                <caption className="pb-2 text-left text-xs text-foreground-secondary">
+                  Single-element values. Penetration adds to the value above; exposure does not stack, so the stronger one applies.
+                </caption>
+                <thead>
+                  <tr className="text-xs text-foreground-secondary">
+                    <th scope="col" className="pb-2 text-left font-medium">
+                      Element
+                    </th>
+                    <th scope="col" className="pb-2 text-right font-medium">
+                      Exposure %
+                    </th>
+                    <th scope="col" className="pb-2 text-right font-medium">
+                      Penetration %
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {damageTypes
+                    .filter(({ id }) => id === "fire" || id === "cold" || id === "lightning")
+                    .map(({ id, label, color }) => {
+                      const exp = `${id}Exposure` as NumericSettingKey;
+                      const pen = `${id}Penetration` as NumericSettingKey;
+                      return (
+                        <tr key={id}>
+                          <th scope="row" className="py-1 text-left font-medium">
+                            <span className="inline-flex items-center gap-2">
+                              <span
+                                className="h-2 w-2 rounded-full"
+                                style={{ backgroundColor: color }}
+                                aria-hidden="true"
+                              />
+                              {label}
+                            </span>
+                          </th>
+                          <td className="py-1 text-right">
+                            <NumberInput
+                              value={settings[exp]}
+                              bounds={SETTING_BOUNDS[exp]}
+                              onChange={(v) => set(exp, v)}
+                              ariaLabel={`${label} exposure %`}
+                            />
+                          </td>
+                          <td className="py-1 text-right">
+                            <NumberInput
+                              value={settings[pen]}
+                              bounds={SETTING_BOUNDS[pen]}
+                              onChange={(v) => set(pen, v)}
+                              ariaLabel={`${label} penetration %`}
+                            />
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
               {renderToggle("shock", "Enemy is shocked", {
                 key: "shockMagnitude",
                 label: "Shock magnitude",
