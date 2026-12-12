@@ -100,7 +100,7 @@ describe("computeDamageDps — PoE2 damage pipeline", () => {
 });
 
 /** Build a single-weapon DPSCalc input map (weapon 1 only) with sensible defaults. */
-function makeInputs(overrides: Record<string, number | boolean> = {}) {
+function makeInputs(overrides: Record<string, number | boolean | undefined> = {}) {
   return {
     // weapon 1: 100 avg physical (min=max=100), everything else 0
     weapon1PhysicalMin: 100,
@@ -128,7 +128,6 @@ function makeInputs(overrides: Record<string, number | boolean> = {}) {
     attackSpeed: 1,
     attackSpeedIncrease: 0,
     totalSkillProjectiles: 1,
-    damageMultiplier: 1,
     critChance: 0,
     critDamage: 100,
     resPenetration: 0,
@@ -161,16 +160,9 @@ describe("DPSCalc — engine integration", () => {
     expect(calc.totalDpsWeapon1).toBeCloseTo(150, 6);
   });
 
-  it("regression: damageMultiplier at 1.0x is a NO-OP (not a 2x doubling)", () => {
-    const baseline = new DPSCalc(makeInputs({ damageMultiplier: 1.0 })).totalDpsWeapon1;
-    const noMult = new DPSCalc(makeInputs()).totalDpsWeapon1;
-    expect(baseline).toBeCloseTo(noMult, 6);
-    expect(baseline).toBeCloseTo(100, 6);
-  });
-
-  it("damageMultiplier at 1.5x multiplies output by 1.5 (raw factor)", () => {
-    const calc = new DPSCalc(makeInputs({ damageMultiplier: 1.5 }));
-    expect(calc.totalDpsWeapon1).toBeCloseTo(150, 6);
+  it("generic more damage 0% is a no-op and 50% multiplies by 1.5", () => {
+    expect(new DPSCalc(makeInputs({ moreDamage: 0 })).totalDpsWeapon1).toBeCloseTo(100, 6);
+    expect(new DPSCalc(makeInputs({ moreDamage: 50 })).totalDpsWeapon1).toBeCloseTo(150, 6);
   });
 
   it("stacks increased-damage sliders additively", () => {
@@ -181,9 +173,9 @@ describe("DPSCalc — engine integration", () => {
     expect(calc.totalDpsWeapon1).toBeCloseTo(180, 6);
   });
 
-  it("stacks multiple 'more' support gems multiplicatively", () => {
-    // primalArmament (+20% more) and lightningInfusion (+20% more) => x1.2*1.2 = 1.44
-    const calc = new DPSCalc(makeInputs({ primalArmament: true, lightningInfusion: true }));
+  it("stacks per-type more and generic more multiplicatively", () => {
+    // physical more +20% and generic more +20% => x1.2*1.2 = 1.44
+    const calc = new DPSCalc(makeInputs({ physicalDamageMore: 20, moreDamage: 20 }));
     expect(calc.totalDpsWeapon1).toBeCloseTo(144, 6);
   });
 
@@ -205,14 +197,14 @@ describe("DPSCalc — engine integration", () => {
 
   it("composes increased + more + speed + crit end-to-end", () => {
     // base 100; increased phys 50 + attack 30 = +80% -> 180
-    // more: primalArmament +20% -> 216
+    // more: generic +20% -> 216
     // attack speed 1 * (1+1.0) = 2 APS -> 432
     // crit 50% @ 200% -> factor 1.5 -> 648
     const calc = new DPSCalc(
       makeInputs({
         physicalDamageIncrease: 50,
         attackDamageIncrease: 30,
-        primalArmament: true,
+        moreDamage: 20,
         attackSpeedIncrease: 100,
         critChance: 50,
         critDamage: 200,
@@ -244,13 +236,13 @@ describe("computeAilmentDps — damaging-ailment DoT channel", () => {
     expect(computeAilmentDps("ignite", { hit: { physical: 1000, chaos: 500 } })).toBe(0);
   });
 
-  it("bleed = 15% of the hit's physical damage per second", () => {
-    expect(computeAilmentDps("bleed", { hit: { physical: 1000 } })).toBeCloseTo(150, 6);
+  it("bleed = 30% of the hit's physical damage per second (1.0.0, previously 15%)", () => {
+    expect(computeAilmentDps("bleed", { hit: { physical: 1000 } })).toBeCloseTo(300, 6);
   });
 
   it("bleed doubles while the target is moving / aggravated", () => {
     expect(computeAilmentDps("bleed", { hit: { physical: 1000 }, moving: true })).toBeCloseTo(
-      300,
+      600,
       6
     );
   });
@@ -318,5 +310,183 @@ describe("armourDamageReduction / applyArmour — hit-size scaling", () => {
 
   it("applyArmour: 50% DR halves the physical hit", () => {
     expect(applyArmour(100, 1000)).toBeCloseTo(50, 6);
+  });
+});
+
+/** Weapon 1 with only the given average damage per type (min = max). */
+function weaponOnly(types: Partial<Record<"Physical" | "Fire" | "Cold" | "Lightning" | "Chaos", number>>) {
+  const out: Record<string, number> = {};
+  for (const t of ["Physical", "Fire", "Cold", "Lightning", "Chaos"] as const) {
+    out[`weapon1${t}Min`] = types[t] ?? 0;
+    out[`weapon1${t}Max`] = types[t] ?? 0;
+  }
+  return out;
+}
+
+describe("PB.1 per-type increased and more buckets", () => {
+  it("physical increase does not apply to fire, cold, lightning or chaos", () => {
+    const calc = new DPSCalc(
+      makeInputs({ ...weaponOnly({ Fire: 100, Cold: 100, Lightning: 100, Chaos: 100 }), physicalDamageIncrease: 50 })
+    );
+    expect(calc.totalDpsWeapon1).toBeCloseTo(400, 6);
+  });
+
+  it("elemental increase adds to the fire bucket, not to physical or chaos", () => {
+    // fire: 100 x (1 + 0.4 + 0.1) = 150 ; physical 100 ; chaos 100
+    const calc = new DPSCalc(
+      makeInputs({
+        ...weaponOnly({ Physical: 100, Fire: 100, Chaos: 100 }),
+        elementalDamageIncrease: 40,
+        fireDamageIncrease: 10,
+      })
+    );
+    expect(calc.getResults().finalFireDamage).toBeCloseTo(150, 6);
+    expect(calc.getResults().finalPhysicalDamage).toBeCloseTo(100, 6);
+    expect(calc.getResults().finalChaosDamage).toBeCloseTo(100, 6);
+    expect(calc.totalDpsWeapon1).toBeCloseTo(350, 6);
+  });
+
+  it("per-type more applies only to its own type", () => {
+    // physical 100 x 1.2 = 120 ; cold 100 x 1.5 (increased) = 150 => 270
+    const calc = new DPSCalc(
+      makeInputs({ ...weaponOnly({ Physical: 100, Cold: 100 }), physicalDamageMore: 20, coldDamageIncrease: 50 })
+    );
+    expect(calc.totalDpsWeapon1).toBeCloseTo(270, 6);
+  });
+
+  it("attack increase applies to every type", () => {
+    const calc = new DPSCalc(
+      makeInputs({ ...weaponOnly({ Physical: 100, Lightning: 100 }), attackDamageIncrease: 50 })
+    );
+    expect(calc.totalDpsWeapon1).toBeCloseTo(300, 6);
+  });
+
+  it("per-type results sum to the total DPS", () => {
+    const r = new DPSCalc(
+      makeInputs({ ...weaponOnly({ Physical: 80, Fire: 40, Chaos: 20 }), critChance: 30, critDamage: 250 })
+    ).getResults();
+    const sum =
+      r.finalPhysicalDamage + r.finalFireDamage + r.finalColdDamage + r.finalLightningDamage + r.finalChaosDamage;
+    expect(sum).toBeCloseTo(r.totalDpsWeapon1, 9);
+  });
+});
+
+describe("PB.2 enemy resistance, penetration and exposure", () => {
+  it("enemy elemental resistance reduces fire damage", () => {
+    const calc = new DPSCalc(makeInputs({ ...weaponOnly({ Fire: 100 }), enemyElementalResistance: 50 }));
+    expect(calc.totalDpsWeapon1).toBeCloseTo(50, 6);
+  });
+
+  it("penetration lowers positive resistance", () => {
+    const calc = new DPSCalc(
+      makeInputs({ ...weaponOnly({ Fire: 100 }), enemyElementalResistance: 50, resPenetration: 20 })
+    );
+    expect(calc.totalDpsWeapon1).toBeCloseTo(70, 6);
+  });
+
+  it("regression: penetration against 0% resistance is a no-op (old engine gave x1.2)", () => {
+    const calc = new DPSCalc(makeInputs({ ...weaponOnly({ Fire: 100 }), resPenetration: 20 }));
+    expect(calc.totalDpsWeapon1).toBeCloseTo(100, 6);
+  });
+
+  it("exposure defaults to -30% and can push resistance negative; penetration then stops", () => {
+    // 10 - 30 = -20% => x1.2 ; penetration cannot go further below 0
+    const calc = new DPSCalc(
+      makeInputs({
+        ...weaponOnly({ Cold: 100 }),
+        enemyElementalResistance: 10,
+        exposure: true,
+        exposureMagnitude: undefined,
+        resPenetration: 50,
+      })
+    );
+    expect(calc.totalDpsWeapon1).toBeCloseTo(120, 6);
+  });
+
+  it("exposure and penetration together: 50 - 30 = 20, then 20 pen => 0%", () => {
+    const calc = new DPSCalc(
+      makeInputs({
+        ...weaponOnly({ Lightning: 100 }),
+        enemyElementalResistance: 50,
+        exposure: true,
+        exposureMagnitude: 30,
+        resPenetration: 20,
+      })
+    );
+    expect(calc.totalDpsWeapon1).toBeCloseTo(100, 6);
+  });
+
+  it("elemental resistance and penetration do not touch physical or chaos; chaos has its own resistance", () => {
+    const calc = new DPSCalc(
+      makeInputs({
+        ...weaponOnly({ Physical: 100, Chaos: 100 }),
+        enemyElementalResistance: 75,
+        resPenetration: 50,
+        enemyChaosResistance: 25,
+      })
+    );
+    expect(calc.getResults().finalPhysicalDamage).toBeCloseTo(100, 6);
+    expect(calc.getResults().finalChaosDamage).toBeCloseTo(75, 6);
+  });
+});
+
+describe("PB.3 shock is a separate damage-taken multiplier", () => {
+  it("100 base, 50% increased physical, 20% shock => 180 (old additive model gave 170)", () => {
+    const calc = new DPSCalc(makeInputs({ physicalDamageIncrease: 50, shock: true, shockMagnitude: 20 }));
+    expect(calc.totalDpsWeapon1).toBeCloseTo(180, 6);
+  });
+
+  it("defaults to 20% when no magnitude is given, and does nothing when off", () => {
+    expect(new DPSCalc(makeInputs({ shock: true, shockMagnitude: undefined })).totalDpsWeapon1).toBeCloseTo(120, 6);
+    expect(new DPSCalc(makeInputs({ shock: false, shockMagnitude: 50 })).totalDpsWeapon1).toBeCloseTo(100, 6);
+  });
+});
+
+describe("PB.4 and PB.5 removed multipliers", () => {
+  it("electrocution and the old support toggles no longer change damage", () => {
+    const calc = new DPSCalc(
+      makeInputs({
+        electrocution: true,
+        electrocutionDuration: 50,
+        martialTempo: true,
+        primalArmament: true,
+        lightningInfusion: true,
+        iceBite: true,
+      })
+    );
+    expect(calc.totalDpsWeapon1).toBeCloseTo(100, 6);
+  });
+});
+
+describe("PB.6 bow damage and projectiles", () => {
+  it("bow damage applies only when the weapon is a bow", () => {
+    expect(new DPSCalc(makeInputs({ bowDamage: 50 })).totalDpsWeapon1).toBeCloseTo(100, 6);
+    expect(new DPSCalc(makeInputs({ bowDamage: 50, weapon1IsBow: true })).totalDpsWeapon1).toBeCloseTo(150, 6);
+  });
+
+  it("bow damage changes a bow vs non-bow comparison", () => {
+    const calc = new DPSCalc(
+      makeInputs({ weapon2PhysicalMin: 100, weapon2PhysicalMax: 100, weapon2IsBow: true, bowDamage: 50 })
+    );
+    expect(calc.dpsIncrease).toBeCloseTo(0.5, 6);
+  });
+
+  it("multiplies by the projectiles-that-hit input", () => {
+    expect(new DPSCalc(makeInputs({ totalSkillProjectiles: 3 })).totalDpsWeapon1).toBeCloseTo(300, 6);
+  });
+});
+
+describe("PB.7 crit model", () => {
+  it("defaults to a 200% multiplier (+100% Critical Damage Bonus)", () => {
+    const calc = new DPSCalc(makeInputs({ critChance: 50, critDamage: undefined }));
+    expect(calc.totalDpsWeapon1).toBeCloseTo(150, 6);
+  });
+
+  it("does not cap crit chance at 95%", () => {
+    expect(new DPSCalc(makeInputs({ critChance: 97, critDamage: 200 })).totalDpsWeapon1).toBeCloseTo(197, 6);
+  });
+
+  it("clamps crit chance to 100%", () => {
+    expect(new DPSCalc(makeInputs({ critChance: 120, critDamage: 200 })).totalDpsWeapon1).toBeCloseTo(200, 6);
   });
 });
