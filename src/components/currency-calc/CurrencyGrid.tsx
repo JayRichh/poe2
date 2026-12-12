@@ -1,7 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
+import { Search } from "lucide-react";
 
+import { useMemo, useState } from "react";
+
+import { Input } from "~/components/ui/Input";
 import { CurrencyGroup, groupCurrencies } from "~/lib/currencies/utils";
 
 import { CurrencyIcon } from "./CurrencyIcon";
@@ -31,10 +34,31 @@ const GROUP_LABELS: Record<CurrencyGroup, { title: string; description: string }
 
 export function CurrencyGrid() {
   const groupedCurrencies = useMemo(() => groupCurrencies(), []);
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const groups = Object.entries(groupedCurrencies)
+    .map(([group, currencies]) => [group, currencies.filter((c) => c.name.toLowerCase().includes(q))] as const)
+    .filter(([, currencies]) => currencies.length > 0);
 
   return (
     <div className="space-y-24">
-      {Object.entries(groupedCurrencies).map(([group, currencies]) => (
+      <div className="relative mx-auto max-w-md">
+        <Input
+          type="search"
+          placeholder="Search currency..."
+          className="pl-10"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          aria-label="Search currency"
+        />
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+      </div>
+      {groups.length === 0 && (
+        <p className="text-center text-muted-foreground" role="status">
+          No currency matches
+        </p>
+      )}
+      {groups.map(([group, currencies]) => (
         <section key={group} className="relative">
           <div className="max-w-2xl mx-auto text-center mb-12">
             <h2 className="text-2xl font-bold mb-3">
