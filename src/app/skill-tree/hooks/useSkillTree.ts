@@ -21,6 +21,9 @@ import { useUrlState } from "./useUrlState";
 
 type NodeId = string;
 
+/** Below Tailwind's md breakpoint. */
+const PHONE_QUERY = "(max-width: 767px)";
+
 interface BuildState {
   nodes: NodeId[];
   ascendancy: string;
@@ -46,6 +49,9 @@ export function useSkillTree() {
   const [searchTerm, setSearchTerm] = useState("");
   const [isRegexSearch, setIsRegexSearch] = useState(false);
   const [importStatus, setImportStatus] = useState<ImportStatus | null>(null);
+  /** Issue #48: ids in a shared ?p= link that the current tree no longer has. */
+  const [removedNodeCount, setRemovedNodeCount] = useState(0);
+  const urlNodeIdsRef = useRef<NodeId[] | null>(null);
 
   // Filter states
   const [highlightKeystones, setHighlightKeystones] = useState(false);
@@ -78,6 +84,7 @@ export function useSkillTree() {
   // URL state handling
   const handleNodesLoad = useCallback(
     (nodes: NodeId[]) => {
+      urlNodeIdsRef.current = nodes;
       const nodeSet = new Set(treeDataRef ? filterKnownNodeIds(nodes, treeDataRef.nodes) : nodes);
       setAllocatedNodes(nodeSet);
       if (!isInitialLoad.current) {
@@ -107,7 +114,22 @@ export function useSkillTree() {
   useEffect(() => {
     if (!treeDataRef) return;
     setAllocatedNodes((prev) => pruneUnknownNodes(prev, treeDataRef.nodes) as Set<NodeId>);
+    const urlIds = urlNodeIdsRef.current;
+    if (urlIds) {
+      urlNodeIdsRef.current = null;
+      const unique = new Set(urlIds);
+      setRemovedNodeCount(unique.size - filterKnownNodeIds([...unique], treeDataRef.nodes).length);
+    }
   }, [treeDataRef]);
+
+  // Phones: start with both sidebars shut so the canvas has room. Read in an
+  // effect, not a state initializer, to keep the first render hydration-safe.
+  useEffect(() => {
+    if (window.matchMedia(PHONE_QUERY).matches) {
+      setLeftSidebarVisible(false);
+      setRightSidebarVisible(false);
+    }
+  }, []);
 
   // Update URL when state changes
   useEffect(() => {
@@ -234,16 +256,22 @@ export function useSkillTree() {
   const resetTree = useCallback((): void => {
     setAllocatedNodes(new Set());
     setSelectedNode(null);
+    setRemovedNodeCount(0);
     clearHistory();
   }, [clearHistory]);
 
+  // On a phone only one sidebar is open at a time; each covers the canvas.
   const toggleLeftSidebar = useCallback((): void => {
-    setLeftSidebarVisible((prev) => !prev);
-  }, []);
+    const open = !leftSidebarVisible;
+    setLeftSidebarVisible(open);
+    if (open && window.matchMedia(PHONE_QUERY).matches) setRightSidebarVisible(false);
+  }, [leftSidebarVisible]);
 
   const toggleRightSidebar = useCallback((): void => {
-    setRightSidebarVisible((prev) => !prev);
-  }, []);
+    const open = !rightSidebarVisible;
+    setRightSidebarVisible(open);
+    if (open && window.matchMedia(PHONE_QUERY).matches) setLeftSidebarVisible(false);
+  }, [rightSidebarVisible]);
 
   // Import/Export functionality
   const handleExport = useCallback((): void => {
@@ -379,6 +407,8 @@ export function useSkillTree() {
     isRegexSearch,
     setIsRegexSearch,
     importStatus,
+    removedNodeCount,
+    dismissRemovedNodes: () => setRemovedNodeCount(0),
 
     // Filter state
     highlightKeystones,
