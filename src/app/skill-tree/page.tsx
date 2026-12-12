@@ -1,10 +1,10 @@
 import type { Metadata, ResolvingMetadata } from "next";
-import { getImageProps } from "next/image";
 
 import { generateDynamicMetadata } from "~/utils/metadata";
 
 import { SkillTreeClient } from "./SkillTreeClient";
 import { ascendancyImageSlug, hasAscendancyImage, knownAscendancyName } from "./utils/buildImport";
+import { treeImage } from "./utils/treeImage";
 
 type Props = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
 
@@ -33,18 +33,9 @@ export async function generateMetadata(
   });
 }
 
-// #68: the tree canvas is client-only, so the browser found its image only after the JS ran.
-// Preloading the same srcset from the server HTML starts the LCP image download at once.
-const { props: treeImage } = getImageProps({
-  src: "/skill-tree.png",
-  alt: "",
-  width: 2048,
-  height: 2048,
-  quality: 75,
-  sizes: "100vw",
-});
-
 export default function SkillTreePage() {
+  // #68: the tree canvas is client-only; preloading its image from the server HTML
+  // starts the LCP download before the JS runs.
   return (
     <>
       <link
