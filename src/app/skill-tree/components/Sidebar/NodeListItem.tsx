@@ -2,7 +2,7 @@
 
 import React from "react";
 
-import { highlightText } from "../../utils/textHighlighting";
+import { highlightStatHtml } from "../../utils/textHighlighting";
 import { TreeNodeData } from "../TreeViewer/data";
 
 interface NodeListItemProps {
@@ -62,7 +62,7 @@ export function NodeListItem({
         <div
           className="text-xs text-foreground-secondary mb-2"
           dangerouslySetInnerHTML={{
-            __html: highlightText(node.description[0]),
+            __html: highlightStatHtml(node.description[0]),
           }}
         />
       )}
@@ -113,7 +113,7 @@ export function NodeListItem({
             key={index}
             className="text-sm text-foreground-secondary mb-2"
             dangerouslySetInnerHTML={{
-              __html: highlightText(desc),
+              __html: highlightStatHtml(desc),
             }}
           />
         ))}

@@ -33,7 +33,8 @@ export function SkillTreeLayoutClient({ children }: { children: React.ReactNode 
       <div
         className="flex flex-col w-full overflow-hidden bg-background"
         style={{
-          height: "calc((var(--vh, 0vh) * 100) - 4rem)",
+          // 1vh fallback: with 0vh the server render had no height and the section below jumped on hydration.
+          height: "calc((var(--vh, 1vh) * 100) - 4rem)",
         }}
       >
         <div className="flex-1 relative">{children}</div>

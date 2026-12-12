@@ -21,6 +21,9 @@ import { useUrlState } from "./useUrlState";
 
 type NodeId = string;
 
+/** Below Tailwind's lg breakpoint: phones and portrait tablets, where two sidebars leave no canvas. */
+const PHONE_QUERY = "(max-width: 1023px)";
+
 interface BuildState {
   nodes: NodeId[];
   ascendancy: string;
@@ -46,6 +49,9 @@ export function useSkillTree() {
   const [searchTerm, setSearchTerm] = useState("");
   const [isRegexSearch, setIsRegexSearch] = useState(false);
   const [importStatus, setImportStatus] = useState<ImportStatus | null>(null);
+  /** Issue #48: ids in a shared ?p= link that the current tree no longer has. */
+  const [removedNodeCount, setRemovedNodeCount] = useState(0);
+  const urlNodeIdsRef = useRef<NodeId[] | null>(null);
 
   // Filter states
   const [highlightKeystones, setHighlightKeystones] = useState(false);
@@ -58,8 +64,10 @@ export function useSkillTree() {
   const [showSkillDetails, setShowSkillDetails] = useState(true);
 
   // Sidebar visibility
-  const [leftSidebarVisible, setLeftSidebarVisible] = useState(true);
-  const [rightSidebarVisible, setRightSidebarVisible] = useState(true);
+  // null until toggled: CSS shows them shut below lg and open from lg, so the
+  // server render matches every screen and the layout does not shift on load.
+  const [leftSidebarVisible, setLeftSidebarVisible] = useState<boolean | null>(null);
+  const [rightSidebarVisible, setRightSidebarVisible] = useState<boolean | null>(null);
 
   // Prevent initial state updates from triggering URL changes
   const isInitialLoad = useRef(true);
@@ -78,6 +86,7 @@ export function useSkillTree() {
   // URL state handling
   const handleNodesLoad = useCallback(
     (nodes: NodeId[]) => {
+      urlNodeIdsRef.current = nodes;
       const nodeSet = new Set(treeDataRef ? filterKnownNodeIds(nodes, treeDataRef.nodes) : nodes);
       setAllocatedNodes(nodeSet);
       if (!isInitialLoad.current) {
@@ -107,6 +116,12 @@ export function useSkillTree() {
   useEffect(() => {
     if (!treeDataRef) return;
     setAllocatedNodes((prev) => pruneUnknownNodes(prev, treeDataRef.nodes) as Set<NodeId>);
+    const urlIds = urlNodeIdsRef.current;
+    if (urlIds) {
+      urlNodeIdsRef.current = null;
+      const unique = new Set(urlIds);
+      setRemovedNodeCount(unique.size - filterKnownNodeIds([...unique], treeDataRef.nodes).length);
+    }
   }, [treeDataRef]);
 
   // Update URL when state changes
@@ -234,16 +249,24 @@ export function useSkillTree() {
   const resetTree = useCallback((): void => {
     setAllocatedNodes(new Set());
     setSelectedNode(null);
+    setRemovedNodeCount(0);
     clearHistory();
   }, [clearHistory]);
 
+  // Below lg only one sidebar is open at a time; each covers the canvas.
   const toggleLeftSidebar = useCallback((): void => {
-    setLeftSidebarVisible((prev) => !prev);
-  }, []);
+    const narrow = window.matchMedia(PHONE_QUERY).matches;
+    const open = !(leftSidebarVisible ?? !narrow);
+    setLeftSidebarVisible(open);
+    if (open && narrow) setRightSidebarVisible(false);
+  }, [leftSidebarVisible]);
 
   const toggleRightSidebar = useCallback((): void => {
-    setRightSidebarVisible((prev) => !prev);
-  }, []);
+    const narrow = window.matchMedia(PHONE_QUERY).matches;
+    const open = !(rightSidebarVisible ?? !narrow);
+    setRightSidebarVisible(open);
+    if (open && narrow) setLeftSidebarVisible(false);
+  }, [rightSidebarVisible]);
 
   // Import/Export functionality
   const handleExport = useCallback((): void => {
@@ -379,6 +402,8 @@ export function useSkillTree() {
     isRegexSearch,
     setIsRegexSearch,
     importStatus,
+    removedNodeCount,
+    dismissRemovedNodes: () => setRemovedNodeCount(0),
 
     // Filter state
     highlightKeystones,

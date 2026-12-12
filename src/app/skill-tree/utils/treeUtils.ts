@@ -1,14 +1,4 @@
-import DOMPurify from "isomorphic-dompurify";
-
-import {
-  Keyword,
-  KeywordMap,
-  NodeType,
-  Skill,
-  SkillMap,
-  TreeData,
-  TreeNodeData,
-} from "../types/tree";
+import { TreeNodeData } from "../types/tree";
 
 interface Position {
   x: number;
@@ -22,106 +12,8 @@ interface Dimensions {
 
 // Cache for various operations
 const regexCache = new Map<string, RegExp>();
-const highlightRegexCache = new Map<string, RegExp>();
 const searchResultsCache = new Map<string, Set<string>>();
 const escapeRegex = /[.*+?^${}()|[\]\\]/g;
-
-// Existing utility functions
-export function mergeDatas<T extends { name: string; nodes: string[] }>(arrays: T[]): T[] {
-  const merged: { [key: string]: T } = {};
-
-  arrays.forEach((v) => {
-    const key = v.name;
-    if (!merged[key]) {
-      merged[key] = { ...v };
-    } else {
-      merged[key].nodes = [...new Set([...merged[key].nodes, ...v.nodes])];
-    }
-  });
-
-  return Object.values(merged);
-}
-
-export function getDataForDescription(
-  data: KeywordMap | SkillMap,
-  description: string,
-  nodeId: string
-): (Keyword | Skill)[] {
-  return Object.keys(data)
-    .filter((keyword) => description.toLowerCase().includes(keyword.toLowerCase()))
-    .map((k) => ({ ...data[k], nodes: [nodeId] }));
-}
-
-export function getKeywordsForDescription(
-  description: string[],
-  nodeId: string,
-  keywordData: KeywordMap
-): Keyword[] {
-  const keywords = getDataForDescription(keywordData, description.join(" "), nodeId) as Keyword[];
-  const keywordKeywords = getDataForDescription(
-    keywordData,
-    keywords.map((k) => k.stats.join(" ")).join(" "),
-    nodeId
-  ) as Keyword[];
-  return mergeDatas([...keywords, ...keywordKeywords]);
-}
-
-export function getSkillsForDescription(
-  description: string[],
-  nodeId: string,
-  skillData: SkillMap
-): Skill[] {
-  return getDataForDescription(skillData, description.join(" "), nodeId) as Skill[];
-}
-
-export function getSkillsAndKeywords(
-  description: string[],
-  nodeId: string,
-  skillData: SkillMap,
-  keywordData: KeywordMap
-): { keywords: Keyword[]; skills: Skill[] } {
-  const skills = getSkillsForDescription(description, nodeId, skillData).map((s) => ({
-    ...s,
-    description: s.stats.join(" "),
-  }));
-
-  const skillDescription = skills.map((s) => s.description).join(" ");
-  const keywords = getKeywordsForDescription(
-    [skillDescription.concat(description.join(" "))],
-    nodeId,
-    keywordData
-  ).map((k) => ({ ...k, description: k.stats.join(" ") }));
-
-  return { keywords, skills };
-}
-
-function getHighlightRegex(data: SkillMap | KeywordMap): RegExp {
-  const key = Object.keys(data).join("|");
-  if (highlightRegexCache.has(key)) {
-    return highlightRegexCache.get(key)!;
-  }
-
-  const regex = new RegExp(`\\b(${key})\\b`, "gi");
-  highlightRegexCache.set(key, regex);
-  return regex;
-}
-
-export function highlight(text: string, className: string, data: SkillMap | KeywordMap): string {
-  const regex = getHighlightRegex(data);
-  return text.replace(regex, (match) => `<span class="${className}">${match}</span>`);
-}
-
-export function highlightKeywords(text: string, keywordData: KeywordMap): string {
-  return highlight(text, "is-keyword", keywordData);
-}
-
-export function highlightSkills(text: string, skillData: SkillMap): string {
-  return highlight(text, "is-skill", skillData);
-}
-
-export function sanitizeString(text: string): string {
-  return DOMPurify.sanitize(text);
-}
 
 export function clampPanOffsets(
   newPanOffset: Position,
@@ -163,6 +55,55 @@ export function calculateZoomPanOffset(
   return {
     x: mousePosition.x - worldX * newScale,
     y: mousePosition.y - worldY * newScale,
+  };
+}
+
+export interface ViewTransform {
+  scale: number;
+  pan: Position;
+}
+
+/**
+ * Two-finger pinch from a snapshot taken when the second finger landed: the
+ * tree point under the starting midpoint stays under the current midpoint.
+ * Points are in container coordinates.
+ */
+export function pinchTransform(
+  start: ViewTransform & { a: Position; b: Position },
+  a: Position,
+  b: Position,
+  minScale: number,
+  maxScale: number
+): ViewTransform {
+  const startDistance = Math.hypot(start.b.x - start.a.x, start.b.y - start.a.y);
+  if (startDistance === 0) return { scale: start.scale, pan: start.pan };
+  const distance = Math.hypot(b.x - a.x, b.y - a.y);
+  const scale = Math.max(minScale, Math.min(maxScale, (start.scale * distance) / startDistance));
+  const startMid = { x: (start.a.x + start.b.x) / 2, y: (start.a.y + start.b.y) / 2 };
+  const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  const worldX = (startMid.x - start.pan.x) / start.scale;
+  const worldY = (startMid.y - start.pan.y) / start.scale;
+  return { scale, pan: { x: mid.x - worldX * scale, y: mid.y - worldY * scale } };
+}
+
+/**
+ * Tooltip position beside an anchor: right and slightly up by default, flipped
+ * left or up when it would cross the right or bottom edge, then clamped inside.
+ */
+export function placeTooltip(
+  anchor: Position,
+  size: Dimensions,
+  bounds: Dimensions,
+  offset = 20,
+  margin = 8
+): Position {
+  let x = anchor.x + offset;
+  if (x + size.width > bounds.width - margin) x = anchor.x - offset - size.width;
+  let y = anchor.y - offset;
+  if (y + size.height > bounds.height - margin) y = anchor.y + offset - size.height;
+  return {
+    x: Math.max(margin, Math.min(x, bounds.width - margin - size.width)),
+    y: Math.max(margin, Math.min(y, bounds.height - margin - size.height)),
   };
 }
 
@@ -244,7 +185,6 @@ export function searchNodes(
 if (typeof window !== "undefined") {
   window.addEventListener("blur", () => {
     regexCache.clear();
-    highlightRegexCache.clear();
     searchResultsCache.clear();
   });
 }

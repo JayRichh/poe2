@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo } from "react";
-import type { CSSProperties } from "react";
 
 import { TreeNodeData } from "./data";
 import { EFFECT_COLORS, NODE_STYLES, getNodeStyle } from "./data";
@@ -14,8 +13,19 @@ interface TreeNodeProps {
   isPath: boolean;
   imageSize: { width: number; height: number };
   onClick: (node: TreeNodeData) => void;
-  onMouseEnter: (node: TreeNodeData) => void;
-  onMouseLeave: (node: TreeNodeData) => void;
+  /** Shows the tooltip: mouse or pen hover, or keyboard focus. Never a finger tap. */
+  onHoverStart: (node: TreeNodeData) => void;
+  onHoverEnd: (node: TreeNodeData) => void;
+  /** Id of the tooltip while it describes this node. */
+  describedBy?: string;
+}
+
+function isKeyboardFocus(el: Element): boolean {
+  try {
+    return el.matches(":focus-visible");
+  } catch {
+    return true;
+  }
 }
 
 const TreeNode = React.memo(function TreeNode({
@@ -26,8 +36,9 @@ const TreeNode = React.memo(function TreeNode({
   isPath,
   imageSize,
   onClick,
-  onMouseEnter,
-  onMouseLeave,
+  onHoverStart,
+  onHoverEnd,
+  describedBy,
 }: TreeNodeProps) {
   const nodeStyles = getNodeStyle(node.type);
   const scale = isSelected ? 1.2 : isHighlighted ? 1.1 : isPath ? 1.05 : 1;
@@ -54,26 +65,22 @@ const TreeNode = React.memo(function TreeNode({
       borderColor: `${colors.border}${Math.round(glowOpacity * 255)
         .toString(16)
         .padStart(2, "0")}`,
-      transform: `translate3d(0,0,0) scale(${scale})`,
-      willChange: "transform, opacity",
-      backfaceVisibility: "hidden" as CSSProperties["backfaceVisibility"],
-      perspective: 1000,
-      WebkitFontSmoothing: "antialiased" as CSSProperties["WebkitFontSmoothing"],
+      // PD.39: no will-change, perspective or transform on resting nodes. Each one is its
+      // own paint chunk or layer, and thousands of them dominated load (Layerize, Paint).
+      transform: scale === 1 ? undefined : `scale(${scale})`,
       // Use CSS custom properties for glow effect
       ["--glow-color" as string]: `rgba(${colors.rgb},${glowOpacity})`,
       ["--glow-size" as string]: `${glowIntensity}px`,
     };
   }, [node.type, isSelected, isHighlighted, isAllocated, isPath, size, scale]);
 
-  // Calculate absolute position in pixels
+  // Centre on the node's point with plain offsets rather than a transform (see above).
   const positionStyle = useMemo(
     () => ({
-      left: `${node.position.x * imageSize.width}px`,
-      top: `${node.position.y * imageSize.height}px`,
-      transform: "translate3d(-50%, -50%, 0)",
-      willChange: "transform",
+      left: `${node.position.x * imageSize.width - size / 2}px`,
+      top: `${node.position.y * imageSize.height - size / 2}px`,
     }),
-    [node.position.x, node.position.y, imageSize.width, imageSize.height]
+    [node.position.x, node.position.y, imageSize.width, imageSize.height, size]
   );
 
   const handleClick = (e: React.MouseEvent) => {
@@ -94,23 +101,25 @@ const TreeNode = React.memo(function TreeNode({
         }
       }}
       aria-label={`${node.name}${isAllocated ? " (allocated)" : ""}`}
+      aria-describedby={describedBy}
       data-node-id={node.id}
       data-allocated={isAllocated ? "true" : "false"}
-      className={`absolute cursor-pointer
-        ${isSelected ? "z-50" : isHighlighted ? "z-40" : isPath ? "z-35" : "z-30"}`}
+      className={`absolute cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
+        ${isSelected ? "z-50" : isHighlighted ? "z-40" : isPath ? "z-[35]" : ""}`}
       style={positionStyle}
       onClick={handleClick}
-      onMouseEnter={() => onMouseEnter(node)}
-      onMouseLeave={() => onMouseLeave(node)}
+      onPointerEnter={(e) => e.pointerType !== "touch" && onHoverStart(node)}
+      onPointerLeave={(e) => e.pointerType !== "touch" && onHoverEnd(node)}
+      onFocus={(e) => isKeyboardFocus(e.currentTarget) && onHoverStart(node)}
+      onBlur={() => onHoverEnd(node)}
     >
       <div
         className={`
           rounded-full border-2 relative
-          before:absolute before:inset-[-8px] before:rounded-full before:opacity-0
-          before:transition-opacity before:duration-200
           ${
+            // The glow pseudo-element exists only on lit nodes: one per node was ~4,900 extra boxes.
             isSelected || isHighlighted || isPath
-              ? "before:opacity-100 before:bg-[radial-gradient(circle,var(--glow-color)_0%,transparent_70%)]"
+              ? "before:absolute before:inset-[-8px] before:rounded-full before:bg-[radial-gradient(circle,var(--glow-color)_0%,transparent_70%)]"
               : ""
           }
         `}
