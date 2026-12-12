@@ -74,10 +74,10 @@ export default async function MechanicPage({ params }: PageProps) {
       titleAsH1
       sections={[
         {
+          ...mechanic.sections[0],
           title: mechanic.title,
           content: mechanic.sections[0]?.content || [mechanic.description],
           subsections: mechanic.sections[0]?.subsections || [],
-          image: mechanic.sections[0]?.image,
         },
         ...mechanic.sections.slice(1),
       ]}

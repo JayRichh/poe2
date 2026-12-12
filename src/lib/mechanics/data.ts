@@ -25,6 +25,19 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
     sections: [
       {
         title: "Ailment Overview",
+        // Every cell is taken from the subsection text below (PD.15: no new text).
+        table: {
+          caption: "Ailments at a glance",
+          columns: ["Ailment", "Kind", "Effect", "Build-up"],
+          rows: [
+            ["Ignite", "Damaging", "Fire damage over time", "About 1% chance per 5% of the ailment threshold dealt as fire (Flammability)"],
+            ["Poison", "Damaging", "Stacks as chaos damage over time", "—"],
+            ["Bleed", "Damaging", "Physical damage over time", "Static chance, not threshold-scaled"],
+            ["Shock", "Non-damaging", "Target takes increased damage", "About 1% chance per 4% of the ailment threshold dealt as lightning"],
+            ["Freeze", "Non-damaging", "Locks the target in place", "Scales with cold relative to the target's threshold"],
+            ["Chill", "Non-damaging", "Slows the target", "Scales with cold relative to the target's threshold"],
+          ],
+        },
         content: [
           "PoE2 uses an ailment-threshold model rather than a flat per-hit chance. Each target has an ailment threshold roughly equal to half of its maximum life, and the size of your hit relative to that threshold determines how much you build toward an ailment.",
           "Non-damaging ailments (Shock, Freeze, Chill, Electrocute, Heavy Stun, Pin) and damaging ailments (Ignite, Poison, Bleed) scale differently. Larger hits relative to the target build ailments faster, which is why bosses with very high thresholds are harder to freeze or shock.",
