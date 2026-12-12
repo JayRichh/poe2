@@ -52,6 +52,15 @@ function latestDate(posts: Array<{ date?: string }>): Date | undefined {
   return times.length > 0 ? new Date(Math.max(...times)) : undefined;
 }
 
+/**
+ * One-line hotfix notes (a single bullet) are too thin to index on their own.
+ * They stay reachable from the patch-notes index, just not listed here.
+ */
+function isOneLineHotfix(post: { type?: string; title?: string; content?: string }): boolean {
+  if (post.type !== "patch-note" || !/hotfix/i.test(post.title ?? "")) return false;
+  return (post.content?.match(/<li[\s>]/gi) ?? []).length <= 1;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE.url;
   const allNews = await NewsService.getAllNews();
@@ -100,7 +109,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // News + patch-note articles — real publish dates.
   const newsFallback = dateOverrides.get("/news") ?? getContentLastModified("/news");
-  const newsRoutes: Entry[] = allNews.map((news) => {
+  const newsRoutes: Entry[] = allNews.filter((news) => !isOneLineHotfix(news)).map((news) => {
     const parsed = news.date ? new Date(news.date) : newsFallback;
     const lastModified = !parsed || Number.isNaN(parsed.getTime()) ? newsFallback : parsed;
 
