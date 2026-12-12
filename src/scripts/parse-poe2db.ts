@@ -9,8 +9,9 @@ const clean = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").t
 const toUsPath = (href: string) =>
   href.startsWith("/us/") || /^https?:/.test(href) ? href : `/us/${href.replace(/^\//, "")}`;
 
-/** Tabs that repeat other tabs or are not item lists. */
-const SKIPPED_TAB = /\bRef\b|Gemcutting|Tier Level|Drop Level|Modifiers Calc/;
+/** Tabs that repeat other tabs or are not item lists (anointment passives, map recipes, tables). */
+const SKIPPED_TAB =
+  /\bRef\b|Gemcutting|Tier Level|Drop Level|Modifiers Calc|Passives|Recipes|Penalty|Levels|Content|EndGame Maps/;
 
 const tabName = (doc: Document, paneId: string) =>
   clean(doc.querySelector(`.nav-link[href="#${paneId}"]`)?.textContent);
@@ -53,8 +54,10 @@ function parseCard(card: Element, category: string): ItemBase | null {
 export function parseItemCards(doc: Document): ItemBase[] {
   const items: ItemBase[] = [];
   const seen = new Set<string>();
-  for (const pane of Array.from(doc.querySelectorAll(".tab-content > .tab-pane[id]"))) {
-    const name = tabName(doc, pane.id);
+  const panes = Array.from(doc.querySelectorAll(".tab-content > .tab-pane[id]")).map(
+    (pane) => [pane, tabName(doc, pane.id)] as const
+  );
+  for (const [pane, name] of panes) {
     if (!name || SKIPPED_TAB.test(name)) continue;
     for (const card of Array.from(pane.querySelectorAll(".d-flex.border-top.rounded"))) {
       const item = parseCard(card, name);
