@@ -81,7 +81,6 @@ export async function scrapePatchNotes(
   );
 }
 
-/** Union by id (incoming wins on a shared id), newest first. Curated entries survive. */
 /** Required fields of a scraped note; returns the first bad id, if any. */
 export function findMalformedNote(posts: NewsPost[]): string | undefined {
   return posts.find(
@@ -89,6 +88,7 @@ export function findMalformedNote(posts: NewsPost[]): string | undefined {
   )?.id;
 }
 
+/** Union by id (incoming wins on a shared id), newest first. Curated entries survive. */
 export function mergeById(existing: NewsPost[], incoming: NewsPost[]): NewsPost[] {
   const byId = new Map(existing.map((p) => [p.id, p]));
   for (const p of incoming) byId.set(p.id, p);

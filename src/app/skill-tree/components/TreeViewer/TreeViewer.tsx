@@ -497,6 +497,8 @@ export function TreeViewer({
       style={{ cursor: isPanning ? "grabbing" : "grab", touchAction: "none" }}
       onPointerDown={handlePointerDown}
       onClickCapture={handleClickCapture}
+      // #71: a key press after a finger tap allocates like any keyboard user, not as a touch.
+      onKeyDownCapture={() => (lastPointerTypeRef.current = "keyboard")}
     >
       {/* Zoom Controls */}
       <div className="absolute top-4 right-4 z-50 flex flex-col gap-2">
