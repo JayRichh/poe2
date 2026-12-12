@@ -416,6 +416,12 @@ export function SkillTreeClient() {
             showSkillDetails={showSkillDetails}
             nodes={treeData?.nodes}
           />
+          <button
+            onClick={() => handleNodeAllocate(selectedNode)}
+            className="mt-4 w-full rounded-lg bg-primary px-4 py-2.5 font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            {allocatedNodes.has(selectedNode.id) ? "Refund" : "Allocate"} {selectedNode.name}
+          </button>
         </div>
       )}
     </main>

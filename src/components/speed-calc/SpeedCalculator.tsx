@@ -20,6 +20,7 @@ export function SpeedCalculator() {
     addModifier,
     updateModifier,
     removeModifier,
+    reset,
   } = useSpeedCalculator();
 
   return (
@@ -125,6 +126,12 @@ export function SpeedCalculator() {
           <ActionResults action={action} actionLabel={state.actionLabel} />
         </div>
       </Card>
+
+      <div className="flex justify-end">
+        <Button variant="ghost" size="sm" onClick={reset}>
+          Reset to defaults
+        </Button>
+      </div>
     </div>
   );
 }

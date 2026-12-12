@@ -7,6 +7,7 @@ interface RawEntry {
   stats?: string[];
   description?: string;
   icon?: string;
+  iconUrl?: string;
 }
 
 /**
@@ -69,6 +70,7 @@ const SKILLS = buildIndex<Skill>(skillsJson as Record<string, RawEntry>, (entry)
   name: entry.name,
   description: cleanStatLines(entry.stats ?? (entry.description ? [entry.description] : [])).join(" "),
   icon: entry.icon,
+  iconUrl: entry.iconUrl,
 }));
 
 const KEYWORDS = buildIndex<Keyword>(keywordsJson as Record<string, RawEntry>, (entry) => ({

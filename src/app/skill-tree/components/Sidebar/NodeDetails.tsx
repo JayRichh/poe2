@@ -68,9 +68,9 @@ export function NodeDetails({
             {node.skills.map((skill) => (
               <div key={skill.name} className="bg-accent rounded-lg p-4">
                 <div className="flex items-start gap-4">
-                  {skill.icon && (
+                  {(skill.icon || skill.iconUrl) && (
                     <img
-                      src={`/skills/${skill.icon}`}
+                      src={skill.icon ? `/skills/${skill.icon}` : skill.iconUrl}
                       alt={skill.name}
                       width={48}
                       height={48}

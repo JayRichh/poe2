@@ -4,6 +4,7 @@ import { generateDynamicMetadata } from "~/utils/metadata";
 
 import { SkillTreeClient } from "./SkillTreeClient";
 import { ascendancyImageSlug, hasAscendancyImage, knownAscendancyName } from "./utils/buildImport";
+import { treeImage } from "./utils/treeImage";
 
 type Props = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
 
@@ -33,5 +34,20 @@ export async function generateMetadata(
 }
 
 export default function SkillTreePage() {
-  return <SkillTreeClient />;
+  // #68: the tree canvas is client-only; preloading its image from the server HTML
+  // starts the LCP download before the JS runs.
+  return (
+    <>
+      <link
+        rel="preload"
+        as="image"
+        href={treeImage.src}
+        imageSrcSet={treeImage.srcSet}
+        imageSizes={treeImage.sizes}
+        fetchPriority="high"
+        crossOrigin="anonymous"
+      />
+      <SkillTreeClient />
+    </>
+  );
 }

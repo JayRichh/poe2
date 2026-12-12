@@ -19,7 +19,9 @@ runMain(async () => {
     validate: () =>
       gems.filter((g) => !g.description).length > gems.length / 10
         ? "over 10% of gems have no description"
-        : gems.find((g) => !g.name || !g.source)?.name,
+        : gems.some((g) => !g.name || !g.source)
+          ? "a gem has no name or source"
+          : undefined,
     compare: (next, prev) =>
       Object.keys(next).length < Object.keys(prev).length ? "fewer skills than before" : undefined,
   });

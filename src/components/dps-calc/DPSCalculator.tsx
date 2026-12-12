@@ -11,7 +11,8 @@ import { TEST_CASES } from "~/lib/test-cases";
 import { DPSCalculatorHeader } from "./DPSCalculatorHeader";
 import { GlobalSettingsPanel } from "./GlobalSettingsPanel";
 import { HistoryPanel } from "./HistoryPanel";
-import { formatDiff, formatDps, ResultsPanel } from "./ResultsPanel";
+import { formatDiff, formatDps } from "./results";
+import { ResultsPanel } from "./ResultsPanel";
 import { WeaponPanel } from "./WeaponPanel";
 
 // Keep only numbers and booleans from panel updates (isBow is a boolean).

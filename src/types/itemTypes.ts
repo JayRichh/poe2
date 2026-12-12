@@ -41,6 +41,9 @@ export interface ItemCategory {
   url: string;
   items: ItemBase[];
   modifiers?: ItemModifier[];
+  /** Page the category was scraped from, and when. */
+  source?: string;
+  scrapedAt?: string;
 }
 
 export interface ItemGroup {

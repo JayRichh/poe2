@@ -17,6 +17,7 @@ export function CurrencyCalculator() {
     handleInputChange,
     calculateConversion,
     reset,
+    clearHistory,
     error,
   } = useCurrencyCalculator();
 
@@ -44,7 +45,18 @@ export function CurrencyCalculator() {
 
         <div className="lg:border-l border-border/60 bg-muted/10 backdrop-blur-sm p-6">
           <div className="space-y-1 mb-6">
-            <h3 className="text-lg font-semibold">Conversion History</h3>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-lg font-semibold">Conversion History</h3>
+              {history.length > 0 && (
+                <button
+                  type="button"
+                  onClick={clearHistory}
+                  className="rounded-md px-2 py-1 text-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
             <p className="text-sm text-muted-foreground">
               Recent currency conversions and their rates
             </p>

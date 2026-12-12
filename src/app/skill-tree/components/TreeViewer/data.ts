@@ -7,6 +7,8 @@ export interface Skill {
   name: string;
   description: string;
   icon?: string;
+  /** Scraped CDN icon, used when no local icon exists (#62). */
+  iconUrl?: string;
 }
 
 export interface Keyword {

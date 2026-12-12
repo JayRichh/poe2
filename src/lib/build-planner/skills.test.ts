@@ -34,3 +34,14 @@ describe("build-planner skills (PD.34)", () => {
     expect(filterSkills(skills, null, "  TIME ").map((s) => s.name)).toEqual(["Time Snap"]);
   });
 });
+
+describe("the shipped skills.json (#63)", () => {
+  it("parses all 482 gems with a named type and keeps search and counts working", async () => {
+    const data = (await import("../../../public/data/skills.json")).default;
+    const skills = parseSkills(data);
+    expect(skills).toHaveLength(482);
+    expect(skills.every((s) => s.type && s.type !== "undefined")).toBe(true);
+    expect(skillTypeCounts(skills).reduce((sum, t) => sum + t.count, 0)).toBe(482);
+    expect(filterSkills(skills, null, skills[0].name).length).toBeGreaterThan(0);
+  });
+});

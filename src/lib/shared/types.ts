@@ -18,6 +18,8 @@ export interface ContentBlockFields {
 
 export interface ContentSection extends ContentBlockFields {
   title: string;
+  /** Anchor id; defaults to the slug of the title. */
+  id?: string;
   content: string[];
   image?: ImageData;
   subsections?: ({

@@ -454,8 +454,9 @@ export function TreeViewer({
   const handleNodeClick = useCallback(
     (node: TreeNodeData) => {
       onNodeSelect(node);
-      onNodeAllocate(node);
-      if (lastPointerTypeRef.current === "touch") onNodeTap?.(node);
+      // #66: a finger tap only opens the details sheet; the sheet's button allocates.
+      if (lastPointerTypeRef.current === "touch" && onNodeTap) onNodeTap(node);
+      else onNodeAllocate(node);
     },
     [onNodeSelect, onNodeAllocate, onNodeTap]
   );

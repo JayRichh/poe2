@@ -123,7 +123,8 @@ runMain(async () => {
             url: `/${category}`,
             items,
             modifiers: parseModifiers(doc),
-            ...{ source: url, scrapedAt },
+            source: url,
+            scrapedAt,
           };
           fresh.push(...items);
         } else console.error(`${category}: parsed ${items.length} items, fewer than the old file`);

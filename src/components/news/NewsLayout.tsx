@@ -66,12 +66,13 @@ export function NewsLayout({
                 variant="ghost"
                 size="icon"
                 onClick={sidebar.toggleCollapse}
+                aria-label={sidebar.isCollapsed ? "Expand navigation" : "Collapse navigation"}
                 className={`p-1.5 hover:bg-muted/50 rounded-lg transition-colors ${sidebar.isCollapsed ? "w-full flex justify-center" : ""}`}
               >
                 {sidebar.isCollapsed ? (
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-4 h-4" aria-hidden />
                 ) : (
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-4 h-4" aria-hidden />
                 )}
               </Button>
             </div>

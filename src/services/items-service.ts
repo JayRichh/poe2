@@ -55,9 +55,6 @@ class ItemsService {
         // Index items by equipment slot
         const slot = CATEGORY_TO_SLOT[categoryName];
         if (slot) {
-          console.log(
-            `Indexing ${typedCategory.items.length} items from ${categoryName} to slot ${slot}`
-          );
           const existingItems = this.itemsBySlot.get(slot) || [];
           // Create a Set of existing URLs for O(1) lookup
           const existingUrls = new Set(existingItems.map((item) => item.url));
@@ -67,16 +64,6 @@ class ItemsService {
         }
       }
     }
-
-    // Log indexed data summary
-    console.log("\nIndexed Items Summary:");
-    this.itemsBySlot.forEach((items, slot) => {
-      console.log(`${slot}: ${items.length} items`);
-    });
-    console.log("\nAvailable Categories by Group:");
-    this.categoriesByGroup.forEach((categories, group) => {
-      console.log(`${group}: ${categories.join(", ")}`);
-    });
   }
 
   private normalizeCategory(category: string): string {
@@ -87,20 +74,12 @@ class ItemsService {
   searchItems(query: string): ItemBase[] {
     if (!query.trim()) return [];
 
-    console.log("Searching items with query:", query);
-    console.log("Available categories:", Array.from(this.categoriesByGroup.keys()));
-    console.log(
-      "Items by slot:",
-      Array.from(this.itemsBySlot.entries()).map(
-        ([slot, items]) => `${slot}: ${items.length} items`
-      )
-    );
 
     const searchRegex = new RegExp(query, "i");
     const results: ItemBase[] = [];
 
     // Search in all slots
-    this.itemsBySlot.forEach((items, slot) => {
+    this.itemsBySlot.forEach((items) => {
       items.forEach((item) => {
         const matches =
           searchRegex.test(item.name) ||
@@ -114,13 +93,11 @@ class ItemsService {
           (item.tabSource && searchRegex.test(item.tabSource));
 
         if (matches) {
-          console.log("Found matching item:", item.name, "in slot:", slot);
           results.push(item);
         }
       });
     });
 
-    console.log("Search results count:", results.length);
     return results;
   }
 
