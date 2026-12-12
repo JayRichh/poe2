@@ -1,5 +1,7 @@
 "use client";
 
+import { ArrowLeftRight } from "lucide-react";
+
 import type { CurrencyGroup, GroupedCurrency } from "~/lib/currencies/utils";
 import type { CurrencyInputs } from "~/types/currency";
 
@@ -45,7 +47,7 @@ export function CurrencyInputPanel({
   };
   return (
     <div className="glass p-6 space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-6">
         {/* From Currency */}
         <div className="space-y-2">
           <label className="text-sm font-medium text-foreground">From Currency (Have)</label>
@@ -102,6 +104,16 @@ export function CurrencyInputPanel({
             </div>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onChange({ fromCurrency: inputs.toCurrency, toCurrency: inputs.fromCurrency })}
+          aria-label="Swap currencies"
+          title="Swap currencies"
+          className="self-end justify-self-center rounded-lg border border-border/50 p-2.5 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <ArrowLeftRight className="h-4 w-4 max-md:rotate-90" aria-hidden />
+        </button>
 
         {/* To Currency */}
         <div className="space-y-2">
