@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo } from "react";
-import type { CSSProperties } from "react";
 
 import { TreeNodeData } from "./data";
 import { EFFECT_COLORS, NODE_STYLES, getNodeStyle } from "./data";
@@ -14,8 +13,19 @@ interface TreeNodeProps {
   isPath: boolean;
   imageSize: { width: number; height: number };
   onClick: (node: TreeNodeData) => void;
-  onMouseEnter: (node: TreeNodeData) => void;
-  onMouseLeave: (node: TreeNodeData) => void;
+  /** Shows the tooltip: mouse or pen hover, or keyboard focus. Never a finger tap. */
+  onHoverStart: (node: TreeNodeData) => void;
+  onHoverEnd: (node: TreeNodeData) => void;
+  /** Id of the tooltip while it describes this node. */
+  describedBy?: string;
+}
+
+function isKeyboardFocus(el: Element): boolean {
+  try {
+    return el.matches(":focus-visible");
+  } catch {
+    return true;
+  }
 }
 
 const TreeNode = React.memo(function TreeNode({
@@ -26,8 +36,9 @@ const TreeNode = React.memo(function TreeNode({
   isPath,
   imageSize,
   onClick,
-  onMouseEnter,
-  onMouseLeave,
+  onHoverStart,
+  onHoverEnd,
+  describedBy,
 }: TreeNodeProps) {
   const nodeStyles = getNodeStyle(node.type);
   const scale = isSelected ? 1.2 : isHighlighted ? 1.1 : isPath ? 1.05 : 1;
@@ -54,11 +65,9 @@ const TreeNode = React.memo(function TreeNode({
       borderColor: `${colors.border}${Math.round(glowOpacity * 255)
         .toString(16)
         .padStart(2, "0")}`,
-      transform: `translate3d(0,0,0) scale(${scale})`,
-      willChange: "transform, opacity",
-      backfaceVisibility: "hidden" as CSSProperties["backfaceVisibility"],
-      perspective: 1000,
-      WebkitFontSmoothing: "antialiased" as CSSProperties["WebkitFontSmoothing"],
+      // PD.39: no will-change, perspective or 3D transform per node. Each one made a
+      // compositor layer, thousands of them, which dominated load and pan time.
+      transform: `scale(${scale})`,
       // Use CSS custom properties for glow effect
       ["--glow-color" as string]: `rgba(${colors.rgb},${glowOpacity})`,
       ["--glow-size" as string]: `${glowIntensity}px`,
@@ -70,8 +79,7 @@ const TreeNode = React.memo(function TreeNode({
     () => ({
       left: `${node.position.x * imageSize.width}px`,
       top: `${node.position.y * imageSize.height}px`,
-      transform: "translate3d(-50%, -50%, 0)",
-      willChange: "transform",
+      transform: "translate(-50%, -50%)",
     }),
     [node.position.x, node.position.y, imageSize.width, imageSize.height]
   );
@@ -94,14 +102,17 @@ const TreeNode = React.memo(function TreeNode({
         }
       }}
       aria-label={`${node.name}${isAllocated ? " (allocated)" : ""}`}
+      aria-describedby={describedBy}
       data-node-id={node.id}
       data-allocated={isAllocated ? "true" : "false"}
-      className={`absolute cursor-pointer
+      className={`absolute cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
         ${isSelected ? "z-50" : isHighlighted ? "z-40" : isPath ? "z-35" : "z-30"}`}
       style={positionStyle}
       onClick={handleClick}
-      onMouseEnter={() => onMouseEnter(node)}
-      onMouseLeave={() => onMouseLeave(node)}
+      onPointerEnter={(e) => e.pointerType !== "touch" && onHoverStart(node)}
+      onPointerLeave={(e) => e.pointerType !== "touch" && onHoverEnd(node)}
+      onFocus={(e) => isKeyboardFocus(e.currentTarget) && onHoverStart(node)}
+      onBlur={() => onHoverEnd(node)}
     >
       <div
         className={`

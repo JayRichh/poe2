@@ -1,10 +1,17 @@
 "use client";
 
-import debounce from "lodash/debounce";
 import throttle from "lodash/throttle";
 import { Maximize2, ZoomIn, ZoomOut } from "lucide-react";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { SyntheticEvent } from "react";
 
 import { ProgressiveImage } from "~/components/ui/ProgressiveImage";
@@ -16,7 +23,10 @@ import {
   calculateInitialPanOffset,
   calculateZoomPanOffset,
   clampPanOffsets,
+  pinchTransform,
+  placeTooltip,
   searchNodes,
+  type ViewTransform,
 } from "../../utils/treeUtils";
 import { TreeNode } from "./TreeNode";
 import { TreeNodeTooltip } from "./TreeNodeTooltip";
@@ -33,6 +43,8 @@ interface TreeViewerProps {
   treeData: TreeData | null;
   showKeywordDetails?: boolean;
   showSkillDetails?: boolean;
+  /** Called after a node is tapped with a finger, so the page can open its details sheet. */
+  onNodeTap?: (node: TreeNodeData) => void;
 }
 
 const VIEWPORT_PADDING = 100;
@@ -42,6 +54,11 @@ const MIN_SCALE = 0.15;
 const MAX_SCALE = 3;
 const ZOOM_STEP = 0.15;
 const BOTTOM_BAR_HEIGHT = 56;
+/** Movement in px after which a press counts as a drag and does not click a node. */
+const TAP_SLOP = 6;
+const TOOLTIP_ID = "tree-node-tooltip";
+
+type Point = { x: number; y: number };
 
 function isNodeInViewport(
   node: TreeNodeData,
@@ -72,6 +89,7 @@ export function TreeViewer({
   treeData,
   showKeywordDetails = false,
   showSkillDetails = true,
+  onNodeTap,
 }: TreeViewerProps) {
   const [hoveredNode, setHoveredNode] = useState<TreeNodeData | null>(null);
   const [hasLoaded, setHasLoaded] = useState(false);
@@ -81,7 +99,6 @@ export function TreeViewer({
   const [scale, setScale] = useState(0.75);
   const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
-  const [startPan, setStartPan] = useState({ x: 0, y: 0 });
   const [imageSize, setImageSize] = useState({ width: 0, height: 0 });
 
   useEffect(() => {
@@ -96,12 +113,19 @@ export function TreeViewer({
   }, []);
 
   // Persist view state
+  // Persist view state once a pan or zoom settles, not on every frame.
   useEffect(() => {
-    if (hasLoaded) {
-      localStorage.setItem("skill-tree-scale", scale.toString());
-      localStorage.setItem("skill-tree-pan", JSON.stringify(panOffset));
-      localStorage.setItem("skill-tree-image-size", JSON.stringify(imageSize));
-    }
+    if (!hasLoaded) return;
+    const timer = setTimeout(() => {
+      try {
+        localStorage.setItem("skill-tree-scale", scale.toString());
+        localStorage.setItem("skill-tree-pan", JSON.stringify(panOffset));
+        localStorage.setItem("skill-tree-image-size", JSON.stringify(imageSize));
+      } catch {
+        // Storage may be unavailable in private browsing.
+      }
+    }, 300);
+    return () => clearTimeout(timer);
   }, [scale, panOffset, imageSize, hasLoaded]);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -213,62 +237,138 @@ export function TreeViewer({
     [scale, handleZoom]
   );
 
-  const handleMouseMove = useMemo(
-    () =>
-      throttle((e: MouseEvent) => {
-        if (!isPanning || !containerRef.current || !imageRef.current) return;
-        const newPanOffset = {
-          x: e.clientX - startPan.x,
-          y: e.clientY - startPan.y,
-        };
-        rafRef.current = requestAnimationFrame(() => {
-          setPanOffset((prev: { x: number; y: number }) =>
-            clampPanOffsets(
-              newPanOffset,
-              {
-                width: containerRef.current!.clientWidth,
-                height: containerRef.current!.clientHeight,
-              },
-              { width: imageRef.current!.naturalWidth, height: imageRef.current!.naturalHeight },
-              scale
-            )
-          );
-        });
-      }, THROTTLE_MS),
-    [isPanning, startPan, scale]
-  );
+  // Pointer input (PD.5): one pointer pans, two pinch. Window listeners keep a drag
+  // going outside the container; no pointer capture, so node clicks keep their target.
+  const viewRef = useRef<ViewTransform>({ scale, pan: panOffset });
+  const pointersRef = useRef(new Map<number, Point>());
+  const gestureRef = useRef<(ViewTransform & { points: Point[] }) | null>(null);
+  const gestureRafRef = useRef<number>();
+  const pressRef = useRef<{ start: Point; moved: boolean } | null>(null);
+  const lastPointerTypeRef = useRef("mouse");
+  if (!gestureRef.current) viewRef.current = { scale, pan: panOffset };
 
-  const handleMouseDown = useCallback(
-    (e: React.MouseEvent) => {
-      if (e.button !== 0) return;
+  const toContainer = useCallback((point: Point): Point => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    return rect ? { x: point.x - rect.left, y: point.y - rect.top } : point;
+  }, []);
+
+  const startGesture = useCallback(() => {
+    const points = [...pointersRef.current.values()].slice(0, 2).map(toContainer);
+    gestureRef.current = points.length ? { ...viewRef.current, points } : null;
+  }, [toContainer]);
+
+  const handlePointerDown = useCallback(
+    (e: React.PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      lastPointerTypeRef.current = e.pointerType;
+      pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointersRef.current.size === 1) {
+        pressRef.current = { start: { x: e.clientX, y: e.clientY }, moved: false };
+      }
+      startGesture();
       setIsPanning(true);
-      setStartPan({
-        x: e.clientX - panOffset.x,
-        y: e.clientY - panOffset.y,
-      });
     },
-    [panOffset]
+    [startGesture]
   );
 
-  const handleMouseUp = useCallback(() => {
-    setIsPanning(false);
+  useEffect(() => {
+    const pointers = pointersRef.current;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const press = pressRef.current;
+      if (press && Math.hypot(e.clientX - press.start.x, e.clientY - press.start.y) > TAP_SLOP) {
+        press.moved = true;
+      }
+      const gesture = gestureRef.current;
+      const container = containerRef.current;
+      const image = imageRef.current;
+      if (!gesture || !container || !image) return;
+
+      const points = [...pointers.values()].slice(0, 2).map(toContainer);
+      const next =
+        points.length === 2 && gesture.points.length === 2
+          ? pinchTransform(
+              { ...gesture, a: gesture.points[0], b: gesture.points[1] },
+              points[0],
+              points[1],
+              MIN_SCALE,
+              MAX_SCALE
+            )
+          : {
+              scale: gesture.scale,
+              pan: {
+                x: gesture.pan.x + points[0].x - gesture.points[0].x,
+                y: gesture.pan.y + points[0].y - gesture.points[0].y,
+              },
+            };
+      viewRef.current = {
+        scale: next.scale,
+        pan: clampPanOffsets(
+          next.pan,
+          { width: container.clientWidth, height: container.clientHeight },
+          { width: image.naturalWidth, height: image.naturalHeight },
+          next.scale
+        ),
+      };
+      if (gestureRafRef.current) return;
+      gestureRafRef.current = requestAnimationFrame(() => {
+        gestureRafRef.current = undefined;
+        setScale(viewRef.current.scale);
+        setPanOffset(viewRef.current.pan);
+      });
+    };
+
+    const handlePointerUp = (e: PointerEvent) => {
+      if (!pointers.delete(e.pointerId)) return;
+      if (pointers.size === 0) {
+        // Flush a pending frame first: once the gesture ends, render resyncs viewRef from state.
+        if (gestureRafRef.current) {
+          cancelAnimationFrame(gestureRafRef.current);
+          gestureRafRef.current = undefined;
+          setScale(viewRef.current.scale);
+          setPanOffset(viewRef.current.pan);
+        }
+        gestureRef.current = null;
+        setIsPanning(false);
+      } else {
+        // A finger lifted mid-pinch: carry on panning from where the view is now.
+        startGesture();
+      }
+    };
+
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
+      if (gestureRafRef.current) cancelAnimationFrame(gestureRafRef.current);
+    };
+  }, [startGesture, toContainer]);
+
+  // A press that turned into a drag must not click the node it ends on.
+  const handleClickCapture = useCallback((e: React.MouseEvent) => {
+    if (pressRef.current?.moved) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+    pressRef.current = null;
   }, []);
 
   useEffect(() => {
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("mouseup", handleMouseUp);
-    containerRef.current?.addEventListener("wheel", handleWheel, { passive: false });
+    const container = containerRef.current;
+    container?.addEventListener("wheel", handleWheel, { passive: false });
     return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-      containerRef.current?.removeEventListener("wheel", handleWheel);
+      container?.removeEventListener("wheel", handleWheel);
       if (rafRef.current) {
         cancelAnimationFrame(rafRef.current);
       }
-      handleMouseMove.cancel();
       handleWheel.cancel();
     };
-  }, [handleMouseMove, handleMouseUp, handleWheel]);
+  }, [handleWheel]);
 
   // Track container size in state so culling recomputes on resize/zoom/pan.
   useEffect(() => {
@@ -309,6 +409,39 @@ export function TreeViewer({
     );
   }, [filteredNodes, scale, panOffset, hasLoaded, imageSize, containerSize]);
 
+  // PD.39: thousands of nodes mount at once on load; a deferred value lets React
+  // render them in an interruptible background pass instead of one long task.
+  const deferredNodes = useDeferredValue(visibleNodes);
+
+  // PD.29: measure the tooltip before paint, then flip and clamp it inside the canvas.
+  const [tooltipSize, setTooltipSize] = useState({ width: 0, height: 0 });
+  useLayoutEffect(() => {
+    const el = tooltipRef.current;
+    if (!el) return;
+    const width = el.offsetWidth;
+    const height = el.offsetHeight;
+    setTooltipSize((prev) =>
+      prev.width === width && prev.height === height ? prev : { width, height }
+    );
+  }, [hoveredNode, showKeywordDetails, showSkillDetails]);
+
+  const tooltipPosition = hoveredNode
+    ? placeTooltip(
+        {
+          x: hoveredNode.position.x * imageSize.width * scale + panOffset.x,
+          y: hoveredNode.position.y * imageSize.height * scale + panOffset.y,
+        },
+        tooltipSize,
+        { width: containerSize.width, height: containerSize.height - BOTTOM_BAR_HEIGHT }
+      )
+    : null;
+
+  const showHover = useCallback((node: TreeNodeData) => setHoveredNode(node), []);
+  const hideHover = useCallback(
+    (node: TreeNodeData) => setHoveredNode((current) => (current?.id === node.id ? null : current)),
+    []
+  );
+
   const allocatedConnections = useMemo(() => {
     if (!treeData) return [];
     const seen = new Set<string>();
@@ -335,8 +468,9 @@ export function TreeViewer({
     <div
       ref={containerRef}
       className="w-full h-full relative bg-background overflow-hidden"
-      style={{ cursor: isPanning ? "grabbing" : "grab" }}
-      onMouseDown={handleMouseDown}
+      style={{ cursor: isPanning ? "grabbing" : "grab", touchAction: "none" }}
+      onPointerDown={handlePointerDown}
+      onClickCapture={handleClickCapture}
     >
       {/* Zoom Controls */}
       <div className="absolute top-4 right-4 z-50 flex flex-col gap-2">
@@ -344,6 +478,7 @@ export function TreeViewer({
           onClick={zoomIn}
           className="p-2 rounded-lg bg-accent/80 hover:bg-accent backdrop-blur-sm transition-colors"
           title="Zoom in"
+          aria-label="Zoom in"
         >
           <ZoomIn className="w-4 h-4" />
         </button>
@@ -351,6 +486,7 @@ export function TreeViewer({
           onClick={zoomOut}
           className="p-2 rounded-lg bg-accent/80 hover:bg-accent backdrop-blur-sm transition-colors"
           title="Zoom out"
+          aria-label="Zoom out"
         >
           <ZoomOut className="w-4 h-4" />
         </button>
@@ -358,6 +494,7 @@ export function TreeViewer({
           onClick={fitToView}
           className="p-2 rounded-lg bg-accent/80 hover:bg-accent backdrop-blur-sm transition-colors"
           title="Fit to view"
+          aria-label="Fit to view"
         >
           <Maximize2 className="w-4 h-4" />
         </button>
@@ -403,7 +540,7 @@ export function TreeViewer({
             crossOrigin="anonymous"
             loading="eager"
             fetchPriority="high"
-            decoding="sync"
+            decoding="async"
           />
         </div>
 
@@ -457,7 +594,7 @@ export function TreeViewer({
         )}
 
         {hasLoaded &&
-          visibleNodes.map((node) => (
+          deferredNodes.map((node) => (
             <TreeNode
               key={node.id}
               node={node}
@@ -469,25 +606,24 @@ export function TreeViewer({
               onClick={() => {
                 onNodeSelect(node);
                 onNodeAllocate(node);
+                if (lastPointerTypeRef.current === "touch") onNodeTap?.(node);
               }}
-              onMouseEnter={() => setHoveredNode(node)}
-              onMouseLeave={() => setHoveredNode(null)}
+              onHoverStart={showHover}
+              onHoverEnd={hideHover}
+              describedBy={hoveredNode?.id === node.id ? TOOLTIP_ID : undefined}
             />
           ))}
       </div>
 
       {/* Node Tooltip */}
-      {hoveredNode && (
+      {hoveredNode && tooltipPosition && (
         <div
           ref={tooltipRef}
-          className="absolute pointer-events-none z-[1000]"
+          id={TOOLTIP_ID}
+          role="tooltip"
+          className="absolute left-0 top-0 pointer-events-none z-[1000]"
           style={{
-            transform: `translate3d(
-              ${hoveredNode.position.x * imageSize.width * scale + panOffset.x + 20}px,
-              ${hoveredNode.position.y * imageSize.height * scale + panOffset.y - 20}px,
-              0
-            )`,
-            willChange: "transform",
+            transform: `translate3d(${tooltipPosition.x}px, ${tooltipPosition.y}px, 0)`,
           }}
         >
           <TreeNodeTooltip
