@@ -447,7 +447,7 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "shadow",
     introduced: "1.0.0",
     description:
-      "A Shadow ascendancy from the 1.0.0 full release. Marked for Death grants Assassin's Mark, First Blood grants Bloodstalker, Lethal Venom reworks Poison into Necrotic Poison and Reaper's Touch adds more damage against Rare and Unique enemies.",
+      "A Shadow ascendancy from the 1.0.0 full release. Marked for Death grants Assassin's Mark, First Blood grants Bloodstalker, Lethal Venom gives non-Necrotic Poison a chance to be re-inflicted as Necrotic Poison and Reaper's Touch adds more damage against Rare and Unique enemies.",
     playstyle: "Poison and single-target Shadow",
     keyFeatures: ["Marked for Death", "Lethal Venom", "Reaper's Touch", "Prospero's Blade"],
     mechanics: ["Necrotic Poison", "Darkness", "Killstreaks"],

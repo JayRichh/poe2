@@ -13,6 +13,7 @@
  */
 
 import { GAME_VERSION } from "~/config/game-version";
+import { ascendanciesWithMeta, baseClasses } from "~/lib/ascendancies/data";
 
 export interface Poe2Version {
   version: string;
@@ -104,18 +105,14 @@ export const POE2_CURRENT_VERSION = POE2_VERSIONS.find((v) => v.current) ?? POE2
 
 /** 1.0 milestone facts (reference §1.0 launch & ExileCon). */
 export const POE2_MILESTONES = {
-  dataVersion: GAME_VERSION,
+  gameVersion: GAME_VERSION,
   fullLaunchTarget: "Dec 11, 2026",
   exileCon: "ExileCon 2026 · Nov 7-8 · Auckland",
 } as const;
 
-/**
- * Live roster counts from the official 1.0.0 tree export: classes with ascendancies,
- * and ascendancy entries counting the Abyssal Lich variant (the 0.5.x count of 23
- * used the same rule). Drives the GameSystems "classes" copy.
- */
+/** Live roster counts, derived from the ascendancy data. Drives the GameSystems "classes" copy. */
 export const POE2_ROSTER = {
-  classesLive: 10,
+  classesLive: Object.keys(baseClasses).length,
   classesPlanned: 12,
-  ascendanciesLive: 27,
+  ascendanciesLive: ascendanciesWithMeta.length,
 } as const;

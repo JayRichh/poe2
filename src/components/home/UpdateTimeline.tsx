@@ -101,7 +101,7 @@ export function UpdateTimeline() {
         <div className="mb-3 flex items-center gap-3">
           <div className="rule-gold w-10 shrink-0" aria-hidden />
           <Text className="text-sm font-semibold uppercase tracking-[0.18em] text-primary/90">
-            Data {POE2_MILESTONES.dataVersion}
+            Live {POE2_MILESTONES.gameVersion}
           </Text>
         </div>
 
@@ -115,7 +115,7 @@ export function UpdateTimeline() {
         <Text variant="body-lg" color="secondary" className="mt-3 max-w-2xl leading-relaxed">
           From the December 2024 Early Access launch to the{" "}
           <span className="font-semibold text-foreground">
-            {POE2_MILESTONES.dataVersion} full release
+            {POE2_MILESTONES.gameVersion} full release
           </span>{" "}
           — every major patch that reshaped Path of Exile 2.
         </Text>

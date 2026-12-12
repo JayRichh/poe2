@@ -10,6 +10,7 @@ import {
   POE2_DATA_VERSION,
   type AscendancyWithMeta,
   ascendanciesByBaseClass,
+  ascendanciesWithMeta,
 } from "~/lib/ascendancies/data";
 
 export const metadata: Metadata = {
@@ -89,7 +90,8 @@ export default function AscendanciesPage() {
             </span>
           </div>
           <Text className="text-lg text-foreground/80">
-            Path of Exile 2 currently has 8 base classes and 22 ascendancies. Each base class
+            Path of Exile 2 has {ascendanciesByBaseClass.length} base classes and{" "}
+            {ascendanciesWithMeta.length} ascendancies. Each base class
             unlocks its ascendancy at the Trial of the Sekhemas and the Trial of Chaos. Pick a
             class below to read its playstyle, mechanics and build directions.
           </Text>
