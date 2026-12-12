@@ -25,3 +25,16 @@ Full release: Path of Exile 2 launches as a free-to-play action RPG on December 
 - Arbiter of Ash: Fire Resistance and Cold Vulnerability; Arbiter of Divinity: Lightning Resistance and Fire Vulnerability (both replace All Elemental Resistances).
 - 17 new Soul Cores (13 Jiquani, 4 Atziri). Atmohua's, Cholotl's and Zantipi's Soul Cores convert 40% of requirements (was 20%).
 - No skill or support gem balance changes are listed in 0.5.5 to 0.5.5e.
+
+## 1.0.0 facts used on the site (added 2026-12-12)
+
+| Fact | Source |
+|---|---|
+| Path of Exile 2 is free to play from December 11 (PST), with a six-act campaign | forum thread 4022317 |
+| Passive tree data 1.0.0: 5,422 nodes, 6,436 connections | grindinggear/poe2-skilltree-export tag 1.0.0 (commit 73854d1, 2026-12-11) |
+| 10 base classes have ascendancies; 26 ascendancies plus the Abyssal Lich variant | same export, `classes[].ascendancies` |
+| Duelist (Str 11 / Dex 11 / Int 7): Master at Arms, Knight. Shadow (Str 7 / Dex 11 / Int 11): Assassin, Infiltrator | same export; absent from the 0.5.5h export (commit 3817b72) |
+| Infiltrator: thief and covert operative; Poison, Chaos, Shades, dart traps, mechanical Totems, Kalguuran armour magic | forum thread 4022027 |
+| Last Early Access patch: 0.5.5h | forum thread 4016665 (Nov 18 2026) |
+
+Not confirmed from an official source here, so not written on the site: the 1.0.0 patch notes, the 1.0 league name, crit changes, interludes.
