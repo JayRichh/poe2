@@ -13,6 +13,8 @@ import {
   X,
 } from "lucide-react";
 
+import { track } from "@vercel/analytics";
+
 import { useCallback, useEffect, useState } from "react";
 
 import { BuildPlannerLayout } from "~/components/build-planner/BuildPlannerLayout";
@@ -95,6 +97,7 @@ export default function ImportExportPage() {
     a.click();
     URL.revokeObjectURL(url);
     flash({ type: "success", message: `Exported "${build.name}" as JSON` });
+    track("export", { tool: "build-planner" });
   };
 
   const generateShareUrl = async () => {
@@ -105,6 +108,7 @@ export default function ImportExportPage() {
     }
     const url = buildShareUrl(build);
     setShareUrl(url);
+    track("share", { tool: "build-planner" });
     try {
       await navigator.clipboard.writeText(url);
       flash({ type: "success", message: "Share URL copied to clipboard" });
@@ -127,6 +131,7 @@ export default function ImportExportPage() {
     if (shared) {
       const created = importBuild(shared.name, shared.data, shared.poeClass);
       flash({ type: "success", message: `Imported "${created.name}"` });
+      track("import", { tool: "build-planner" });
       setImportText("");
       refresh();
       return;
@@ -138,6 +143,7 @@ export default function ImportExportPage() {
       }
       const created = importBuild(parsed.name || "Imported Build", parsed.data, parsed.poeClass);
       flash({ type: "success", message: `Imported "${created.name}"` });
+      track("import", { tool: "build-planner" });
       setImportText("");
       refresh();
     } catch {

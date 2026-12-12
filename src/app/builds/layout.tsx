@@ -6,7 +6,7 @@ import { toolJsonLd } from "~/utils/metadata";
 
 export const metadata: Metadata = {
   title: "POE2 Meta Builds & Top 1000 Ladder Statistics",
-  description: "Discover the current POE2 meta builds and most powerful character builds based on comprehensive analysis of Path of Exile 2's top 1000 players. Updated daily with latest meta trends, class distribution, and build statistics across Standard, Hardcore, SSF, and HC SSF leagues.",
+  description: "POE2 meta builds and class distribution among Path of Exile 2's top 1000 players in Standard, Hardcore, SSF and HC SSF, from a dated ladder snapshot.",
   keywords: [
     // Meta Build Keywords
     "poe2 meta builds",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/builds" },
   openGraph: {
     title: "POE2 Meta Builds & Top 1000 Ladder Statistics",
-    description: "Discover the current POE2 meta builds and most powerful character builds based on comprehensive analysis of Path of Exile 2's top 1000 players. Updated daily with latest meta trends.",
+    description: "POE2 meta builds and class distribution among Path of Exile 2's top 1000 players, from a dated ladder snapshot.",
     images: ["/android-chrome-512x512.png"],
     type: "website",
     siteName: "POE2 Tools",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "POE2 Meta Builds & Top 1000 Ladder Statistics",
-    description: "Discover the current POE2 meta builds and most powerful character builds based on comprehensive analysis of Path of Exile 2's top 1000 players. Updated daily with latest meta trends.",
+    description: "POE2 meta builds and class distribution among Path of Exile 2's top 1000 players, from a dated ladder snapshot.",
     images: ["/android-chrome-512x512.png"],
     creator: "@poe2tools",
     site: "@poe2tools",

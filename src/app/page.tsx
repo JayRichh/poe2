@@ -1,9 +1,12 @@
 import dynamic from "next/dynamic";
+import Link from "next/link";
 
 import { Container } from "~/components/ui/Container";
 
 import { HeroSectionWrapper } from "~/components/home/HeroSectionWrapper";
 import { ScrollToTopButton } from "~/components/home/ScrollToTopButton";
+
+import { NewsService } from "~/services/news-service";
 
 // Heavy / animation-laden sections are lazy client islands so framer-motion and
 // @nivo stay out of the initial home bundle. The page shell itself is a server
@@ -39,12 +42,26 @@ const SkillTreeSection = dynamic(
   { loading: () => sectionFallback }
 );
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Server-rendered so crawlers always see a link to the newest patch note.
+  const [latestPatch] = (await NewsService.getPatchNotes({ itemsPerPage: 1 })).items;
+
   return (
     <div className="flex flex-col items-center w-full relative min-h-screen">
       <section className="w-full pt-12 sm:pt-24 flex justify-center">
         <Container className="flex flex-col items-center text-center max-w-5xl">
           <HeroSectionWrapper />
+          {latestPatch && (
+            <p className="mt-6 text-sm text-foreground/70">
+              Latest patch notes:{" "}
+              <Link
+                href={`/news/patch-notes/${latestPatch.slug || latestPatch.id}`}
+                className="text-primary hover:underline"
+              >
+                {latestPatch.title}
+              </Link>
+            </p>
+          )}
         </Container>
       </section>
 
