@@ -17,6 +17,7 @@ const STATIC_ROUTES = [
   ["/", "weekly", 1.0],
 
   // Tools — static client tools; content changes only when their page does.
+  ["/build-planner", "monthly", 0.8],
   ["/build-planner/equipment", "monthly", 0.6],
   ["/build-planner/skills", "monthly", 0.6],
   ["/build-planner/stats", "monthly", 0.6],
