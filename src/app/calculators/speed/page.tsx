@@ -20,7 +20,7 @@ const faq = [
 
 export default function SpeedCalcPage() {
   return (
-    <Container className="py-6 md:py-8 min-w-[80vw]">
+    <Container className="py-6 md:py-8 w-full">
       <div className="space-y-8">
         {/* Header */}
         <div>

@@ -3,7 +3,7 @@ import { Skeleton } from "~/components/ui/Skeleton";
 
 export default function Loading() {
   return (
-    <Container className="py-6 md:py-8 min-w-[80vw]">
+    <Container className="py-6 md:py-8 w-full">
       <div className="mx-auto space-y-12">
         {/* Header Skeleton */}
         <div className="mx-auto">
