@@ -1,7 +1,6 @@
 import fs from "fs";
-import path from "path";
-
 import { JSDOM } from "jsdom";
+import path from "path";
 
 /** Plain generic User-Agent. No spoofing, cookies, proxies or browser automation (P-E rule). */
 export const USER_AGENT = "poe2-tools-data-scraper/1.0 (+https://www.poe2.dev)";

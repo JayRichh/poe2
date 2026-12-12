@@ -34,8 +34,7 @@ export function parseForumThreads(doc: Document): ForumThread[] {
 }
 
 /** Patch notes, hotfixes and content updates (the 1.0.0 "Content Update" post has no "patch notes" in its title). */
-export const isPatchNoteTitle = (title: string) =>
-  /patch notes|hotfix|content update/i.test(title);
+export const isPatchNoteTitle = (title: string) => /patch notes|hotfix|content update/i.test(title);
 
 /** First staff post of a view-thread page. */
 export function parseStaffPost(doc: Document): { content: string; imageUrl?: string } | null {
