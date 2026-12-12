@@ -1,9 +1,15 @@
 "use client";
 
+import Link from "next/link";
+
 import { Button } from "~/components/ui/Button";
 import { Container } from "~/components/ui/Container";
 import { GradientBackground } from "~/components/ui/GradientBackground";
 import { Text } from "~/components/ui/Text";
+
+import { BUILD_LINKS, CALCULATOR_LINKS } from "~/config/nav";
+
+const TOOL_LINKS = [...BUILD_LINKS, ...CALCULATOR_LINKS];
 
 export default function Error({
   error,
@@ -22,7 +28,7 @@ export default function Error({
               Something went wrong
             </Text>
             <Text className="text-foreground/70">
-              {error.message || "An unexpected error occurred"}
+              This page could not load. Try again, or open one of the tools below.
             </Text>
           </div>
 
@@ -33,10 +39,27 @@ export default function Error({
             </Button>
           </div>
 
-          {process.env.NODE_ENV === "development" && error.digest && (
-            <div className="mt-4 p-4 bg-background/40 backdrop-blur-sm rounded-lg border-2 border-border/50">
-              <Text className="text-sm font-mono text-foreground/60">
-                Error digest: {error.digest}
+          <nav aria-label="Tools">
+            <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
+              {TOOL_LINKS.map(({ id, href, label }) => (
+                <li key={id}>
+                  <Link
+                    href={href}
+                    className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Raw error text is for developers only; production users see the plain message (PD.13). */}
+          {process.env.NODE_ENV === "development" && (
+            <div className="mt-4 p-4 bg-background/40 backdrop-blur-sm rounded-lg border-2 border-border/50 text-left">
+              <Text className="text-sm font-mono text-foreground/60 break-words">
+                {error.message}
+                {error.digest && ` (digest ${error.digest})`}
               </Text>
             </div>
           )}
