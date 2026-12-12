@@ -9,6 +9,9 @@ const nextConfig = {
   output: "standalone",
   trailingSlash: false,
   poweredByHeader: false,
+  // Render metadata in <head> for every user agent. By default Next streams it into <body>
+  // for clients it does not list as bots, and Lighthouse then finds no meta description (PD.38).
+  htmlLimitedBots: /.*/,
   compress: true,
   // Fail the build on TypeScript or ESLint errors (CI gate enforces correctness).
   typescript: {
