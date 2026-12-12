@@ -4,6 +4,7 @@ import { JsonLd } from "~/components/seo/JsonLd";
 
 import { type BaseMetadata, generateDynamicMetadata, generateSchemaData } from "~/utils/metadata";
 
+import { SkillTreeAbout } from "./SkillTreeAbout";
 import { SkillTreeLayoutClient } from "./SkillTreeLayoutClient";
 import "./styles/skill-tree.css";
 
@@ -77,6 +78,7 @@ export default function SkillTreeLayout({ children }: { children: React.ReactNod
     <>
       <JsonLd data={generateSchemaData(page.schema!, page)} />
       <SkillTreeLayoutClient>{children}</SkillTreeLayoutClient>
+      <SkillTreeAbout />
     </>
   );
 }

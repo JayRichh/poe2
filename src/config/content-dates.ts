@@ -23,7 +23,7 @@ export const PAGE_LAST_MODIFIED = {
   "/calculators/speed": "2026-10-30",
   "/calculators/currency": "2026-10-30",
   "/builds": "2026-10-30",
-  "/skill-tree": "2026-10-30",
+  "/skill-tree": "2026-12-12",
   "/news": "2026-10-28",
   "/news/patch-notes": "2026-10-28",
   "/guides": "2026-06-25",
