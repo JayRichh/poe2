@@ -34,8 +34,8 @@ export async function generateMetadata(
   });
 }
 
-// #75: a returning visitor's saved zoom replaces the first frame, so hide that frame before it paints.
-const SAVED_VIEW_SCRIPT = `try{localStorage.getItem("skill-tree-scale")&&document.documentElement.setAttribute("data-tree-saved-view","")}catch(e){}`;
+// #75: a saved zoom other than the first frame's 0.75 replaces that frame, so hide it before it paints.
+const SAVED_VIEW_SCRIPT = `try{var s=localStorage.getItem("skill-tree-scale");s&&s!=="0.75"&&document.documentElement.setAttribute("data-tree-saved-view","")}catch(e){}`;
 
 export default async function SkillTreePage() {
   const nonce = (await headers()).get("x-nonce") || undefined;
