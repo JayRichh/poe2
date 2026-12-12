@@ -21,7 +21,7 @@ export const MECHANICS_DATA_VERSION = DATA_VERSION.mechanics;
 export const mechanics: Record<ContentCategory, BaseContent> = {
   "status-effects": {
     title: "Ailments & Status Effects",
-    description: "How PoE2's threshold-based ailments and status effects work in 0.5.x",
+    description: "How PoE2's threshold-based ailments and status effects work",
     sections: [
       {
         title: "Ailment Overview",
@@ -123,7 +123,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   "character-stats": {
     title: "Attributes & Defences",
-    description: "Core attributes, Spirit, and PoE2's defence layers in 0.5.x",
+    description: "Core attributes, Spirit, and PoE2's defence layers",
     sections: [
       {
         title: "Core Attributes",
@@ -193,7 +193,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   economy: {
     title: "Currency & Crafting",
-    description: "PoE2's currency orbs and crafting systems in 0.5.x",
+    description: "PoE2's currency orbs and crafting systems",
     sections: [
       {
         title: "Core Currency Orbs",
@@ -247,7 +247,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   gameplay: {
     title: "Gameplay Systems",
-    description: "Skills, support gems and core PoE2 systems in 0.5.x",
+    description: "Skills, support gems and core PoE2 systems",
     sections: [
       {
         title: "Skills & Support Gems",
@@ -286,7 +286,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   combat: {
     title: "Combat System",
-    description: "Offence, defence and accuracy fundamentals in PoE2 0.5.x",
+    description: "Offence, defence and accuracy fundamentals in PoE2",
     sections: [
       {
         title: "Combat Fundamentals",
@@ -409,7 +409,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   equipment: {
     title: "Equipment & Gearing",
-    description: "Item rarities, sockets, runes and crafting in PoE2 0.5.x",
+    description: "Item rarities, sockets, runes and crafting in PoE2",
     sections: [
       {
         title: "Equipment Basics",
@@ -447,7 +447,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   progression: {
     title: "Campaign & Progression",
-    description: "PoE2's campaign structure and leveling path in 0.5.x",
+    description: "PoE2's campaign structure and leveling path",
     sections: [
       {
         title: "Campaign Structure",
@@ -486,7 +486,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   mapping: {
     title: "Endgame & Atlas",
-    description: "Waystones, the Atlas tree and PoE2's 0.5.x endgame",
+    description: "Waystones, the Atlas tree and PoE2's endgame",
     sections: [
       {
         title: "Atlas & Waystones",
@@ -526,7 +526,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   trading: {
     title: "Trading",
-    description: "How trading works in PoE2 0.5.x",
+    description: "How trading works in PoE2",
     sections: [
       {
         title: "Trading Fundamentals",
