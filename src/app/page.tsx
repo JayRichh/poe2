@@ -4,7 +4,6 @@ import Link from "next/link";
 import { Container } from "~/components/ui/Container";
 
 import { HeroSectionWrapper } from "~/components/home/HeroSectionWrapper";
-import { ScrollToTopButton } from "~/components/home/ScrollToTopButton";
 
 import { NewsService } from "~/services/news-service";
 
@@ -64,8 +63,6 @@ export default async function HomePage() {
           )}
         </Container>
       </section>
-
-      <ScrollToTopButton />
 
       {/* Signature pivot: the update timeline leads the showcase. */}
       <UpdateTimeline />
