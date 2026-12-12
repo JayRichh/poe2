@@ -4,7 +4,8 @@ import type { Keyword, Skill } from "../components/TreeViewer/data";
 
 interface RawEntry {
   name: string;
-  stats: string[];
+  stats?: string[];
+  description?: string;
   icon?: string;
 }
 
@@ -66,13 +67,13 @@ function buildIndex<T extends { name: string }>(
 
 const SKILLS = buildIndex<Skill>(skillsJson as Record<string, RawEntry>, (entry) => ({
   name: entry.name,
-  description: cleanStatLines(entry.stats).join(" "),
+  description: cleanStatLines(entry.stats ?? (entry.description ? [entry.description] : [])).join(" "),
   icon: entry.icon,
 }));
 
 const KEYWORDS = buildIndex<Keyword>(keywordsJson as Record<string, RawEntry>, (entry) => ({
   name: entry.name,
-  description: cleanStatLines(entry.stats).join(" "),
+  description: cleanStatLines(entry.stats ?? (entry.description ? [entry.description] : [])).join(" "),
 }));
 
 const ALL_TERMS = buildTermRegex([...SKILLS.byTerm.keys(), ...KEYWORDS.byTerm.keys()]);
