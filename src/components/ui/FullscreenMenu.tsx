@@ -282,15 +282,6 @@ export function FullscreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: 
                       ))}
                     </div>
                   </div>
-
-                  <div className="p-4 rounded-xl border-2 border-border/50 bg-background/95">
-                    <div className="flex flex-col gap-2">
-                      <Text className="font-medium">Features</Text>
-                      <Text className="text-sm text-foreground/60">
-                        More features coming soon...
-                      </Text>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
