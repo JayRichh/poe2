@@ -1,47 +1,19 @@
 "use client";
 
+import { useState } from "react";
+
 import { Card } from "~/components/ui/Card";
 import { Text } from "~/components/ui/Text";
 
-import type { DPSCalc } from "~/lib/calculations";
-
-type Results = ReturnType<DPSCalc["getResults"]>;
+import { formatDiff, formatDps, type Results, resultsText, safe, weaponRows } from "./results";
 
 interface ResultsPanelProps {
   results: Results;
   hasWeaponDamage: boolean;
 }
 
-const TYPES = [
-  { label: "Physical", key: "Physical", className: "bg-damage-physical" },
-  { label: "Fire", key: "Fire", className: "bg-damage-fire" },
-  { label: "Cold", key: "Cold", className: "bg-damage-cold" },
-  { label: "Lightning", key: "Lightning", className: "bg-damage-lightning" },
-  { label: "Chaos", key: "Chaos", className: "bg-damage-chaos" },
-] as const;
-
-const safe = (value: number | undefined): number =>
-  typeof value === "number" && Number.isFinite(value) ? value : 0;
-
-export const formatDps = (value: number): string => {
-  const n = safe(value);
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
-  if (n >= 10_000) return `${(n / 1_000).toFixed(1)}K`;
-  return Math.round(n).toLocaleString("en-US");
-};
-
-export const formatDiff = (dpsIncrease: number): string => {
-  const d = safe(dpsIncrease);
-  return `${d >= 0 ? "+" : ""}${(d * 100).toFixed(1)}%`;
-};
-
 function WeaponBreakdown({ results, weapon }: { results: Results; weapon: 1 | 2 }) {
-  const suffix = weapon === 2 ? "2" : "";
-  const total = safe(weapon === 1 ? results.totalDpsWeapon1 : results.totalDpsWeapon2);
-  const rows = TYPES.map((t) => ({
-    ...t,
-    value: safe(results[`final${t.key}Damage${suffix}` as keyof Results] as number),
-  })).filter((r) => r.value > 0);
+  const { total, rows } = weaponRows(results, weapon);
 
   return (
     <div className="min-w-0 space-y-3">
@@ -76,6 +48,12 @@ function WeaponBreakdown({ results, weapon }: { results: Results; weapon: 1 | 2 
 }
 
 export function ResultsPanel({ results, hasWeaponDamage }: ResultsPanelProps) {
+  const [copied, setCopied] = useState(false);
+  const copy = () =>
+    navigator.clipboard.writeText(resultsText(results)).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
   const dpsIncrease = safe(results.dpsIncrease);
   const w2 = safe(results.totalDpsWeapon2);
   const verdict =
@@ -93,10 +71,19 @@ export function ResultsPanel({ results, hasWeaponDamage }: ResultsPanelProps) {
 
   return (
     <Card className="overflow-hidden">
-      <div className="px-4 py-3 border-b border-border/60">
+      <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-border/60">
         <Text as="h2" className="text-lg font-semibold tracking-tight">
           Results
         </Text>
+        {hasWeaponDamage && (
+          <button
+            type="button"
+            onClick={copy}
+            className="rounded-md px-2 py-1 text-sm text-foreground-secondary hover:bg-background-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          >
+            <span aria-live="polite">{copied ? "Copied" : "Copy results"}</span>
+          </button>
+        )}
       </div>
 
       <div className="space-y-5 p-4">
