@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { ItemBase } from "~/types/itemTypes";
@@ -29,6 +29,7 @@ function ScrollingRow({
   const [contentWidth, setContentWidth] = useState(0);
   const direction = reverse ? 1 : -1;
   const [failedImages, setFailedImages] = useState<Set<string>>(new Set());
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (items.length === 0) return;
@@ -49,6 +50,8 @@ function ScrollingRow({
   }, []);
 
   useEffect(() => {
+    // #26: with reduced motion the rows stand still.
+    if (reduceMotion) return;
     let frameId: number;
     let lastTime = performance.now();
 
@@ -84,7 +87,7 @@ function ScrollingRow({
 
     frameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(frameId);
-  }, [paused, reverse, contentWidth, speed, x, direction]);
+  }, [paused, reverse, contentWidth, speed, x, direction, reduceMotion]);
 
   const handleImageError = (itemUrl: string) => {
     failedImageCache.add(itemUrl);
