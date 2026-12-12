@@ -24,3 +24,8 @@
 .is-skill:hover {
   color: hsl(var(--gem-sapphire) / 0.8);
 }
+
+/* #75: set by the page's inline script when a saved view will replace the server first frame. */
+html[data-tree-saved-view] .tree-first-frame {
+  visibility: hidden;
+}
