@@ -1,8 +1,19 @@
-"use client";
-
 import { DPSCalculator } from "~/components/dps-calc/DPSCalculator";
+import { Faq } from "~/components/seo/Faq";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
+
+const faq = [
+  {
+    question: "What does the POE2 DPS calculator do?",
+    answer:
+      "It compares weapons and calculates the DPS change between them, with a breakdown by damage type. Enter weapon stats and modifiers to see total DPS and the percentage increase between weapons.",
+  },
+  {
+    question: "Does it import my character?",
+    answer: "No. You type in weapon stats and modifiers yourself. The calculation runs in your browser and needs no account.",
+  },
+];
 
 export default function DPSCalcPage() {
   return (
@@ -35,6 +46,8 @@ export default function DPSCalcPage() {
 
         {/* Calculator */}
         <DPSCalculator />
+
+        <Faq items={faq} />
       </div>
     </Container>
   );

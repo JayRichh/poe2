@@ -1,8 +1,20 @@
-"use client";
-
+import { Faq } from "~/components/seo/Faq";
 import { SpeedCalculator } from "~/components/speed-calc/SpeedCalculator";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
+
+const faq = [
+  {
+    question: "How does the speed calculator combine modifiers?",
+    answer:
+      "It adds every increased and reduced modifier into one bucket, base × (1 + sum of %), and multiplies \"more\" modifiers. Chill and temporal slows go in as reductions.",
+  },
+  {
+    question: "Why do I enter my own base attack speed and movement speed?",
+    answer:
+      "The calculator ships no weapon base-speed tables. You enter the base values from your own character, and only the stacking math is built in.",
+  },
+];
 
 export default function SpeedCalcPage() {
   return (
@@ -33,6 +45,8 @@ export default function SpeedCalcPage() {
 
         {/* Calculator */}
         <SpeedCalculator />
+
+        <Faq items={faq} />
       </div>
     </Container>
   );
