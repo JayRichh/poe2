@@ -18,7 +18,7 @@ import { track } from "@vercel/analytics";
 
 import dynamic from "next/dynamic";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { DATA_VERSION } from "~/config/game-version";
 
@@ -97,6 +97,7 @@ export function SkillTreeClient() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
   const sheetVisible = sheetOpen && selectedNode !== null;
+  const openSheet = useCallback(() => setSheetOpen(true), []);
   useEffect(() => {
     if (!sheetVisible) return;
     sheetRef.current?.focus({ preventScroll: true });
@@ -149,31 +150,14 @@ export function SkillTreeClient() {
       {/* Main Content Area */}
       <div className="relative flex flex-1 min-h-0">
         {/* Left Sidebar - Filters */}
-        <div
-          className={`shrink-0 border-r border-border overflow-y-auto bg-background transition-all duration-300 ease-in-out
-          ${leftSidebarVisible ? "w-80 max-w-[calc(100vw-3rem)] max-md:absolute max-md:inset-y-0 max-md:left-0 max-md:z-[60] max-md:shadow-2xl" : "w-12"}`}
+        <SidePanel
+          side="left"
+          open={leftSidebarVisible}
+          onToggle={toggleLeftSidebar}
+          icon={SlidersHorizontal}
+          label="Filters"
+          contentClassName="p-4"
         >
-          <div className="sticky top-0 p-2 bg-background border-b border-border z-10">
-            <button
-              onClick={toggleLeftSidebar}
-              className="w-full flex items-center justify-between p-2 rounded-lg hover:bg-accent transition-colors"
-              title={leftSidebarVisible ? "Collapse Filters" : "Expand Filters"}
-            >
-              {leftSidebarVisible ? (
-                <>
-                  <span className="flex items-center gap-2">
-                    <SlidersHorizontal className="w-4 h-4" />
-                    Filters
-                  </span>
-                  <ChevronLeft className="w-4 h-4" />
-                </>
-              ) : (
-                <SlidersHorizontal className="w-4 h-4 mx-auto" />
-              )}
-            </button>
-          </div>
-          {leftSidebarVisible && (
-            <div className="p-4">
               <Filters
                 selectedAscendancy={selectedAscendancy}
                 onAscendancyChange={handleAscendancyChange}
@@ -206,9 +190,7 @@ export function SkillTreeClient() {
                 }}
                 onNodeHover={setSelectedNode}
               />
-            </div>
-          )}
-        </div>
+        </SidePanel>
 
         {/* Tree Viewer Container */}
         <div className="flex-1 min-w-0 relative">
@@ -276,7 +258,7 @@ export function SkillTreeClient() {
             onNodeAllocate={handleNodeAllocate}
             searchTerm={searchTerm}
             isRegexSearch={isRegexSearch}
-            onNodeTap={() => setSheetOpen(true)}
+            onNodeTap={openSheet}
           />
 
           {/* Bottom Bar - Actions */}
@@ -391,31 +373,14 @@ export function SkillTreeClient() {
         </div>
 
         {/* Right Sidebar - Node Details & Stats */}
-        <div
-          className={`shrink-0 border-l border-border overflow-y-auto bg-background transition-all duration-300 ease-in-out
-          ${rightSidebarVisible ? "w-96 max-w-[calc(100vw-3rem)] max-md:absolute max-md:inset-y-0 max-md:right-0 max-md:z-[60] max-md:shadow-2xl" : "w-12"}`}
+        <SidePanel
+          side="right"
+          open={rightSidebarVisible}
+          onToggle={toggleRightSidebar}
+          icon={Info}
+          label="Details"
+          contentClassName="p-4 space-y-6"
         >
-          <div className="sticky top-0 p-2 bg-background border-b border-border z-10">
-            <button
-              onClick={toggleRightSidebar}
-              className="w-full flex items-center justify-between p-2 rounded-lg hover:bg-accent transition-colors"
-              title={rightSidebarVisible ? "Collapse Details" : "Expand Details"}
-            >
-              {rightSidebarVisible ? (
-                <>
-                  <span className="flex items-center gap-2">
-                    <Info className="w-4 h-4" />
-                    Details
-                  </span>
-                  <ChevronRight className="w-4 h-4" />
-                </>
-              ) : (
-                <Info className="w-4 h-4 mx-auto" />
-              )}
-            </button>
-          </div>
-          {rightSidebarVisible && (
-            <div className="p-4 space-y-6">
               {/* Node Details */}
               <NodeDetails
                 node={selectedNode}
@@ -432,9 +397,7 @@ export function SkillTreeClient() {
                   <StatsPanel treeData={treeData} allocatedNodes={allocatedNodes} />
                 </div>
               )}
-            </div>
-          )}
-        </div>
+        </SidePanel>
       </div>
 
       {sheetVisible && (
@@ -456,5 +419,89 @@ export function SkillTreeClient() {
         </div>
       )}
     </main>
+  );
+}
+
+const SIDE_PANEL_CLASSES = {
+  left: {
+    border: "border-r",
+    open: "w-80 max-lg:left-0",
+    responsive: "w-12 lg:w-80",
+    collapseIcon: ChevronLeft,
+  },
+  right: {
+    border: "border-l",
+    open: "w-96 max-lg:right-0",
+    responsive: "w-12 lg:w-96",
+    collapseIcon: ChevronRight,
+  },
+} as const;
+
+/**
+ * A collapsible sidebar. `open` is null until the visitor toggles it: CSS then
+ * decides (shut below lg, open from lg), so the first paint matches on every
+ * screen and nothing shifts after hydration.
+ */
+function SidePanel({
+  side,
+  open,
+  onToggle,
+  icon: Icon,
+  label,
+  contentClassName,
+  children,
+}: {
+  side: "left" | "right";
+  open: boolean | null;
+  onToggle: () => void;
+  icon: typeof Info;
+  label: string;
+  contentClassName: string;
+  children: React.ReactNode;
+}) {
+  const c = SIDE_PANEL_CLASSES[side];
+  const Chevron = c.collapseIcon;
+  const width =
+    open === null
+      ? c.responsive
+      : open
+        ? `${c.open} max-w-[calc(100vw-3rem)] max-lg:absolute max-lg:inset-y-0 max-lg:z-[60] max-lg:shadow-2xl`
+        : "w-12";
+  const buttonClass = "w-full items-center justify-between p-2 rounded-lg hover:bg-accent transition-colors";
+
+  return (
+    <div
+      className={`shrink-0 ${c.border} border-border overflow-y-auto bg-background transition-all duration-300 ease-in-out ${width}`}
+    >
+      <div className="sticky top-0 p-2 bg-background border-b border-border z-10">
+        {open !== true && (
+          <button
+            onClick={onToggle}
+            className={`${buttonClass} ${open === null ? "flex lg:hidden" : "flex"}`}
+            title={`Expand ${label}`}
+          >
+            <Icon className="w-4 h-4 mx-auto" />
+          </button>
+        )}
+        {open !== false && (
+          <button
+            onClick={onToggle}
+            className={`${buttonClass} ${open === null ? "hidden lg:flex" : "flex"}`}
+            title={`Collapse ${label}`}
+          >
+            <span className="flex items-center gap-2">
+              <Icon className="w-4 h-4" />
+              {label}
+            </span>
+            <Chevron className="w-4 h-4" />
+          </button>
+        )}
+      </div>
+      {open !== false && (
+        <div className={`${contentClassName} ${open === null ? "hidden lg:block" : ""}`}>
+          {children}
+        </div>
+      )}
+    </div>
   );
 }

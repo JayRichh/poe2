@@ -21,8 +21,8 @@ import { useUrlState } from "./useUrlState";
 
 type NodeId = string;
 
-/** Below Tailwind's md breakpoint. */
-const PHONE_QUERY = "(max-width: 767px)";
+/** Below Tailwind's lg breakpoint: phones and portrait tablets, where two sidebars leave no canvas. */
+const PHONE_QUERY = "(max-width: 1023px)";
 
 interface BuildState {
   nodes: NodeId[];
@@ -64,8 +64,10 @@ export function useSkillTree() {
   const [showSkillDetails, setShowSkillDetails] = useState(true);
 
   // Sidebar visibility
-  const [leftSidebarVisible, setLeftSidebarVisible] = useState(true);
-  const [rightSidebarVisible, setRightSidebarVisible] = useState(true);
+  // null until toggled: CSS shows them shut below lg and open from lg, so the
+  // server render matches every screen and the layout does not shift on load.
+  const [leftSidebarVisible, setLeftSidebarVisible] = useState<boolean | null>(null);
+  const [rightSidebarVisible, setRightSidebarVisible] = useState<boolean | null>(null);
 
   // Prevent initial state updates from triggering URL changes
   const isInitialLoad = useRef(true);
@@ -121,15 +123,6 @@ export function useSkillTree() {
       setRemovedNodeCount(unique.size - filterKnownNodeIds([...unique], treeDataRef.nodes).length);
     }
   }, [treeDataRef]);
-
-  // Phones: start with both sidebars shut so the canvas has room. Read in an
-  // effect, not a state initializer, to keep the first render hydration-safe.
-  useEffect(() => {
-    if (window.matchMedia(PHONE_QUERY).matches) {
-      setLeftSidebarVisible(false);
-      setRightSidebarVisible(false);
-    }
-  }, []);
 
   // Update URL when state changes
   useEffect(() => {
@@ -260,17 +253,19 @@ export function useSkillTree() {
     clearHistory();
   }, [clearHistory]);
 
-  // On a phone only one sidebar is open at a time; each covers the canvas.
+  // Below lg only one sidebar is open at a time; each covers the canvas.
   const toggleLeftSidebar = useCallback((): void => {
-    const open = !leftSidebarVisible;
+    const narrow = window.matchMedia(PHONE_QUERY).matches;
+    const open = !(leftSidebarVisible ?? !narrow);
     setLeftSidebarVisible(open);
-    if (open && window.matchMedia(PHONE_QUERY).matches) setRightSidebarVisible(false);
+    if (open && narrow) setRightSidebarVisible(false);
   }, [leftSidebarVisible]);
 
   const toggleRightSidebar = useCallback((): void => {
-    const open = !rightSidebarVisible;
+    const narrow = window.matchMedia(PHONE_QUERY).matches;
+    const open = !(rightSidebarVisible ?? !narrow);
     setRightSidebarVisible(open);
-    if (open && window.matchMedia(PHONE_QUERY).matches) setLeftSidebarVisible(false);
+    if (open && narrow) setLeftSidebarVisible(false);
   }, [rightSidebarVisible]);
 
   // Import/Export functionality
