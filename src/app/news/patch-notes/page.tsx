@@ -9,7 +9,7 @@ import { NewsLayout } from "~/components/news/NewsLayout";
 import { PatchNotes } from "~/components/news/PatchNotes";
 import { Text } from "~/components/ui/Text";
 
-import { NewsService } from "~/services/news-service";
+import { NewsService, toListPost } from "~/services/news-service";
 import type { NewsQueryParams } from "~/types/news";
 
 export const metadata: Metadata = {
@@ -106,7 +106,7 @@ export default async function PatchNotesPage({ searchParams }: PageProps) {
             <div className="space-y-6">
               <div className="bg-card rounded-lg p-6 border border-border">
                 {hasNotes ? (
-                  <PatchNotes patchNotes={patchNotes.items} />
+                  <PatchNotes patchNotes={patchNotes.items.map((post) => toListPost(post))} />
                 ) : (
                   <div className="py-8 text-center">
                     <Text variant="h4" className="mb-2">

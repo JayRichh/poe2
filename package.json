@@ -10,6 +10,7 @@
     "scrape:notes": "ts-node --project scripts/tsconfig.json src/scripts/scrape-patch-notes.ts",
     "scrape:items": "ts-node --project scripts/tsconfig.json scripts/scrape-all-items.ts",
     "scrape:skills": "ts-node --project scripts/tsconfig.json src/scripts/scrape-skills.ts",
+    "scrape:keywords": "ts-node --project scripts/tsconfig.json src/scripts/scrape-keywords.ts",
     "scrape:ladder": "ts-node --project scripts/tsconfig.json src/scripts/scrape-ladder-stats.ts",
     "dev": "next dev --turbopack",
     "build": "next build",

@@ -2,8 +2,6 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { useEffect, useState } from "react";
-
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -39,42 +37,15 @@ function formatDate(date: string) {
   return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
 }
 
-function PatchNoteContent({ content }: { content: string }) {
-  const [expanded, setExpanded] = useState(false);
-  const [isClient, setIsClient] = useState(false);
-  const previewLimit = 1000;
-
-  // Enable client-side features after hydration
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  // Find a suitable breakpoint for the preview that doesn't cut HTML tags
-  const findBreakpoint = (text: string, limit: number) => {
-    const breakpoints = ["</p>", "</li>", "</ul>", "</ol>", "<br>", "<br/>", "<br />"];
-    let cutoff = limit;
-
-    for (const bp of breakpoints) {
-      const pos = text.indexOf(bp, limit - 100);
-      if (pos !== -1 && pos < limit + 100) {
-        cutoff = pos + bp.length;
-        break;
-      }
-    }
-    return cutoff;
-  };
-
-  const cutoff = findBreakpoint(content, previewLimit);
-  const hasMore = content.length > cutoff;
-  const initialContent = hasMore ? content.slice(0, cutoff) + "..." : content;
-
+/** List items arrive cut by toListPost; a cut body links to the full notes (#80). */
+function PatchNoteContent({ note }: { note: NewsPost }) {
   return (
     <div className="space-y-3">
       <div
         className="prose prose-sm max-w-none prose-invert prose-headings:mt-6 prose-headings:mb-4 prose-p:my-4 prose-ul:my-4 prose-ol:my-4 prose-li:my-2 [&_br]:content-[''] [&_br]:block [&_br]:my-4"
         dangerouslySetInnerHTML={{
           __html: sanitizeHtml(
-            (isClient && expanded ? content : initialContent)
+            note.content
               .replace(/\n/g, "<br/>")
               .replace(/<br\/?>\s*<br\/?>/g, "</p><p>")
               .replace(/<br\/?>\s*<(h[1-6]|ul|ol|li)/g, "<$1")
@@ -82,13 +53,13 @@ function PatchNoteContent({ content }: { content: string }) {
           ),
         }}
       />
-      {hasMore && isClient && (
-        <button
-          onClick={() => setExpanded(!expanded)}
+      {note.contentCut && (
+        <Link
+          href={NewsService.getNewsUrl(note)}
           className="text-sm text-primary hover:text-primary/80 font-medium"
         >
-          {expanded ? "Show Less" : "Show More"}
-        </button>
+          Read the full notes
+        </Link>
       )}
     </div>
   );
@@ -137,7 +108,7 @@ export function PatchNotes({ patchNotes }: PatchNotesProps) {
             </div>
           )}
 
-          <PatchNoteContent content={note.content} />
+          <PatchNoteContent note={note} />
 
           <div className="flex items-center justify-between text-sm text-foreground/60">
             <div>Posted by {note.author}</div>

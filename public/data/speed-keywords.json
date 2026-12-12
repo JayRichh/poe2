@@ -1,0 +1,30 @@
+{
+  "source": "https://poe2db.tw/us/Keywords",
+  "scrapedAt": "2026-12-12T16:23:36.882Z",
+  "keywords": [
+    {
+      "name": "Skill Speed",
+      "description": "Affects the speed at which all Skills are used. Increases and reductions to Skill Speed stack additively with increases and reductions to Attack Speed, Cast Speed, Warcry Speed, and similar stats."
+    },
+    {
+      "name": "Onslaught",
+      "description": "Onslaught grants 20% increased Skill Speed and 10% increased movement speed. Unless specified, Onslaught lasts 4 seconds."
+    },
+    {
+      "name": "Tailwind",
+      "description": "Tailwind is a stacking Buff which grants 1% increased movement speed, 2% increased Skill Speed, 10% increased Evasion Rating and prevents 1% of Damage from Deflected Hits per stack. Maximum 10 stacks. Lose all Tailwind stacks when Hit."
+    },
+    {
+      "name": "Sprint",
+      "description": "Sprinting grants 50% increased Movement Speed by default. If you are Hit while Sprinting you will be Heavily Stunned, causing you to fall over."
+    },
+    {
+      "name": "Elusive",
+      "description": "The Elusive buff grants increased Movement Speed, and additional chance to avoid damage. The effects of Elusive are reduced over time."
+    },
+    {
+      "name": "Slow",
+      "description": "Slows are modifiers from Debuffs that cause actions to take longer. Slows can apply to a specific stat (such as attack speed or movement speed) — if a specific type of slow is not specified, it applies to everything the affected entity does. Slows are always multiplicative with each other. Higher Rarity enemies are less affected by Slows: 15% less Slow effect on Magic monsters 30% less Slow effect on Rare monsters 50% less Slow effect on Unique monsters Additionally, Slows have 10% less effect on all monsters for each player in the area beyond the first and monsters cannot be slowed below 25% of their base speed."
+    }
+  ]
+}

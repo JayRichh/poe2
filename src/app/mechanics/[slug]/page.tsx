@@ -21,12 +21,20 @@ const CURRENCY_CALCULATOR: RelatedContent = {
   type: "tool",
 };
 
+const SPEED_CALCULATOR: RelatedContent = {
+  title: "Speed Calculator",
+  description: "Work out attack, cast and movement speed from your modifiers",
+  href: "/calculators/speed",
+  type: "tool",
+};
+
 /** Mechanics pages whose topic one of the calculators works on. */
 const CALCULATOR_FOR: Partial<Record<ContentCategory, RelatedContent>> = {
   "damage-types": DPS_CALCULATOR,
   combat: DPS_CALCULATOR,
   economy: CURRENCY_CALCULATOR,
   trading: CURRENCY_CALCULATOR,
+  "character-stats": SPEED_CALCULATOR,
 };
 
 interface PageProps {

@@ -22,10 +22,8 @@ export const DATA_VERSION = {
   speedCalculator: "0.5.x",
   currencyCalculator: "0.1.x",
   /**
-   * items.json scraped 2026-12-12 from poe2db.tw (home page names Version 1.0.0). Kept from
-   * the 2025-01 scrape where poe2db now 404s or lists fewer items: Spirit_Gems,
-   * Distilled_Emotions, Splinter, Catalyst, Waystones, Map_Fragments, Misc_Map_Items,
-   * Socketable, Trial_Coins, Pinnacle_Keys.
+   * items.json scraped 2026-12-13 from poe2db.tw (home page names Version 1.0.0). Every
+   * category carries its poe2db source and scrapedAt; none is left from the 2025-01 scrape (#60).
    */
   buildPlanner: GAME_VERSION,
   /** ladder-stats.json snapshot 2025-02-27: after 0.1.1e (forum 3729207), before 0.2.0 (forum 3740562). */

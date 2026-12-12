@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { NewsContent } from "~/components/news/NewsContent";
 import { NewsLayout } from "~/components/news/NewsLayout";
 
-import { NewsService } from "~/services/news-service";
+import { NewsService, toListPost } from "~/services/news-service";
 import type { NewsPost, NewsQueryParams } from "~/types/news";
 
 export const metadata: Metadata = {
@@ -79,7 +79,7 @@ export default async function NewsPage({ searchParams }: PageProps) {
           timeRange,
         }),
       ]);
-      featuredNews = [...announcements.items, ...patchNotes.items].filter(Boolean);
+      featuredNews = [...announcements.items, ...patchNotes.items].filter(Boolean).map((post) => toListPost(post));
     }
 
     // Get category counts for tabs (respect timeRange filter)
@@ -103,7 +103,7 @@ export default async function NewsPage({ searchParams }: PageProps) {
     return (
       <NewsLayout titleAs="h1" title="News" description={asOfLabel}>
         <NewsContent
-          news={paginatedNews}
+          news={{ ...paginatedNews, items: paginatedNews.items.map((post) => toListPost(post)) }}
           featuredNews={featuredNews}
           categoryCounts={{
             announcements: announcementsCount,

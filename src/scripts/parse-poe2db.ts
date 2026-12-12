@@ -57,9 +57,11 @@ function parseCard(card: Element, category: string): ItemBase | null {
 export function parseItemCards(doc: Document): ItemBase[] {
   const items: ItemBase[] = [];
   const seen = new Set<string>();
-  const panes = Array.from(doc.querySelectorAll(".tab-content > .tab-pane[id]")).map(
-    (pane) => [pane, tabName(doc, pane.id)] as const
-  );
+  const panes: (readonly [Element, string])[] = Array.from(
+    doc.querySelectorAll(".tab-content > .tab-pane[id]")
+  ).map((pane) => [pane, tabName(doc, pane.id)] as const);
+  // Some category pages (Trial_Coins, Pinnacle_Keys) list their cards without tabs (#60).
+  if (panes.length === 0) panes.push([doc.body, clean(doc.title.split(" - ")[0])]);
   for (const [pane, name] of panes) {
     if (!name || SKIPPED_TAB.test(name)) continue;
     for (const card of Array.from(pane.querySelectorAll(".d-flex.border-top.rounded"))) {
@@ -200,4 +202,47 @@ export function parseSkillGems(doc: Document): SkillGem[] {
     });
   }
   return gems;
+}
+
+/** "Version_1.0.0"-style page names linked from a poe2db page (the home page lists live ones). */
+export function parseVersionPages(doc: Document): string[] {
+  const names = Array.from(doc.querySelectorAll('a[href*="Version_"]'))
+    .map((a) => a.getAttribute("href")?.match(/(?:^|\/us\/)(Version_[\w.]+)$/)?.[1])
+    .filter((n): n is string => !!n);
+  return [...new Set(names)];
+}
+
+/**
+ * The patch-note body of a poe2db Version_<x> page (a copy of the official notes), with
+ * links and images made absolute so they still resolve off poe2db.
+ */
+export function parseVersionNotes(doc: Document): string {
+  const card = doc.querySelector(".card-body.markdown-body");
+  // #markContent holds the notes; the card also has poe2db's own Edit button.
+  const body = card?.querySelector("#markContent") ?? card;
+  if (!body) return "";
+  const base = `${POE2DB_BASE}/us/`;
+  // Hover-popup keys are poe2db's own and do nothing off poe2db.
+  for (const el of Array.from(body.querySelectorAll("[data-hover]"))) el.removeAttribute("data-hover");
+  for (const a of Array.from(body.querySelectorAll("a[href]"))) {
+    const url = new URL(a.getAttribute("href")!, base);
+    // Heading anchors point at fragments that only exist on poe2db (#80): drop them.
+    if (url.href.startsWith(`${base}#`) && !a.textContent?.trim()) a.remove();
+    // Keyword links to poe2db pages become plain text, so the page sends no links there (#80).
+    else if (url.hostname === "poe2db.tw") a.replaceWith(...Array.from(a.childNodes));
+    else a.setAttribute("href", url.href);
+  }
+  for (const img of Array.from(body.querySelectorAll("img[src]")))
+    img.setAttribute("src", new URL(img.getAttribute("src")!, base).href);
+  return body.innerHTML.trim();
+}
+
+/** Keyword definitions (in-game text) from poe2db.tw/us/Keywords, as plain text. */
+export function parseKeywords(doc: Document): { name: string; description: string }[] {
+  return Array.from(doc.querySelectorAll(".d-flex.border-top.rounded"))
+    .map((card) => ({
+      name: clean(card.querySelector("a.fontinSmallCaps")?.textContent),
+      description: clean(card.querySelector(".fontinRegular")?.textContent),
+    }))
+    .filter((k) => k.name && k.description);
 }

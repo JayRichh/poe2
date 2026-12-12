@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { findMalformedNote, savePatchNotes } from "../../scripts/patch-notes-service";
+import { findMalformedNote, noteForVersion, savePatchNotes } from "../../scripts/patch-notes-service";
 import type { NewsPost } from "../../scripts/patch-notes-service";
 
 const post = (id: string, date: string, content = "x"): NewsPost => ({
@@ -37,5 +37,18 @@ describe("findMalformedNote (#61)", () => {
     expect(findMalformedNote([post("a", "2026-12-01")])).toBeUndefined();
     expect(findMalformedNote([post("a", "2026-12-01"), post("b", "2026-12-02", "")])).toBe("b");
     expect(findMalformedNote([post("c", "not a date")])).toBe("c");
+  });
+});
+
+describe("noteForVersion", () => {
+  it("matches the forum note naming the exact version, once", () => {
+    const notes = [
+      { ...post("1", "Dec 9, 2026"), title: "1.0.0b Hotfix" },
+      { ...post("2", "Dec 8, 2026"), title: "Content Update 1.0.0 — Full Release" },
+    ];
+    expect(noteForVersion(notes, "Version_1.0.0")?.id).toBe("2");
+    expect(noteForVersion(notes, "Version_1.0.0b")?.id).toBe("1");
+    expect(noteForVersion(notes, "Version_1.0.0c")).toBeUndefined();
+    expect(noteForVersion([{ ...notes[1], source: "x" }], "Version_1.0.0")).toBeUndefined();
   });
 });

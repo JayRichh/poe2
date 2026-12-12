@@ -33,7 +33,7 @@ interface LadderStats {
 // 2026-12-12: those pages are a JavaScript-only shell (`<div id="app">`) and their data
 // comes from /api/ and /ladder/export-csv/, both disallowed by pathofexile2.com/robots.txt.
 // So this scraper parses 0 rows today and exits non-zero without touching the file
-// (P-E rule: no browser automation, no robots-disallowed paths). The row selector is
+// (data rule: no browser automation, no robots-disallowed paths). The row selector is
 // the pre-1.0 one and is unverified against any current server-rendered markup.
 const LADDER_BASE_URL = "https://pathofexile2.com/ladder";
 
