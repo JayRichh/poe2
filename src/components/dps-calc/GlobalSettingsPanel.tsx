@@ -143,7 +143,7 @@ export function GlobalSettingsPanel({ settings, onChange }: GlobalSettingsPanelP
               })}
               <table className="w-full text-sm">
                 <caption className="pb-2 text-left text-xs text-foreground-secondary">
-                  Single-element exposure and penetration, added to the values above.
+                  Single-element values. Penetration adds to the value above; exposure does not stack, so the stronger one applies.
                 </caption>
                 <thead>
                   <tr className="text-xs text-foreground-secondary">

@@ -62,7 +62,7 @@ export interface GlobalSettings {
   resPenetration: number;
   exposure: boolean;
   exposureMagnitude: number;
-  /** Single-element exposure and penetration, added to the all-elements values above (#52). */
+  /** Single-element exposure (stronger of it and `exposureMagnitude` applies) and penetration (adds to `resPenetration`) (#52). */
   fireExposure: number;
   coldExposure: number;
   lightningExposure: number;

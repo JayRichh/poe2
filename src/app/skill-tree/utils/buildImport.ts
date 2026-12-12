@@ -122,6 +122,9 @@ export const ASCENDANCY_IMAGE_SIZES: Readonly<Record<string, number>> = {
   witchhunter: 1767,
 };
 
+/** Fallback share image with its real size (#42); a test checks it against the file. */
+export const SKILL_TREE_IMAGE = { url: "/skill-tree.png", width: 2750, height: 2864 } as const;
+
 /** The ascendancy's art with its true size, or null when there is no art for it. */
 export function ascendancyImage(value: string): { url: string; width: number; height: number } | null {
   const slug = ascendancyImageSlug(value);

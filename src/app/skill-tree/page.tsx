@@ -3,7 +3,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 import { generateDynamicMetadata } from "~/utils/metadata";
 
 import { SkillTreeClient } from "./SkillTreeClient";
-import { ascendancyImage, knownAscendancyName } from "./utils/buildImport";
+import { SKILL_TREE_IMAGE, ascendancyImage, knownAscendancyName } from "./utils/buildImport";
 import { treeImage } from "./utils/treeImage";
 
 type Props = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
@@ -27,8 +27,7 @@ export async function generateMetadata(
     path: "/skill-tree",
     openGraph: {
       type: "website",
-      // public/skill-tree.png is 2750x2864 (#42).
-      images: [ascendancyImage(name) ?? { url: "/skill-tree.png", width: 2750, height: 2864 }],
+      images: [ascendancyImage(name) ?? SKILL_TREE_IMAGE],
     },
   });
 }

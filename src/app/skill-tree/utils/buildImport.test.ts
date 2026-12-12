@@ -8,6 +8,7 @@ import { ascendanciesWithMeta } from "~/lib/ascendancies/data";
 import nodesJson from "../../../../public/data/nodes.json";
 import {
   ASCENDANCY_IMAGE_SIZES,
+  SKILL_TREE_IMAGE,
   ascendancyImage,
   filterKnownNodeIds,
   knownAscendancyName,
@@ -122,7 +123,7 @@ describe("pruneUnknownNodes", () => {
   });
 });
 
-describe("ascendancy page links (PA.7)", () => {
+describe("ascendancy page links", () => {
   it("resolves every /ascendancies/<id> to a class in the tree data", () => {
     const treeClasses = new Set(
       (nodesJson as { ascendancies: Array<{ class?: string }> }).ascendancies.map((n) => n.class)
@@ -157,6 +158,15 @@ describe("ascendancy OG image sizes (#42)", () => {
       const side = ASCENDANCY_IMAGE_SIZES[f.replace(/\.webp$/, "")];
       expect(webpSize(resolve(dir, f))).toEqual({ width: side, height: side });
     }
+  });
+
+  it("the fallback public/skill-tree.png has the size SKILL_TREE_IMAGE reports", () => {
+    // PNG IHDR: big-endian width at byte 16, height at byte 20.
+    const b = readFileSync(resolve(process.cwd(), "public/skill-tree.png"));
+    expect({ width: b.readUInt32BE(16), height: b.readUInt32BE(20) }).toEqual({
+      width: SKILL_TREE_IMAGE.width,
+      height: SKILL_TREE_IMAGE.height,
+    });
   });
 
   it("returns the art with its size, or null when there is none", () => {
