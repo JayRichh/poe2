@@ -11,14 +11,11 @@
  *     × attacksOrCastsPerSecond     // turns hit damage into DPS
  *     × critFactor                  // critFactor = 1 + critChance × (critMulti − 1)
  *
- * Notes on the rewrite (replaces the previous non-physical implementation):
- *   - `increased%` modifiers (physical/elemental/attack/projectile/bow damage,
- *     shock, exposure) are summed into ONE additive bucket, not multiplied
- *     against each other (removes the old double-counting).
- *   - `more%` modifiers (support gems, electrocution, the global damage
- *     multiplier) are applied as independent multiplicative factors.
- *   - `damageMultiplier` is a RAW multiplier: 1.0x is a NO-OP. The previous
- *     engine used `1 + value`, so a "1.0x" multiplier silently doubled damage.
+ * Notes:
+ *   - `increased%` modifiers that apply to a damage type are summed into ONE
+ *     additive bucket for that type, not multiplied against each other.
+ *   - `more%` modifiers (per-type more and the generic more input) are applied
+ *     as independent multiplicative factors.
  *   - Attack speed scales as base × (1 + attackSpeedIncrease%). The previous
  *     engine ignored the attack-speed-increase slider entirely.
  *   - Crit factor uses `1 + critChance × (critMulti − 1)`, so critMulti = 1.0
@@ -26,17 +23,16 @@
  *   - All five damage types use the average of (min + max). The previous engine
  *     summed only the `*Min` rolls for elemental/chaos.
  *
- * TODO(0.5.x): The following 0.5.x stats still need real game data and are NOT
- * modelled here yet — see `docs/poe2-2026-reference.md` (in progress):
- *   - Spirit (reservation / buff budget).
- *   - Exposure as a flat enemy resistance reduction (-x% res) with correct
- *     magnitudes; currently treated as a generic "increased" bucket entry.
- *   - "Damage as extra <type>" / conversion chains (e.g. phys-as-fire).
- *   - Accuracy: +6 per level (was +3) and the 2m–12m hit-chance falloff.
- *   - Resistance penetration vs. enemy resistance value (currently applied as a
- *     simple damage-taken multiplier, not against a real enemy res profile).
- *   - Per-skill `more` damage gem values (real 0.5.x support gem numbers).
+ * Game version: rules checked against Path of Exile 2 1.0.0 (official patch notes
+ * https://pathofexile2.com/community/post/683 and in-game glossary text quoted by
+ * https://poe2db.tw/us/Keywords). `DPSCalc` routes each damage type through its own
+ * increased and more buckets, then applies enemy resistance (exposure, penetration),
+ * shock as a damage-taken multiplier, and the projectile count.
+ *
+ * Not modelled: Spirit, "damage as extra <type>" / conversion, accuracy, armour on the
+ * DPS path, and named support gems (their 1.0 values are entered as generic "more" %).
  */
+export const FORMULA_GAME_VERSION = "1.0.0";
 
 export interface DamagePipelineParams {
   /** Base damage (e.g. average of a weapon's min/max roll). */
@@ -99,11 +95,15 @@ export function computeDamageDps(params: DamagePipelineParams): number {
 /** Damaging ailment kinds modelled as a parallel DoT channel. */
 export type AilmentKind = "ignite" | "bleed" | "poison";
 
-/** Base ailment magnitude as a fraction of the relevant hit damage, per second. */
+/**
+ * Base ailment magnitude as a fraction of the relevant hit damage, per second.
+ * Source: poe2db glossary "Ignite", "Bleeding", "Poison" (https://poe2db.tw/us/Keywords);
+ * bleed 30% also in the 1.0.0 patch notes (https://pathofexile2.com/community/post/683).
+ */
 export const AILMENT_BASE_MAGNITUDE: Record<AilmentKind, number> = {
-  ignite: 0.2, // 20% of the hit's FIRE damage / s, base 4s, non-stacking
-  bleed: 0.15, // 15% of the hit's PHYSICAL damage / s, base 5s
-  poison: 0.2, // 20% of the hit's (PHYSICAL + CHAOS) damage / s as chaos, base 2s
+  ignite: 0.2, // 20% of the hit's FIRE damage / s
+  bleed: 0.3, // 30% of the hit's pre-mitigation PHYSICAL damage / s (1.0.0, previously 15%)
+  poison: 0.2, // 20% of the hit's pre-mitigation (PHYSICAL + CHAOS) damage / s as chaos
 };
 
 export interface AilmentParams {
@@ -187,7 +187,7 @@ export function applyArmour(rawPhysHit: number, armour: number, c = 10): number 
   return Math.max(0, rawPhysHit) * (1 - armourDamageReduction(armour, rawPhysHit, c));
 }
 
-type InputMap = { [key: string]: number | boolean | string };
+type InputMap = { [key: string]: number | boolean | string | undefined };
 
 const num = (v: number | boolean | string | undefined): number => {
   const n = Number(v);
@@ -198,18 +198,45 @@ const avg = (min: number, max: number): number => (min + max) / 2;
 
 const clamp = (v: number, lo: number, hi: number): number => Math.min(Math.max(v, lo), hi);
 
+export const DAMAGE_TYPES = ["physical", "fire", "cold", "lightning", "chaos"] as const;
+export type DamageType = (typeof DAMAGE_TYPES)[number];
+
+/**
+ * "The three Elemental damage types are Fire, Cold, and Lightning."
+ * Source: poe2db glossary "Elemental Damage Types", https://poe2db.tw/us/Keywords
+ */
+export const ELEMENTAL_TYPES: readonly DamageType[] = ["fire", "cold", "lightning"];
+
+/**
+ * Default Critical Damage Bonus: "Critical Hits deal +100% extra damage (i.e. twice as much
+ * damage) by default." Source: poe2db glossary "Critical Hits", https://poe2db.tw/us/Keywords
+ * The calculator's `critDamage` input is the total multiplier, so the default is 200%.
+ */
+export const DEFAULT_CRIT_MULTIPLIER_PERCENT = 200;
+
+/**
+ * Exposure: "Exposure now applies -30% to Elemental Resistances if not otherwise specified
+ * (previously -20%)." Source: Content Update 1.0.0 patch notes,
+ * https://pathofexile2.com/community/post/683 (Player Changes).
+ */
+export const DEFAULT_EXPOSURE_PERCENT = 30;
+
+/**
+ * Shock: "Shock is an Ailment that causes targets to take 20% increased damage".
+ * Source: poe2db glossary "Shock", https://poe2db.tw/us/Keywords
+ * No official cap on Shock magnitude was found, so the magnitude is a user input and no cap
+ * is applied here.
+ */
+export const DEFAULT_SHOCK_PERCENT = 20;
+
+type PerType = Record<DamageType, number>;
+
+const zeroPerType = (): PerType => ({ physical: 0, fire: 0, cold: 0, lightning: 0, chaos: 0 });
+
 /** Per-weapon inputs the engine consumes (one weapon at a time). */
 interface WeaponDamage {
-  physicalMin: number;
-  physicalMax: number;
-  lightningMin: number;
-  lightningMax: number;
-  fireMin: number;
-  fireMax: number;
-  coldMin: number;
-  coldMax: number;
-  chaosMin: number;
-  chaosMax: number;
+  base: PerType;
+  isBow: boolean;
 }
 
 export class DPSCalc {
@@ -220,24 +247,28 @@ export class DPSCalc {
   }
 
   // ---------------------------------------------------------------------------
-  // Shared (global) modifier buckets
+  // Shared (global) modifiers
   // ---------------------------------------------------------------------------
 
-  /** Attacks per second after the attack-speed-increase slider. */
+  /** Attacks per second after the attack-speed-increase input. */
   get attacksPerSecond(): number {
     const base = Math.max(0, num(this.i.attackSpeed));
     const inc = num(this.i.attackSpeedIncrease) / 100;
-    return base * (1 + inc);
+    return Math.max(0, base * (1 + inc));
   }
 
-  /** Crit chance as a fraction in [0, 1], capped to 95%. */
+  /**
+   * Crit chance as a fraction. Clamped to [0, 1] because it is a probability; no official
+   * maximum below 100% was found (poe2db "Critical Hits" states none).
+   */
   get critChance(): number {
-    return clamp(num(this.i.critChance) / 100, 0, 0.95);
+    return clamp(num(this.i.critChance) / 100, 0, 1);
   }
 
-  /** Crit multiplier as a factor (e.g. 150% -> 1.5), floored at 1.0. */
+  /** Crit multiplier as a factor (200% -> 2.0, the +100% default bonus), floored at 1.0. */
   get critMulti(): number {
-    return Math.max(1, num(this.i.critDamage) / 100);
+    const raw = this.i.critDamage === undefined ? DEFAULT_CRIT_MULTIPLIER_PERCENT : num(this.i.critDamage);
+    return Math.max(1, raw / 100);
   }
 
   /** Crit factor = 1 + critChance * (critMulti - 1). */
@@ -245,149 +276,119 @@ export class DPSCalc {
     return 1 + this.critChance * (this.critMulti - 1);
   }
 
-  /** Number of projectiles per attack (>= 1). */
+  /**
+   * Projectiles that hit the target. This is an assumption the user sets: by default "only one"
+   * projectile of a group fired at the same time can hit each target, "unless otherwise specified".
+   * Source: poe2db glossary "Projectile", https://poe2db.tw/us/Keywords
+   */
   get projectiles(): number {
     return Math.max(1, num(this.i.totalSkillProjectiles));
   }
 
-  /**
-   * Additive "increased %" bucket shared by all damage types.
-   * Sums every generic increased-damage source plus increased-style ailments.
-   */
-  private get increasedBucket(): number[] {
-    const out: number[] = [
-      num(this.i.physicalDamageIncrease),
-      num(this.i.elementalDamageIncrease),
+  /** Shock is a separate "damage taken" multiplier, not part of the attacker's increased bucket. */
+  get shockFactor(): number {
+    if (this.i.shock !== true) return 1;
+    const magnitude = this.i.shockMagnitude === undefined ? DEFAULT_SHOCK_PERCENT : num(this.i.shockMagnitude);
+    return 1 + Math.max(0, magnitude) / 100;
+  }
+
+  /** Additive "increased %" entries that apply to damage type `t` of a weapon. */
+  private increasedFor(t: DamageType, isBow: boolean): number[] {
+    const out = [
+      num(this.i[`${t}DamageIncrease`]),
+      // Attack and projectile increases apply to every damage type of the hit.
       num(this.i.attackDamageIncrease),
       num(this.i.projectileDamageIncrease),
-      num(this.i.bowDamage),
     ];
-
-    // Shock: enemy takes increased damage (additive "increased" magnitude).
-    if (this.i.shock === true) {
-      out.push(num(this.i.shockMagnitude));
-    }
-
-    // Exposure: modelled as an increased-damage bucket entry for now.
-    // TODO(0.5.x): replace with a real flat enemy resistance reduction.
-    if (this.i.exposure === true) {
-      out.push(num(this.i.exposureMagnitude));
-    }
-
+    if (ELEMENTAL_TYPES.includes(t)) out.push(num(this.i.elementalDamageIncrease));
+    // "increased Damage with Bows" applies only while the weapon is a bow.
+    if (isBow) out.push(num(this.i.bowDamage));
     return out;
+  }
+
+  /** Multiplicative "more %" factors that apply to damage type `t`. */
+  private moreFor(t: DamageType): number[] {
+    return [num(this.i[`${t}DamageMore`]), num(this.i.moreDamage)].filter((p) => p !== 0);
   }
 
   /**
-   * Multiplicative "more %" factors shared by all damage types.
-   * Support gems and the global damage multiplier live here.
+   * Fraction of damage type `t` the enemy takes after resistance.
+   * Exposure and penetration act on elemental resistance only; penetration is floored at 0%
+   * ("Penetration can't reduce a target's Resistance below 0% by default", poe2db glossary
+   * "Resistance Penetration", https://poe2db.tw/us/Keywords). Chaos uses its own resistance.
+   * Physical mitigation (armour) is not modelled here.
    */
-  private get moreBucket(): number[] {
-    const out: number[] = [];
-
-    // Global damage multiplier is a RAW factor: 1.0x = no-op.
-    const dmgMult = Math.max(0, num(this.i.damageMultiplier ?? 1));
-    if (dmgMult !== 1) {
-      out.push((dmgMult - 1) * 100);
-    }
-
-    // Support gems (placeholder magnitudes; real 0.5.x values TBD).
-    // TODO(0.5.x): use real support-gem "more" values from the reference doc.
-    if (this.i.martialTempo === true) out.push(15);
-    if (this.i.primalArmament === true) out.push(20);
-    if (this.i.lightningInfusion === true) out.push(20);
-    if (this.i.iceBite === true) out.push(20);
-
-    // Electrocution: "more" damage to shocked enemies.
-    if (this.i.electrocution === true) {
-      out.push(num(this.i.electrocutionDuration));
-    }
-
-    return out;
-  }
-
-  /** Damage-taken multiplier from resistance penetration (capped 0-75%). */
-  get resPenetrationFactor(): number {
-    const pen = clamp(num(this.i.resPenetration) / 100, 0, 0.75);
-    return 1 + pen;
+  resistanceFactor(t: DamageType): number {
+    if (t === "physical") return 1;
+    if (t === "chaos") return Math.max(0, 1 - num(this.i.enemyChaosResistance) / 100);
+    const exposure =
+      this.i.exposure === true
+        ? this.i.exposureMagnitude === undefined
+          ? DEFAULT_EXPOSURE_PERCENT
+          : num(this.i.exposureMagnitude)
+        : 0;
+    return Math.max(
+      0,
+      applyResistance(1, {
+        baseResist: num(this.i.enemyElementalResistance),
+        exposure: Math.max(0, exposure),
+        penetration: Math.max(0, num(this.i.resPenetration)),
+      })
+    );
   }
 
   // ---------------------------------------------------------------------------
   // Per-weapon damage
   // ---------------------------------------------------------------------------
 
-  private weapon1(): WeaponDamage {
-    return {
-      physicalMin: num(this.i.weapon1PhysicalMin),
-      physicalMax: num(this.i.weapon1PhysicalMax),
-      lightningMin: num(this.i.weapon1LightningMin),
-      lightningMax: num(this.i.weapon1LightningMax),
-      fireMin: num(this.i.weapon1FireMin),
-      fireMax: num(this.i.weapon1FireMax),
-      coldMin: num(this.i.weapon1ColdMin),
-      coldMax: num(this.i.weapon1ColdMax),
-      chaosMin: num(this.i.weapon1ChaosMin),
-      chaosMax: num(this.i.weapon1ChaosMax),
-    };
-  }
-
-  private weapon2(): WeaponDamage {
-    return {
-      physicalMin: num(this.i.weapon2PhysicalMin),
-      physicalMax: num(this.i.weapon2PhysicalMax),
-      lightningMin: num(this.i.weapon2LightningMin),
-      lightningMax: num(this.i.weapon2LightningMax),
-      fireMin: num(this.i.weapon2FireMin),
-      fireMax: num(this.i.weapon2FireMax),
-      coldMin: num(this.i.weapon2ColdMin),
-      coldMax: num(this.i.weapon2ColdMax),
-      chaosMin: num(this.i.weapon2ChaosMin),
-      chaosMax: num(this.i.weapon2ChaosMax),
-    };
-  }
-
-  /** Average base damage of a single damage type. */
-  private static typeAverages(w: WeaponDamage) {
-    return {
-      physical: avg(w.physicalMin, w.physicalMax),
-      lightning: avg(w.lightningMin, w.lightningMax),
-      fire: avg(w.fireMin, w.fireMax),
-      cold: avg(w.coldMin, w.coldMax),
-      chaos: avg(w.chaosMin, w.chaosMax),
-    };
+  private weapon(n: 1 | 2): WeaponDamage {
+    const base = zeroPerType();
+    for (const t of DAMAGE_TYPES) {
+      const cap = t.charAt(0).toUpperCase() + t.slice(1);
+      base[t] = Math.max(0, avg(num(this.i[`weapon${n}${cap}Min`]), num(this.i[`weapon${n}${cap}Max`])));
+    }
+    return { base, isBow: this.i[`weapon${n}IsBow`] === true };
   }
 
   /**
-   * Full DPS for a weapon: run the pipeline on the summed average base damage,
-   * then scale by projectiles and the penetration factor.
-   *
-   * Damage types currently share the same global increased/more buckets. Per-
-   * type modifier routing (e.g. "increased physical" only on physical) is a
-   * future refinement gated on 0.5.x conversion data.
-   * TODO(0.5.x): route increased/more buckets per damage type + conversions.
+   * DPS per damage type: each type runs the pipeline with its own increased and more buckets,
+   * then enemy resistance, shock and the projectile count apply.
    */
-  private weaponDps(w: WeaponDamage): number {
-    const t = DPSCalc.typeAverages(w);
-    const baseTotal = t.physical + t.lightning + t.fire + t.cold + t.chaos;
-    if (baseTotal <= 0) return 0;
+  private typeDps(w: WeaponDamage): PerType {
+    const out = zeroPerType();
+    for (const t of DAMAGE_TYPES) {
+      if (w.base[t] <= 0) continue;
+      const dps = computeDamageDps({
+        base: w.base[t],
+        increasedPercents: this.increasedFor(t, w.isBow),
+        morePercents: this.moreFor(t),
+        attacksPerSecond: this.attacksPerSecond,
+        critChance: this.critChance,
+        critMulti: this.critMulti,
+      });
+      out[t] = Math.max(0, dps * this.resistanceFactor(t) * this.shockFactor * this.projectiles);
+    }
+    return out;
+  }
 
-    const dps = computeDamageDps({
-      base: baseTotal,
-      increasedPercents: this.increasedBucket,
-      morePercents: this.moreBucket,
-      attacksPerSecond: this.attacksPerSecond,
-      critChance: this.critChance,
-      critMulti: this.critMulti,
-    });
+  private static sum(p: PerType): number {
+    return DAMAGE_TYPES.reduce((s, t) => s + p[t], 0);
+  }
 
-    return Math.max(0, dps * this.projectiles * this.resPenetrationFactor);
+  get typeDpsWeapon1(): PerType {
+    return this.typeDps(this.weapon(1));
+  }
+
+  get typeDpsWeapon2(): PerType {
+    return this.typeDps(this.weapon(2));
   }
 
   get totalDpsWeapon1(): number {
-    return this.weaponDps(this.weapon1());
+    return DPSCalc.sum(this.typeDpsWeapon1);
   }
 
   get totalDpsWeapon2(): number {
-    return this.weaponDps(this.weapon2());
+    return DPSCalc.sum(this.typeDpsWeapon2);
   }
 
   /** Percentage DPS increase of weapon 2 over weapon 1. */
@@ -397,72 +398,38 @@ export class DPSCalc {
     return this.totalDpsWeapon2 / w1 - 1;
   }
 
-  // ---------------------------------------------------------------------------
-  // Per-type final damage (average roll), used for the damage-breakdown bars.
-  // These are the average base contributions per type (no DPS scaling), kept
-  // for the UI's damage-composition display.
-  // ---------------------------------------------------------------------------
-
-  get finalPhysicalDamage(): number {
-    return DPSCalc.typeAverages(this.weapon1()).physical;
-  }
-  get finalLightningDamage(): number {
-    return DPSCalc.typeAverages(this.weapon1()).lightning;
-  }
-  get finalFireDamage(): number {
-    return DPSCalc.typeAverages(this.weapon1()).fire;
-  }
-  get finalColdDamage(): number {
-    return DPSCalc.typeAverages(this.weapon1()).cold;
-  }
-  get finalChaosDamage(): number {
-    return DPSCalc.typeAverages(this.weapon1()).chaos;
-  }
-
-  get finalPhysicalDamage2(): number {
-    return DPSCalc.typeAverages(this.weapon2()).physical;
-  }
-  get finalLightningDamage2(): number {
-    return DPSCalc.typeAverages(this.weapon2()).lightning;
-  }
-  get finalFireDamage2(): number {
-    return DPSCalc.typeAverages(this.weapon2()).fire;
-  }
-  get finalColdDamage2(): number {
-    return DPSCalc.typeAverages(this.weapon2()).cold;
-  }
-  get finalChaosDamage2(): number {
-    return DPSCalc.typeAverages(this.weapon2()).chaos;
-  }
-
-  /** Structured results consumed by the UI. */
+  /** Structured results consumed by the UI. Per-type values are DPS and sum to the total. */
   getResults() {
+    const w1 = this.typeDpsWeapon1;
+    const w2 = this.typeDpsWeapon2;
+    const total1 = DPSCalc.sum(w1);
+    const total2 = DPSCalc.sum(w2);
     return {
       // Primary output
-      dpsIncrease: this.dpsIncrease,
+      dpsIncrease: total1 > 0 ? total2 / total1 - 1 : 0,
 
       // Total DPS
-      totalDpsWeapon1: this.totalDpsWeapon1,
-      totalDpsWeapon2: this.totalDpsWeapon2,
+      totalDpsWeapon1: total1,
+      totalDpsWeapon2: total2,
 
       // Shared modifier state (useful for debugging / display)
       attacksPerSecond: this.attacksPerSecond,
       critFactor: this.critFactor,
       projectiles: this.projectiles,
 
-      // Per-type final (average) damage — weapon 1
-      finalPhysicalDamage: this.finalPhysicalDamage,
-      finalLightningDamage: this.finalLightningDamage,
-      finalFireDamage: this.finalFireDamage,
-      finalColdDamage: this.finalColdDamage,
-      finalChaosDamage: this.finalChaosDamage,
+      // Per-type DPS — weapon 1
+      finalPhysicalDamage: w1.physical,
+      finalLightningDamage: w1.lightning,
+      finalFireDamage: w1.fire,
+      finalColdDamage: w1.cold,
+      finalChaosDamage: w1.chaos,
 
-      // Per-type final (average) damage — weapon 2
-      finalPhysicalDamage2: this.finalPhysicalDamage2,
-      finalLightningDamage2: this.finalLightningDamage2,
-      finalFireDamage2: this.finalFireDamage2,
-      finalColdDamage2: this.finalColdDamage2,
-      finalChaosDamage2: this.finalChaosDamage2,
+      // Per-type DPS — weapon 2
+      finalPhysicalDamage2: w2.physical,
+      finalLightningDamage2: w2.lightning,
+      finalFireDamage2: w2.fire,
+      finalColdDamage2: w2.cold,
+      finalChaosDamage2: w2.chaos,
     };
   }
 }
