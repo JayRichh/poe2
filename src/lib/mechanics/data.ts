@@ -25,7 +25,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
     sections: [
       {
         title: "Ailment Overview",
-        // Every cell is taken from the subsection text below (PD.15: no new text).
+        // Every cell is taken from the subsection text below; no new text.
         table: {
           caption: "Ailments at a glance",
           columns: ["Ailment", "Kind", "Effect", "Build-up"],

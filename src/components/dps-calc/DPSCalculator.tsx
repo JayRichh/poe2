@@ -7,7 +7,7 @@ import type { GlobalSettings, WeaponInputs } from "~/hooks/useDPSCalculator";
 import { TEST_CASES } from "~/lib/test-cases";
 
 // Plain imports: every panel renders on first paint, and next/dynamic's chunk preload links
-// carry no CSP nonce, so they logged blocked-script errors (PD.40).
+// carry no CSP nonce, so they logged blocked-script errors.
 import { DPSCalculatorHeader } from "./DPSCalculatorHeader";
 import { GlobalSettingsPanel } from "./GlobalSettingsPanel";
 import { HistoryPanel } from "./HistoryPanel";
