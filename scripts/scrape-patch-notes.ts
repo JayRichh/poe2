@@ -4,7 +4,7 @@ async function main() {
   console.log("Starting news scraper...");
 
   try {
-    const allPosts = await scrapePatchNotes();
+    const allPosts = await scrapePatchNotes({ includeAnnouncements: true });
     const announcements = allPosts.filter((post) => post.type === "announcement");
     const patchNotes = allPosts.filter((post) => post.type === "patch-note");
 
