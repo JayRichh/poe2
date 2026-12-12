@@ -6,6 +6,8 @@ import { ContentRenderer } from "~/components/shared/ContentRenderer";
 import { mechanics } from "~/lib/mechanics/data";
 import type { ContentCategory, RelatedContent } from "~/lib/shared/types";
 
+import { generateSlug } from "~/utils/slug";
+
 const DPS_CALCULATOR: RelatedContent = {
   title: "DPS Calculator",
   description: "Compare weapons and see the DPS change across damage types",
@@ -75,6 +77,8 @@ export default async function MechanicPage({ params }: PageProps) {
       sections={[
         {
           ...mechanic.sections[0],
+          // The page title replaces the first heading; its anchor keeps the section's own name (#34).
+          id: mechanic.sections[0] && generateSlug(mechanic.sections[0].title),
           title: mechanic.title,
           content: mechanic.sections[0]?.content || [mechanic.description],
           subsections: mechanic.sections[0]?.subsections || [],

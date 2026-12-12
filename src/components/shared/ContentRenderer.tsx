@@ -85,9 +85,25 @@ interface ContentRendererProps {
 }
 
 export function ContentRenderer({ sections, relatedContent, titleAsH1 }: ContentRendererProps) {
+  const anchor = (section: ContentSection) => section.id ?? generateSlug(section.title);
   return (
     <div className="w-full min-h-0 overflow-y-auto">
       <div className="max-w-6xl mx-auto space-y-12 pb-12">
+        {/* #34: mechanics pages list their sections; the first section is the page top. */}
+        {titleAsH1 && sections.length > 2 && (
+          <nav aria-label="On this page" className="rounded-lg border border-border/60 p-4">
+            <p className="mb-2 text-sm font-semibold text-foreground/70">On this page</p>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {sections.slice(1).map((section) => (
+                <li key={anchor(section)}>
+                  <a href={`#${anchor(section)}`} className="text-primary hover:underline">
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         {/* Main Content */}
         <motion.div
           className="space-y-16"
@@ -103,13 +119,15 @@ export function ContentRenderer({ sections, relatedContent, titleAsH1 }: Content
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               // Anchor for the page's section list; the guide page builds the same slug (PD.35).
-              id={generateSlug(section.title)}
+              id={anchor(section)}
               className="relative scroll-mt-48"
             >
               {/* Section Header */}
               <div className="mb-12">
                 <Text as={titleAsH1 && index === 0 ? "h1" : "h2"} variant="h2" className="text-3xl font-bold tracking-tight">
-                  {section.title}
+                  <a href={`#${anchor(section)}`} className="hover:underline">
+                    {section.title}
+                  </a>
                 </Text>
                 <div className="mt-1 h-1 w-20 bg-primary/50 rounded-full" />
               </div>
