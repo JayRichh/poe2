@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import type { PropsWithChildren } from "react";
 
 export const metadata: Metadata = {
-  title: "Build Planner · Equipment",
+  title: "POE2 Build Planner: Equipment & Gear",
   description:
-    "Plan your Path of Exile 2 character's equipment loadout. Assign weapons, armour, and accessories to every slot and shape your build around your gear.",
+    "POE2 build planner for equipment: assign weapons, armour and accessories to every Path of Exile 2 gear slot and see the aggregated stats of your loadout.",
   alternates: {
     canonical: "/build-planner/equipment",
   },

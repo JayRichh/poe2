@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import type { PropsWithChildren } from "react";
 
 export const metadata: Metadata = {
-  title: "Build Planner · Stats",
+  title: "POE2 Build Planner: Character Stats",
   description:
-    "Track and tune your Path of Exile 2 character stats. Review attributes, defenses, and resistances to balance and optimize your build.",
+    "POE2 build planner for character stats: review attributes, defences and resistances to balance your Path of Exile 2 build.",
   alternates: {
     canonical: "/build-planner/stats",
   },
