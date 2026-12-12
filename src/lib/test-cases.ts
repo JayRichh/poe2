@@ -35,9 +35,8 @@ export const TEST_CASES = {
       attackSpeed: 1.4,
       attackSpeedIncrease: 0,
       totalSkillProjectiles: 1,
-      damageMultiplier: 1.0,
       critChance: 5,
-      critDamage: 130,
+      critDamage: 200,
       resPenetration: 0,
       bowDamage: 0,
 
@@ -46,20 +45,12 @@ export const TEST_CASES = {
       elementalDamageIncrease: 0,
       attackDamageIncrease: 10,
       projectileDamageIncrease: 0,
-
-      // No support gems yet
-      supportGems: {
-        martialTempo: false,
-        primalArmament: false,
-        lightningInfusion: false,
-        iceBite: false,
-      },
+      // No sourced value for support-gem effects: left for the user to enter.
+      moreDamage: 0,
 
       // No status effects
       shock: false,
-      shockMagnitude: 0,
-      electrocution: false,
-      electrocutionDuration: 0,
+      shockMagnitude: 0,
       exposure: false,
       exposureMagnitude: 0,
     },
@@ -98,9 +89,8 @@ export const TEST_CASES = {
       attackSpeed: 1.5,
       attackSpeedIncrease: 15,
       totalSkillProjectiles: 1,
-      damageMultiplier: 1.2,
       critChance: 7,
-      critDamage: 180,
+      critDamage: 200,
       resPenetration: 10,
       bowDamage: 15,
 
@@ -109,20 +99,12 @@ export const TEST_CASES = {
       elementalDamageIncrease: 40,
       attackDamageIncrease: 30,
       projectileDamageIncrease: 25,
-
-      // Basic support gems
-      supportGems: {
-        martialTempo: true,
-        primalArmament: false,
-        lightningInfusion: false,
-        iceBite: false,
-      },
+      // No sourced value for support-gem effects: left for the user to enter.
+      moreDamage: 0,
 
       // Basic status effects
       shock: true,
-      shockMagnitude: 20,
-      electrocution: false,
-      electrocutionDuration: 0,
+      shockMagnitude: 20,
       exposure: false,
       exposureMagnitude: 0,
     },
@@ -161,7 +143,6 @@ export const TEST_CASES = {
       attackSpeed: 1.7,
       attackSpeedIncrease: 45,
       totalSkillProjectiles: 2,
-      damageMultiplier: 1.4,
       critChance: 8,
       critDamage: 350,
       resPenetration: 30,
@@ -172,20 +153,12 @@ export const TEST_CASES = {
       elementalDamageIncrease: 120,
       attackDamageIncrease: 80,
       projectileDamageIncrease: 65,
-
-      // All support gems
-      supportGems: {
-        martialTempo: true,
-        primalArmament: true,
-        lightningInfusion: true,
-        iceBite: true,
-      },
+      // No sourced value for support-gem effects: left for the user to enter.
+      moreDamage: 0,
 
       // Full status effects
       shock: true,
-      shockMagnitude: 50,
-      electrocution: true,
-      electrocutionDuration: 65,
+      shockMagnitude: 50,
       exposure: true,
       exposureMagnitude: 30,
     },
@@ -223,9 +196,8 @@ export const TEST_CASES = {
       attackSpeed: 1.2,
       attackSpeedIncrease: 20,
       totalSkillProjectiles: 1,
-      damageMultiplier: 1.0,
       critChance: 5,
-      critDamage: 150,
+      critDamage: 200,
       resPenetration: 0,
       bowDamage: 22,
 
@@ -233,18 +205,11 @@ export const TEST_CASES = {
       elementalDamageIncrease: 0,
       attackDamageIncrease: 43,
       projectileDamageIncrease: 0,
-
-      supportGems: {
-        martialTempo: false,
-        primalArmament: false,
-        lightningInfusion: false,
-        iceBite: false,
-      },
+      // No sourced value for support-gem effects: left for the user to enter.
+      moreDamage: 0,
 
       shock: false,
-      shockMagnitude: 0,
-      electrocution: false,
-      electrocutionDuration: 0,
+      shockMagnitude: 0,
       exposure: false,
       exposureMagnitude: 0,
     },
@@ -282,7 +247,6 @@ export const TEST_CASES = {
       attackSpeed: 1.5,
       attackSpeedIncrease: 30,
       totalSkillProjectiles: 1,
-      damageMultiplier: 1.2,
       critChance: 15,
       critDamage: 200,
       resPenetration: 20,
@@ -292,25 +256,18 @@ export const TEST_CASES = {
       elementalDamageIncrease: 150,
       attackDamageIncrease: 43,
       projectileDamageIncrease: 75,
-
-      supportGems: {
-        martialTempo: false,
-        primalArmament: false,
-        lightningInfusion: true,
-        iceBite: false,
-      },
+      // No sourced value for support-gem effects: left for the user to enter.
+      moreDamage: 0,
 
       shock: true,
-      shockMagnitude: 40,
-      electrocution: true,
-      electrocutionDuration: 50,
+      shockMagnitude: 40,
       exposure: false,
       exposureMagnitude: 0,
     },
   },
 
   hybrid: {
-    // Hybrid bow: full configuration with all support gems
+    // Hybrid bow: every damage type
     weapon1: {
       physicalMin: 60,
       physicalMax: 90,
@@ -341,7 +298,6 @@ export const TEST_CASES = {
       attackSpeed: 1.8,
       attackSpeedIncrease: 50,
       totalSkillProjectiles: 2,
-      damageMultiplier: 1.4,
       critChance: 25,
       critDamage: 250,
       resPenetration: 35,
@@ -351,18 +307,11 @@ export const TEST_CASES = {
       elementalDamageIncrease: 150,
       attackDamageIncrease: 43,
       projectileDamageIncrease: 75,
-
-      supportGems: {
-        martialTempo: true,
-        primalArmament: true,
-        lightningInfusion: true,
-        iceBite: true,
-      },
+      // No sourced value for support-gem effects: left for the user to enter.
+      moreDamage: 0,
 
       shock: true,
-      shockMagnitude: 40,
-      electrocution: true,
-      electrocutionDuration: 50,
+      shockMagnitude: 40,
       exposure: true,
       exposureMagnitude: 25,
     },
