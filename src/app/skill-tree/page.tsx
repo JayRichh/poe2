@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { generateDynamicMetadata } from "~/utils/metadata";
 
 import { SkillTreeClient } from "./SkillTreeClient";
-import { ascendancyImageSlug, hasAscendancyImage, knownAscendancyName } from "./utils/buildImport";
+import { SKILL_TREE_IMAGE, ascendancyImage, knownAscendancyName } from "./utils/buildImport";
 import { treeImage } from "./utils/treeImage";
 
 type Props = { searchParams: Promise<{ [key: string]: string | string[] | undefined }> };
@@ -22,14 +22,13 @@ export async function generateMetadata(
   // No known ascendancy: inherit the layout's metadata unchanged.
   if (!name) return {};
 
-  const slug = ascendancyImageSlug(name);
   return generateDynamicMetadata({ params: {} }, parent, {
     title: `${name} Passive Tree - POE2 Skill Tree Planner`,
     description: `Plan a ${name} passive skill tree for Path of Exile 2. Search nodes, track stats, and share the build as a link.`,
     path: "/skill-tree",
     openGraph: {
       type: "website",
-      images: [hasAscendancyImage(name) ? `/ascendancies/${slug}.webp` : "/skill-tree.png"],
+      images: [ascendancyImage(name) ?? SKILL_TREE_IMAGE],
     },
   });
 }
