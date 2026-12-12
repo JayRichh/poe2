@@ -31,7 +31,7 @@ export function HistoryPanel({ history, rates }: HistoryPanelProps) {
         <h2 className="text-lg font-semibold">History</h2>
         <div className="text-xs text-muted-foreground">{history.length} records</div>
       </div>
-      <div className="space-y-3 max-h-[400px] overflow-y-auto pr-2">
+      <div className="space-y-3 lg:max-h-[400px] lg:overflow-y-auto lg:pr-2">
         {history.map((result, index) => {
           // Get currency info for each history entry
           const fromCurrency = rates.find((r) => r.name === result.fromCurrency) || {
