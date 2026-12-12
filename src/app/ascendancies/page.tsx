@@ -9,6 +9,7 @@ import { Text } from "~/components/ui/Text";
 import {
   POE2_DATA_VERSION,
   type AscendancyWithMeta,
+  damageFocus,
   ascendanciesByBaseClass,
   ascendanciesWithMeta,
 } from "~/lib/ascendancies/data";
@@ -57,18 +58,24 @@ function AscendancyCard({ ascendancy }: { ascendancy: AscendancyWithMeta }) {
             </span>
           </div>
           <Text className="text-foreground/70">{ascendancy.description}</Text>
+          {/* Role and damage at a glance, from the existing playstyle and feature data (PD.16). */}
+          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+            <dt className="font-medium text-foreground">Playstyle</dt>
+            <dd className="text-foreground/80">{ascendancy.playstyle}</dd>
+            {damageFocus(ascendancy).length > 0 && (
+              <>
+                <dt className="font-medium text-foreground">Damage</dt>
+                <dd className="text-foreground/80">{damageFocus(ascendancy).join(", ")}</dd>
+              </>
+            )}
+          </dl>
           <div className="pt-4 border-t border-border/50">
             <Text className="font-medium mb-2">Key Features</Text>
-            <div className="flex flex-wrap gap-2">
+            <ul className="list-disc space-y-1 pl-5 text-sm text-foreground/80 marker:text-primary">
               {ascendancy.keyFeatures.map((feature) => (
-                <span
-                  key={feature}
-                  className="px-2 py-1 text-xs rounded-md bg-primary/10 text-primary/90"
-                >
-                  {feature}
-                </span>
+                <li key={feature}>{feature}</li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </Card>

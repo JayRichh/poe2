@@ -15,6 +15,8 @@ export const DATA_VERSION = {
   skillTree: treeVersion.gameVersion,
   /** Roster from the official 1.0.0 tree export; older descriptions date from 0.5.x. */
   ascendancies: `${GAME_VERSION} roster`,
+  /** Ascendancy descriptions written before 1.0 were last checked against this version. */
+  ascendancyDescriptions: "0.5.x",
   mechanics: "0.5.x",
   guides: "0.5.x",
   speedCalculator: "0.5.x",
