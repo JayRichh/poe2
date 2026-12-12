@@ -79,7 +79,7 @@ export function PatchNotesSection() {
             Stay informed about the latest Path of Exile 2 patch notes and updates.
           </Text>
         </div>
-        <div className="w-full h-[400px] animate-pulse bg-card/50 rounded-xl" />
+        <div className="w-full h-[830px] animate-pulse bg-card/50 rounded-xl" />
       </div>
     );
   }
