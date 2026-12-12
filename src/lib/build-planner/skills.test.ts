@@ -10,7 +10,7 @@ const raw = {
   "Leap Slam": { name: "Leap Slam", description: "Jump into the air.", tags: ["Attack", "Slam"] },
 };
 
-describe("build-planner skills (PD.34)", () => {
+describe("build-planner skills", () => {
   const skills = parseSkills(raw);
 
   it("parses keyed JSON and drops malformed entries", () => {

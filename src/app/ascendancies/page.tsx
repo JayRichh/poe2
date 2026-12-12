@@ -58,7 +58,7 @@ function AscendancyCard({ ascendancy }: { ascendancy: AscendancyWithMeta }) {
             </span>
           </div>
           <Text className="text-foreground/70">{ascendancy.description}</Text>
-          {/* Role and damage at a glance, from the existing playstyle and feature data (PD.16). */}
+          {/* Role and damage at a glance, from the existing playstyle and feature data. */}
           <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
             <dt className="font-medium text-foreground">Playstyle</dt>
             <dd className="text-foreground/80">{ascendancy.playstyle}</dd>

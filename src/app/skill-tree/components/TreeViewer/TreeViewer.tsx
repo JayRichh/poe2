@@ -20,13 +20,13 @@ import { shimmer, toBase64 } from "~/utils/image";
 
 import { ascendancyImageSlug, hasAscendancyImage } from "../../utils/buildImport";
 import {
+  type ViewTransform,
   calculateInitialPanOffset,
   calculateZoomPanOffset,
   clampPanOffsets,
   pinchTransform,
   placeTooltip,
   searchNodes,
-  type ViewTransform,
 } from "../../utils/treeUtils";
 import { TreeNode } from "./TreeNode";
 import { TreeNodeTooltip } from "./TreeNodeTooltip";
@@ -218,8 +218,17 @@ export function TreeViewer({
       (container.clientWidth - VIEWPORT_PADDING * 2) / image.naturalWidth,
       (container.clientHeight - VIEWPORT_PADDING * 2 - BOTTOM_BAR_HEIGHT) / image.naturalHeight
     );
-    handleZoom(newScale);
-  }, [handleZoom]);
+    const fitScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
+    // #78: a fitting tree can sit off-centre after a pan, so fit also recentres it.
+    setScale(fitScale);
+    setPanOffset(
+      calculateInitialPanOffset(
+        { width: container.clientWidth, height: container.clientHeight },
+        { width: image.naturalWidth, height: image.naturalHeight },
+        fitScale
+      )
+    );
+  }, []);
 
   const handleWheel = useMemo(
     () =>
@@ -238,7 +247,7 @@ export function TreeViewer({
     [scale, handleZoom]
   );
 
-  // Pointer input (PD.5): one pointer pans, two pinch. Window listeners keep a drag
+  // Pointer input: one pointer pans, two pinch. Window listeners keep a drag
   // going outside the container; no pointer capture, so node clicks keep their target.
   const viewRef = useRef<ViewTransform>({ scale, pan: panOffset });
   const pointersRef = useRef(new Map<number, Point>());
@@ -410,7 +419,7 @@ export function TreeViewer({
     );
   }, [filteredNodes, scale, panOffset, hasLoaded, imageSize, containerSize]);
 
-  // PD.39: thousands of nodes mount at once on load; a deferred value lets React
+  // Thousands of nodes mount at once on load; a deferred value lets React
   // render them in an interruptible background pass instead of one long task.
   const deferredNodes = useDeferredValue(visibleNodes);
 
@@ -427,7 +436,7 @@ export function TreeViewer({
   }, [hasLoaded, rampDone, renderLimit]);
   const renderedNodes = rampDone ? deferredNodes : deferredNodes.slice(0, renderLimit);
 
-  // PD.29: measure the tooltip before paint, then flip and clamp it inside the canvas.
+  // Measure the tooltip before paint, then flip and clamp it inside the canvas.
   const [tooltipSize, setTooltipSize] = useState({ width: 0, height: 0 });
   useLayoutEffect(() => {
     const el = tooltipRef.current;
@@ -497,6 +506,8 @@ export function TreeViewer({
       style={{ cursor: isPanning ? "grabbing" : "grab", touchAction: "none" }}
       onPointerDown={handlePointerDown}
       onClickCapture={handleClickCapture}
+      // #71: a key press after a finger tap allocates like any keyboard user, not as a touch.
+      onKeyDownCapture={() => (lastPointerTypeRef.current = "keyboard")}
     >
       {/* Zoom Controls */}
       <div className="absolute top-4 right-4 z-50 flex flex-col gap-2">

@@ -15,7 +15,7 @@ const post = (slug: string, title: string, content: string): NewsPost => ({
   content,
 });
 
-describe("sitemap news entries (PA.6)", () => {
+describe("sitemap news entries", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("drops one-line hotfix notes and keeps fuller notes", async () => {
@@ -31,7 +31,7 @@ describe("sitemap news entries (PA.6)", () => {
     expect(urls.some((u) => u.endsWith("/news/patch-notes/short-patch"))).toBe(true);
   });
 
-  it("lists the build planner landing page (PA.1)", async () => {
+  it("lists the build planner landing page", async () => {
     vi.spyOn(NewsService, "getAllNews").mockResolvedValue([]);
     const urls = (await sitemap()).map((entry) => entry.url);
     expect(urls).toContain("https://www.poe2.dev/build-planner");

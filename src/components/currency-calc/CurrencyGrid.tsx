@@ -82,7 +82,7 @@ export function CurrencyGrid() {
                 key={currency.name}
                 className="group relative glass glass-hover p-6 rounded-lg min-h-[240px] transition-all duration-300 hover:shadow-lg flex flex-col"
               >
-                {/* Card header: a minimum, not a fixed height, so a two-line name plus badge is never clipped (PD.20). */}
+                {/* Card header: a minimum, not a fixed height, so a two-line name plus badge is never clipped. */}
                 <div className="flex items-start gap-4 min-h-[72px]">
                   <div className="relative w-12 h-12 flex-shrink-0">
                     {currency.image_url ? (

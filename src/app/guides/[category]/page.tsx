@@ -39,7 +39,7 @@ export default async function GuidePage({ params }: PageProps) {
       <div className="px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{guide.title}</h1>
-          {/* Tips were checked against this game version, not yet against 1.0 (PD.37). */}
+          {/* Tips were checked against this game version, not yet against 1.0. */}
           <span className="px-2 py-1 text-xs rounded-md bg-primary/10 text-primary/90">
             Data: {GUIDES_DATA_VERSION}
           </span>

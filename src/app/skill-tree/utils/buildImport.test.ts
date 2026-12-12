@@ -7,6 +7,7 @@ import { ascendanciesWithMeta } from "~/lib/ascendancies/data";
 
 import nodesJson from "../../../../public/data/nodes.json";
 import {
+  ASCENDANCY_LIST,
   ASCENDANCY_IMAGE_SIZES,
   SKILL_TREE_IMAGE,
   ascendancyImage,
@@ -106,6 +107,15 @@ describe("1.0.0 Duelist and Shadow ascendancies", () => {
     expect(normalizeAscendancy("Duelist2")).toBe("Knight");
     expect(normalizeAscendancy("Shadow1")).toBe("Assassin");
     expect(normalizeAscendancy("Shadow2")).toBe("Infiltrator");
+  });
+});
+
+describe("ASCENDANCY_LIST", () => {
+  it("matches the list SkillTreeClient derives from the tree data (#76)", () => {
+    const names = new Set(
+      nodesJson.ascendancies.map((n) => n.class.charAt(0).toUpperCase() + n.class.slice(1))
+    );
+    expect(ASCENDANCY_LIST).toEqual(["None", ...Array.from(names).sort()]);
   });
 });
 

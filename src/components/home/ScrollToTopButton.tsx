@@ -46,7 +46,7 @@ export function ScrollToTopButton() {
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.2 }}
             // Phones: sit above the AdSense anchor ad (up to ~100px) and the home indicator,
-            // and away from the bottom-right thumb zone. Mounted once, in the client layout (PD.4).
+            // and away from the bottom-right thumb zone. Mounted once, in the client layout.
             className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] right-3 z-[200] sm:bottom-10 sm:right-10"
           >
             <Button

@@ -2,7 +2,7 @@
 
 import { useCurrencyCalculator } from "~/hooks/useCurrencyCalculator";
 
-// Plain imports: next/dynamic's chunk preload links carry no CSP nonce and logged blocked-script errors (PD.40).
+// Plain imports: next/dynamic's chunk preload links carry no CSP nonce and logged blocked-script errors.
 import { CurrencyInputPanel } from "./CurrencyInputPanel";
 import { HistoryPanel } from "./HistoryPanel";
 import { ResultsPanel } from "./ResultsPanel";

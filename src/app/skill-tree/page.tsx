@@ -1,4 +1,5 @@
 import type { Metadata, ResolvingMetadata } from "next";
+import { headers } from "next/headers";
 
 import { generateDynamicMetadata } from "~/utils/metadata";
 
@@ -32,7 +33,11 @@ export async function generateMetadata(
   });
 }
 
-export default function SkillTreePage() {
+// #75: a saved zoom other than the first frame's 0.75 replaces that frame, so hide it before it paints.
+const SAVED_VIEW_SCRIPT = `try{var s=localStorage.getItem("skill-tree-scale");s&&s!=="0.75"&&document.documentElement.setAttribute("data-tree-saved-view","")}catch(e){}`;
+
+export default async function SkillTreePage() {
+  const nonce = (await headers()).get("x-nonce") || undefined;
   // #68: the tree canvas is client-only; preloading its image from the server HTML
   // starts the LCP download before the JS runs.
   return (
@@ -45,6 +50,11 @@ export default function SkillTreePage() {
         imageSizes={treeImage.sizes}
         fetchPriority="high"
         crossOrigin="anonymous"
+      />
+      <script
+        nonce={nonce}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: SAVED_VIEW_SCRIPT }}
       />
       <SkillTreeClient />
     </>

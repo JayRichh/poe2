@@ -10,7 +10,7 @@ describe("descriptionVersion (issue #49)", () => {
   });
 });
 
-describe("damageFocus (PD.16)", () => {
+describe("damageFocus", () => {
   it("keeps only entries that name a damage type, once each", () => {
     expect(damageFocus(ascendancies.titan)).toEqual(["Physical damage"]);
     expect(damageFocus(ascendancies.infernalist)).toEqual(["Fire and chaos damage", "Fire damage scaling"]);
