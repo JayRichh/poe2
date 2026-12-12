@@ -4,6 +4,8 @@ import { SpeedCalculator } from "~/components/speed-calc/SpeedCalculator";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 
+import { DATA_VERSION } from "~/config/game-version";
+
 export default function SpeedCalcPage() {
   return (
     <Container className="py-6 md:py-8 min-w-[80vw]">
@@ -13,7 +15,7 @@ export default function SpeedCalcPage() {
           <div className="flex flex-wrap items-center gap-3 mb-4 pt-4">
             <Text as="h1" className="text-3xl font-bold tracking-tight">POE2 Speed Calculator</Text>
             <span className="px-2 py-0.5 text-xs font-medium bg-primary/10 text-primary rounded-full">
-              Data: 0.5.x
+              Data: {DATA_VERSION.speedCalculator}
             </span>
           </div>
           <div className="space-y-3">

@@ -101,7 +101,7 @@ export function UpdateTimeline() {
         <div className="mb-3 flex items-center gap-3">
           <div className="rule-gold w-10 shrink-0" aria-hidden />
           <Text className="text-sm font-semibold uppercase tracking-[0.18em] text-primary/90">
-            Early Access · Data {POE2_MILESTONES.dataVersion}
+            Data {POE2_MILESTONES.dataVersion}
           </Text>
         </div>
 
@@ -113,11 +113,11 @@ export function UpdateTimeline() {
           Updates over the years
         </Text>
         <Text variant="body-lg" color="secondary" className="mt-3 max-w-2xl leading-relaxed">
-          From the December 2024 Early Access launch to{" "}
+          From the December 2024 Early Access launch to the{" "}
           <span className="font-semibold text-foreground">
-            0.5.5 &ldquo;Forbidden Rites&rdquo;
+            {POE2_MILESTONES.dataVersion} full release
           </span>{" "}
-          — every major patch that reshaped Path of Exile 2 on the road to its 1.0 launch.
+          — every major patch that reshaped Path of Exile 2.
         </Text>
 
         {/* The signature element: a single gilded rail threading the patches. */}
@@ -134,30 +134,6 @@ export function UpdateTimeline() {
               reduceMotion={reduceMotion}
             />
           ))}
-
-          {/* Forward-looking 1.0 cap on the rail. */}
-          <li className="relative pl-12 sm:pl-16">
-            <span
-              aria-hidden
-              className="absolute left-[14px] sm:left-[18px] top-1.5 z-10 -translate-x-1/2 rounded-full border-2 border-dashed border-primary/60 bg-background"
-              style={{ height: 16, width: 16 }}
-            />
-            <div className="rounded-xl border border-dashed border-primary/30 bg-primary/[0.04] p-5 sm:p-6">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="numeric font-display text-2xl font-bold text-primary/80">1.0</span>
-                <span className="text-sm font-medium text-foreground-secondary">
-                  {POE2_MILESTONES.fullLaunchTarget}
-                </span>
-              </div>
-              <Text className="mt-1 font-display text-lg font-semibold text-foreground">
-                Full Launch
-              </Text>
-              <Text className="mt-2 text-sm text-foreground-secondary">
-                {POE2_MILESTONES.fullLaunchNote}{" "}
-                <span className="text-foreground/80">{POE2_MILESTONES.exileCon}.</span>
-              </Text>
-            </div>
-          </li>
         </ol>
 
         <div className="mt-8 flex justify-center">

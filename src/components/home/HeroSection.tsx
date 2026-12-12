@@ -115,11 +115,11 @@ export function HeroSection({ opacity, scale, y }: HeroSectionProps) {
       {/* Quiet milestone strip */}
       <div className="mx-auto mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 text-sm text-foreground-secondary">
         <span>
-          <span className="font-semibold text-foreground/90">Early Access</span> · still pre-1.0
+          <span className="font-semibold text-foreground/90">Full release</span> · free to play
         </span>
         <span aria-hidden className="hidden h-3 w-px bg-border-secondary/60 sm:block" />
         <span>
-          1.0 target <span className="font-semibold text-foreground/90">{POE2_MILESTONES.fullLaunchTarget}</span>
+          Launched <span className="font-semibold text-foreground/90">{POE2_MILESTONES.fullLaunchTarget}</span>
         </span>
         <span aria-hidden className="hidden h-3 w-px bg-border-secondary/60 sm:block" />
         <span>{POE2_MILESTONES.exileCon}</span>

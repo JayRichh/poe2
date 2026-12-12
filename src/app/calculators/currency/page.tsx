@@ -5,6 +5,8 @@ import { CurrencyGrid } from "~/components/currency-calc/CurrencyGrid";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 
+import { DATA_VERSION } from "~/config/game-version";
+
 export default function CurrencyCalcPage() {
   return (
     <Container className="py-6 md:py-8 min-w-[80vw]">
@@ -21,7 +23,7 @@ export default function CurrencyCalcPage() {
               Approximate ratios
             </span>
             <span className="px-3 py-1 text-sm font-medium bg-background-secondary text-foreground-secondary rounded-full">
-              Data: 0.1.x · not live prices
+              Data: {DATA_VERSION.currencyCalculator} · not live prices
             </span>
           </div>
           <p className="mt-3 text-sm text-foreground-secondary/80">
