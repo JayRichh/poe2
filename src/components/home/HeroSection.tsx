@@ -13,8 +13,8 @@ import { cn } from "~/utils/cn";
 import { POE2_CURRENT_VERSION, POE2_MILESTONES } from "./poe2-timeline";
 
 const LOGO_DIMENSIONS = {
-  width: 1600,
-  height: 800,
+  width: 1024,
+  height: 1024,
   sizes:
     "(max-width: 640px) 85vw, (max-width: 1024px) 800px, (max-width: 1280px) 1200px, (max-width: 1536px) 1400px, 1600px",
   quality: 100,

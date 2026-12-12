@@ -4,7 +4,7 @@ import React, { useState } from "react";
 
 import Image from "next/image";
 
-import { ascendancyImageSlug, hasAscendancyImage } from "../../utils/buildImport";
+import { ASCENDANCY_LIST, ascendancyImageSlug, hasAscendancyImage } from "../../utils/buildImport";
 import { TreeNodeData } from "../TreeViewer/data";
 import { SearchResults } from "./SearchResults";
 
@@ -38,23 +38,6 @@ interface FiltersProps {
   onNodeHover: (node: TreeNodeData | null) => void;
 }
 
-// Fallback list used until tree data is available to derive the roster from.
-const DEFAULT_ASCENDANCIES = [
-  "None",
-  "Acolyte",
-  "Bloodmage",
-  "Chronomancer",
-  "Deadeye",
-  "Gemling",
-  "Infernalist",
-  "Invoker",
-  "Pathfinder",
-  "Stormweaver",
-  "Titan",
-  "Warbringer",
-  "Witchhunter",
-];
-
 export function Filters({
   selectedAscendancy,
   onAscendancyChange,
@@ -85,8 +68,7 @@ export function Filters({
   onNodeHover,
 }: FiltersProps) {
   const [activeTab, setActiveTab] = useState<"filters" | "search">("filters");
-  const ascendancyList =
-    ascendancies && ascendancies.length > 0 ? ascendancies : DEFAULT_ASCENDANCIES;
+  const ascendancyList = ascendancies && ascendancies.length > 0 ? ascendancies : ASCENDANCY_LIST;
 
   return (
     <div className="h-full flex flex-col">

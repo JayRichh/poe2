@@ -20,13 +20,13 @@ import { shimmer, toBase64 } from "~/utils/image";
 
 import { ascendancyImageSlug, hasAscendancyImage } from "../../utils/buildImport";
 import {
+  type ViewTransform,
   calculateInitialPanOffset,
   calculateZoomPanOffset,
   clampPanOffsets,
   pinchTransform,
   placeTooltip,
   searchNodes,
-  type ViewTransform,
 } from "../../utils/treeUtils";
 import { TreeNode } from "./TreeNode";
 import { TreeNodeTooltip } from "./TreeNodeTooltip";
@@ -218,8 +218,17 @@ export function TreeViewer({
       (container.clientWidth - VIEWPORT_PADDING * 2) / image.naturalWidth,
       (container.clientHeight - VIEWPORT_PADDING * 2 - BOTTOM_BAR_HEIGHT) / image.naturalHeight
     );
-    handleZoom(newScale);
-  }, [handleZoom]);
+    const fitScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, newScale));
+    // #78: a fitting tree can sit off-centre after a pan, so fit also recentres it.
+    setScale(fitScale);
+    setPanOffset(
+      calculateInitialPanOffset(
+        { width: container.clientWidth, height: container.clientHeight },
+        { width: image.naturalWidth, height: image.naturalHeight },
+        fitScale
+      )
+    );
+  }, []);
 
   const handleWheel = useMemo(
     () =>
@@ -497,6 +506,8 @@ export function TreeViewer({
       style={{ cursor: isPanning ? "grabbing" : "grab", touchAction: "none" }}
       onPointerDown={handlePointerDown}
       onClickCapture={handleClickCapture}
+      // #71: a key press after a finger tap allocates like any keyboard user, not as a touch.
+      onKeyDownCapture={() => (lastPointerTypeRef.current = "keyboard")}
     >
       {/* Zoom Controls */}
       <div className="absolute top-4 right-4 z-50 flex flex-col gap-2">

@@ -1,6 +1,24 @@
 import { describe, expect, it } from "vitest";
 
-import { pinchTransform, placeTooltip } from "./treeUtils";
+import { clampPanOffsets, pinchTransform, placeTooltip } from "./treeUtils";
+
+describe("clampPanOffsets", () => {
+  const container = { width: 400, height: 800 };
+  const image = { width: 1000, height: 1000 };
+
+  it("pans both axes of a diagonal drag when the tree fits one axis (#78)", () => {
+    // Scale 0.6: 600 wide overflows the 400 container, 600 tall fits the 800 container.
+    // Padding is 80 (10% of the larger side); y may range from -80 to 800 - 600 + 80 = 280.
+    expect(clampPanOffsets({ x: -50, y: 140 }, container, image, 0.6)).toEqual({ x: -50, y: 140 });
+    expect(clampPanOffsets({ x: -50, y: 900 }, container, image, 0.6).y).toBe(280);
+    expect(clampPanOffsets({ x: -50, y: -900 }, container, image, 0.6).y).toBe(-80);
+  });
+
+  it("keeps an overflowing axis within the padding", () => {
+    expect(clampPanOffsets({ x: 500, y: 0 }, container, image, 0.6).x).toBe(80);
+    expect(clampPanOffsets({ x: -900, y: 0 }, container, image, 0.6).x).toBe(400 - 600 - 80);
+  });
+});
 
 describe("pinchTransform", () => {
   const start = { scale: 1, pan: { x: 0, y: 0 }, a: { x: 100, y: 100 }, b: { x: 200, y: 100 } };

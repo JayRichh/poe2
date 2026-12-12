@@ -62,6 +62,13 @@ export interface GlobalSettings {
   resPenetration: number;
   exposure: boolean;
   exposureMagnitude: number;
+  /** Single-element exposure (stronger of it and `exposureMagnitude` applies) and penetration (adds to `resPenetration`) (#52). */
+  fireExposure: number;
+  coldExposure: number;
+  lightningExposure: number;
+  firePenetration: number;
+  coldPenetration: number;
+  lightningPenetration: number;
   shock: boolean;
   shockMagnitude: number;
 }
@@ -110,6 +117,12 @@ export const defaultSettings: GlobalSettings = {
   resPenetration: 0,
   exposure: false,
   exposureMagnitude: DEFAULT_EXPOSURE_PERCENT,
+  fireExposure: 0,
+  coldExposure: 0,
+  lightningExposure: 0,
+  firePenetration: 0,
+  coldPenetration: 0,
+  lightningPenetration: 0,
   shock: false,
   shockMagnitude: DEFAULT_SHOCK_PERCENT,
 };
@@ -148,6 +161,12 @@ export const SETTING_BOUNDS: Record<NumericSettingKey, Bounds> = {
   enemyChaosResistance: pct(-200, 100),
   resPenetration: pct(0, 200),
   exposureMagnitude: pct(0, 200),
+  fireExposure: pct(0, 200),
+  coldExposure: pct(0, 200),
+  lightningExposure: pct(0, 200),
+  firePenetration: pct(0, 200),
+  coldPenetration: pct(0, 200),
+  lightningPenetration: pct(0, 200),
   shockMagnitude: pct(0, 500),
 };
 

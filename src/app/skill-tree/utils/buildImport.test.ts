@@ -1,9 +1,16 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { ascendanciesWithMeta } from "~/lib/ascendancies/data";
 
 import nodesJson from "../../../../public/data/nodes.json";
 import {
+  ASCENDANCY_LIST,
+  ASCENDANCY_IMAGE_SIZES,
+  SKILL_TREE_IMAGE,
+  ascendancyImage,
   filterKnownNodeIds,
   knownAscendancyName,
   normalizeAscendancy,
@@ -103,6 +110,15 @@ describe("1.0.0 Duelist and Shadow ascendancies", () => {
   });
 });
 
+describe("ASCENDANCY_LIST", () => {
+  it("matches the list SkillTreeClient derives from the tree data (#76)", () => {
+    const names = new Set(
+      nodesJson.ascendancies.map((n) => n.class.charAt(0).toUpperCase() + n.class.slice(1))
+    );
+    expect(ASCENDANCY_LIST).toEqual(["None", ...Array.from(names).sort()]);
+  });
+});
+
 describe("pruneUnknownNodes", () => {
   const nodes = { a: 1, b: 2 };
 
@@ -133,5 +149,38 @@ describe("ascendancy page links", () => {
     for (const value of ["__proto__", "constructor", "nope", "", undefined]) {
       expect(knownAscendancyName(value)).toBeUndefined();
     }
+  });
+});
+
+describe("ascendancy OG image sizes (#42)", () => {
+  /** Width and height from a VP8X (extended) WebP header: 24-bit little-endian, stored minus one. */
+  const webpSize = (file: string) => {
+    const b = readFileSync(file);
+    expect(b.toString("ascii", 12, 16)).toBe("VP8X");
+    return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3) };
+  };
+
+  it("lists every public/ascendancies webp with its real pixel size", () => {
+    const dir = resolve(process.cwd(), "public/ascendancies");
+    const files = readdirSync(dir).filter((f) => f.endsWith(".webp"));
+    expect(files.map((f) => f.replace(/\.webp$/, "")).sort()).toEqual(Object.keys(ASCENDANCY_IMAGE_SIZES).sort());
+    for (const f of files) {
+      const side = ASCENDANCY_IMAGE_SIZES[f.replace(/\.webp$/, "")];
+      expect(webpSize(resolve(dir, f))).toEqual({ width: side, height: side });
+    }
+  });
+
+  it("the fallback public/skill-tree.png has the size SKILL_TREE_IMAGE reports", () => {
+    // PNG IHDR: big-endian width at byte 16, height at byte 20.
+    const b = readFileSync(resolve(process.cwd(), "public/skill-tree.png"));
+    expect({ width: b.readUInt32BE(16), height: b.readUInt32BE(20) }).toEqual({
+      width: SKILL_TREE_IMAGE.width,
+      height: SKILL_TREE_IMAGE.height,
+    });
+  });
+
+  it("returns the art with its size, or null when there is none", () => {
+    expect(ascendancyImage("Blood Mage")).toEqual({ url: "/ascendancies/bloodmage.webp", width: 1756, height: 1756 });
+    expect(ascendancyImage("Lich")).toBeNull();
   });
 });

@@ -106,23 +106,66 @@ export function ascendancyImageSlug(value: string): string {
   return ownLookup(known, name) ?? name.toLowerCase().replace(/[^a-z0-9]+/g, "");
 }
 
-const ASCENDANCY_IMAGE_SLUGS = new Set([
-  "acolyte",
-  "bloodmage",
-  "chronomancer",
-  "deadeye",
-  "gemling",
-  "infernalist",
-  "invoker",
-  "pathfinder",
-  "stormweaver",
-  "titan",
-  "warbringer",
-  "witchhunter",
-]);
+/** #76: the ascendancy list the tree data yields, so the sidebar does not reflow when it loads. */
+export const ASCENDANCY_LIST = [
+  "None",
+  "Acolyte of Chayula",
+  "Amazon",
+  "Assassin",
+  "Blood Mage",
+  "Chronomancer",
+  "Deadeye",
+  "Disciple of Varashta",
+  "Gemling Legionnaire",
+  "Infernalist",
+  "Infiltrator",
+  "Invoker",
+  "Knight",
+  "Lich",
+  "Martial Artist",
+  "Master at Arms",
+  "Oracle",
+  "Pathfinder",
+  "Ritualist",
+  "Shaman",
+  "Smith of Kitava",
+  "Spirit Walker",
+  "Stormweaver",
+  "Tactician",
+  "Titan",
+  "Warbringer",
+  "Witchhunter",
+];
+
+/** Pixel side of each square public/ascendancies/<slug>.webp (#42); a test checks it against the files. */
+export const ASCENDANCY_IMAGE_SIZES: Readonly<Record<string, number>> = {
+  acolyte: 1784,
+  bloodmage: 1756,
+  chronomancer: 1777,
+  deadeye: 1754,
+  gemling: 1785,
+  infernalist: 1739,
+  invoker: 1761,
+  pathfinder: 1783,
+  stormweaver: 1739,
+  titan: 1771,
+  warbringer: 1765,
+  witchhunter: 1767,
+};
+
+/** Fallback share image with its real size (#42); a test checks it against the file. */
+export const SKILL_TREE_IMAGE = { url: "/skill-tree.png", width: 2750, height: 2864 } as const;
+
+/** The ascendancy's art with its true size, or null when there is no art for it. */
+export function ascendancyImage(value: string): { url: string; width: number; height: number } | null {
+  const slug = ascendancyImageSlug(value);
+  if (!Object.prototype.hasOwnProperty.call(ASCENDANCY_IMAGE_SIZES, slug)) return null;
+  const side = ASCENDANCY_IMAGE_SIZES[slug];
+  return { url: `/ascendancies/${slug}.webp`, width: side, height: side };
+}
 
 export function hasAscendancyImage(value: string): boolean {
-  return ASCENDANCY_IMAGE_SLUGS.has(ascendancyImageSlug(value));
+  return ascendancyImage(value) !== null;
 }
 
 export function parseTreeBuild(value: unknown): ImportedTreeBuild {

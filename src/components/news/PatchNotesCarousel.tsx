@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { useEffect, useState } from "react";
@@ -20,6 +20,7 @@ export function PatchNotesCarousel({ patchNotes }: PatchNotesCarouselProps) {
   const [mounted, setMounted] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
+  const reduceMotion = useReducedMotion() ?? false;
 
   // Format date in a stable way
   const formatDate = (date: string) => {
@@ -73,16 +74,13 @@ export function PatchNotesCarousel({ patchNotes }: PatchNotesCarouselProps) {
     });
   };
 
-  // Only start auto-advance after hydration
+  // Only start auto-advance after hydration; #77: never under prefers-reduced-motion.
   useEffect(() => {
     setMounted(true);
-    const interval = setInterval(() => {
-      if (mounted) {
-        paginate(1);
-      }
-    }, 10000);
+    if (!mounted || reduceMotion) return;
+    const interval = setInterval(() => paginate(1), 10000);
     return () => clearInterval(interval);
-  }, [mounted]);
+  }, [mounted, reduceMotion]);
 
   const currentNote = patchNotes[currentIndex];
 
@@ -106,10 +104,11 @@ export function PatchNotesCarousel({ patchNotes }: PatchNotesCarouselProps) {
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{
-              x: { type: "spring", stiffness: 300, damping: 30 },
-              opacity: { duration: 0.2 },
-            }}
+            transition={
+              reduceMotion
+                ? { duration: 0 }
+                : { x: { type: "spring", stiffness: 300, damping: 30 }, opacity: { duration: 0.2 } }
+            }
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={1}

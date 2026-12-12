@@ -26,20 +26,16 @@ export function clampPanOffsets(
 
   // Allow panning beyond bounds to ensure nodes stay centered
   const padding = Math.max(containerDimensions.width, containerDimensions.height) * 0.1;
-  const minPanX = containerDimensions.width - scaledWidth - padding;
-  const minPanY = containerDimensions.height - scaledHeight - padding;
-  const maxPanX = padding;
-  const maxPanY = padding;
+  // #78: an axis where the tree fits still pans inside the container instead of locking to centre.
+  const clampAxis = (value: number, container: number, scaled: number) =>
+    Math.min(
+      Math.max(container - scaled, 0) + padding,
+      Math.max(Math.min(container - scaled, 0) - padding, value)
+    );
 
   return {
-    x:
-      scaledWidth <= containerDimensions.width
-        ? (containerDimensions.width - scaledWidth) / 2
-        : Math.min(maxPanX, Math.max(minPanX, newPanOffset.x)),
-    y:
-      scaledHeight <= containerDimensions.height
-        ? (containerDimensions.height - scaledHeight) / 2
-        : Math.min(maxPanY, Math.max(minPanY, newPanOffset.y)),
+    x: clampAxis(newPanOffset.x, containerDimensions.width, scaledWidth),
+    y: clampAxis(newPanOffset.y, containerDimensions.height, scaledHeight),
   };
 }
 
