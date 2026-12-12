@@ -80,7 +80,9 @@ function getFirstParagraph(content: string): string {
       return true;
     });
 
-  return lines[0] || "";
+  const first = lines[0] || "";
+  // Whitespace is collapsed before the split, so a long post is one line: cap the preview (#80).
+  return first.length > 500 ? first.slice(0, 500).replace(/\s+\S*$/, "") + "…" : first;
 }
 
 function removeDuplicateImages(content: string, imageUrl: string | undefined): string {

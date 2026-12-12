@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { toListPost } from "~/services/news-service";
+import { NewsService, toListPost } from "~/services/news-service";
 
 import type { NewsPost } from "~/types/news";
 
@@ -31,5 +31,13 @@ describe("toListPost", () => {
     expect(listed.content).toBe("<p>short</p>");
     expect(listed.contentCut).toBeUndefined();
     expect(listed.fullContent).toBeUndefined();
+  });
+});
+
+describe("processedContent", () => {
+  it("caps the preview of the 1.0.0 notes", async () => {
+    const note = await NewsService.getNewsById("4023062");
+    expect(note?.content.length).toBeGreaterThan(100_000);
+    expect(note?.processedContent?.length).toBeLessThanOrEqual(501);
   });
 });
