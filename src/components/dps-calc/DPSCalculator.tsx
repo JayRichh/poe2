@@ -1,36 +1,18 @@
 "use client";
 
-import dynamic from "next/dynamic";
-
 import { defaultSettings, defaultWeapon, useDPSCalculator } from "~/hooks/useDPSCalculator";
 import { useHeaderScroll } from "~/hooks/useHeaderScroll";
 import type { GlobalSettings, WeaponInputs } from "~/hooks/useDPSCalculator";
 
 import { TEST_CASES } from "~/lib/test-cases";
 
+// Plain imports: every panel renders on first paint, and next/dynamic's chunk preload links
+// carry no CSP nonce, so they logged blocked-script errors (PD.40).
+import { DPSCalculatorHeader } from "./DPSCalculatorHeader";
+import { GlobalSettingsPanel } from "./GlobalSettingsPanel";
+import { HistoryPanel } from "./HistoryPanel";
 import { formatDiff, formatDps, ResultsPanel } from "./ResultsPanel";
-
-const DPSCalculatorHeader = dynamic(
-  () => import("./DPSCalculatorHeader").then((mod) => mod.DPSCalculatorHeader),
-  {
-    loading: () => <div className="h-12 bg-primary/5 animate-pulse rounded-lg" />,
-  }
-);
-
-const GlobalSettingsPanel = dynamic(
-  () => import("./GlobalSettingsPanel").then((mod) => mod.GlobalSettingsPanel),
-  {
-    loading: () => <div className="h-24 bg-primary/5 animate-pulse rounded-lg" />,
-  }
-);
-
-const HistoryPanel = dynamic(() => import("./HistoryPanel").then((mod) => mod.HistoryPanel), {
-  loading: () => <div className="h-48 bg-primary/5 animate-pulse rounded-lg" />,
-});
-
-const WeaponPanel = dynamic(() => import("./WeaponPanel").then((mod) => mod.WeaponPanel), {
-  loading: () => <div className="h-64 bg-primary/5 animate-pulse rounded-lg" />,
-});
+import { WeaponPanel } from "./WeaponPanel";
 
 // Keep only numbers and booleans from panel updates (isBow is a boolean).
 const sanitizeWeaponUpdates = (updates: Partial<WeaponInputs>): Partial<WeaponInputs> => {
@@ -126,8 +108,7 @@ export function DPSCalculator() {
         className={`sticky ${headerVisible ? "top-[93px] sm:top-[109px]" : "top-[45px]"} transition-[top] duration-300 z-30 -mx-4 sm:-mx-6 lg:-mx-8 border-y border-border/60 bg-background/95 px-4 sm:px-6 lg:px-8 py-2 backdrop-blur-md xl:hidden`}
         aria-hidden="true"
       >
-        {/* Right padding keeps the figures clear of the site's fixed BETA ribbon. */}
-        <div className="flex items-baseline gap-3 pr-32 text-sm tabular-nums">
+        <div className="flex items-baseline gap-3 text-sm tabular-nums">
           <span
             className={`shrink-0 text-base font-semibold ${
               !hasWeaponDamage ? "text-foreground-secondary" : results.dpsIncrease >= 0 ? "text-success" : "text-error"

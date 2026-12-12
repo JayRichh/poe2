@@ -159,8 +159,8 @@ export function PatchNotesCarousel({ patchNotes }: PatchNotesCarouselProps) {
                       href={currentNote.url}
                       className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary/80 font-medium bg-background/30 px-3 py-1.5 rounded-full"
                     >
-                      Read more
-                      <ArrowRight className="w-4 h-4" />
+                      Read more<span className="sr-only">: {currentNote.title}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                   </div>
                 )}
@@ -175,8 +175,9 @@ export function PatchNotesCarousel({ patchNotes }: PatchNotesCarouselProps) {
         size="icon"
         className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-background/40 hover:bg-background/60 backdrop-blur-sm"
         onClick={() => paginate(-1)}
+        aria-label="Previous patch note"
       >
-        <ChevronLeft className="h-6 w-6" />
+        <ChevronLeft className="h-6 w-6" aria-hidden="true" />
       </Button>
 
       <Button
@@ -184,8 +185,9 @@ export function PatchNotesCarousel({ patchNotes }: PatchNotesCarouselProps) {
         size="icon"
         className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-background/40 hover:bg-background/60 backdrop-blur-sm"
         onClick={() => paginate(1)}
+        aria-label="Next patch note"
       >
-        <ChevronRight className="h-6 w-6" />
+        <ChevronRight className="h-6 w-6" aria-hidden="true" />
       </Button>
     </div>
   );
