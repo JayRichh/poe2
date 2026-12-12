@@ -1,4 +1,5 @@
 import { Cinzel, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { headers } from "next/headers";
 import Script from "next/script";
 
@@ -90,6 +91,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body className="bg-background text-foreground font-sans antialiased min-h-full flex flex-col">
         <ClientLayout nonce={nonce}>{children}</ClientLayout>
+        <Analytics />
       </body>
     </html>
   );

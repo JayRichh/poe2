@@ -13,6 +13,8 @@ import {
   Upload,
 } from "lucide-react";
 
+import { track } from "@vercel/analytics";
+
 import dynamic from "next/dynamic";
 
 import { useMemo } from "react";
@@ -288,7 +290,10 @@ export function SkillTreeClient() {
                       <RotateCcw className="w-4 h-4" />
                     </button>
                     <button
-                      onClick={handleExport}
+                      onClick={() => {
+                        handleExport();
+                        track("export", { tool: "skill-tree" });
+                      }}
                       className="p-2 rounded-lg hover:bg-accent transition-colors"
                       title="Export Tree"
                     >
@@ -324,6 +329,7 @@ export function SkillTreeClient() {
                       onClick={() => {
                         const link = getShareLink();
                         navigator.clipboard.writeText(link);
+                        track("share", { tool: "skill-tree" });
                       }}
                       className="p-2 rounded-lg hover:bg-accent transition-colors"
                       title="Share Tree"
