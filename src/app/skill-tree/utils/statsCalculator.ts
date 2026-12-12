@@ -1,147 +1,71 @@
-import { TreeData, TreeNodeData } from "../components/TreeViewer/data";
+import type { TreeData } from "../components/TreeViewer/data";
 
-interface StatMap {
-  [key: string]: number;
+export const STAT_CATEGORIES = ["Offensive", "Defensive", "Other"] as const;
+export type StatCategory = (typeof STAT_CATEGORIES)[number];
+
+export interface StatTotal {
+  /** The stat line with its first number replaced by "#": one key per stat. */
+  key: string;
+  /** Summed first number, or null for a line with no number (listed once, not summed). */
+  value: number | null;
+  category: StatCategory;
 }
 
-// Extract numeric values from stat strings
-function extractStatValue(stat: string): { name: string; value: number } {
-  const match = stat.match(/([+-]?\d+(?:\.\d+)?%?)|\{(\d+)\}/);
-  if (!match) return { name: stat, value: 0 };
+const FIRST_NUMBER = /\d+(?:\.\d+)?/;
 
-  const value = parseFloat(match[1] || match[2]);
-  const name = stat.replace(match[0], "").trim();
-
-  return { name, value };
+/**
+ * Only the first number is summed. Later numbers ("further than 6m", "up to 30%")
+ * stay in the key, so lines with different conditions never merge.
+ */
+export function parseStatLine(line: string): { key: string; value: number | null } {
+  const match = line.match(FIRST_NUMBER);
+  if (!match) return { key: line, value: null };
+  return { key: line.replace(FIRST_NUMBER, "#"), value: parseFloat(match[0]) };
 }
 
-// Normalize stat names for consistent grouping
-function normalizeStatName(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/increased/g, "inc")
-    .replace(/decreased/g, "dec")
-    .replace(/maximum/g, "max")
-    .replace(/minimum/g, "min")
-    .replace(/additional/g, "add")
-    .replace(/chance to/g, "chance")
-    .replace(/multiplier/g, "multi")
-    .replace(/\s+/g, "_");
+const DEFENCE_TYPES = ["armour", "evasion", "energy shield"];
+const OFFENSIVE = ["damage", "attack", "spell", "critical", "speed"];
+const DEFENSIVE = ["life", "mana", "resistance", "defence", "block"];
+
+export function statCategory(key: string): StatCategory {
+  const text = key.toLowerCase();
+  const has = (words: string[]) => words.some((word) => text.includes(word));
+  if (has(DEFENCE_TYPES)) return "Defensive";
+  if (has(OFFENSIVE)) return "Offensive";
+  if (has(DEFENSIVE)) return "Defensive";
+  return "Other";
 }
 
-// Calculate total stats from allocated nodes
-export function calculateNodeStats(
-  allocatedNodes: Set<string>,
-  treeData: TreeData
-): [string, number][] {
-  const stats: StatMap = {};
+const round = (value: number) => Math.round(value * 100) / 100;
 
-  // Process each allocated node
-  allocatedNodes.forEach((nodeId) => {
+/** Totals for the allocated nodes, sorted by category, then by size, unsummed lines last. */
+export function calculateNodeStats(allocatedNodes: Set<string>, treeData: TreeData): StatTotal[] {
+  const totals = new Map<string, StatTotal>();
+
+  for (const nodeId of allocatedNodes) {
     const node = treeData.nodes[nodeId];
-    if (!node) return;
-
-    // Process node descriptions
-    node.description.forEach((desc) => {
-      const { name, value } = extractStatValue(desc);
-      if (!name) return;
-
-      const normalizedName = normalizeStatName(name);
-      stats[normalizedName] = (stats[normalizedName] || 0) + value;
-    });
-  });
-
-  return Object.entries(stats);
-}
-
-// Sort stats by category and value
-export function sortStats(stats: [string, number][]): [string, number][] {
-  return stats.sort((a, b) => {
-    // First sort by category
-    const catA = getStatCategory(a[0]);
-    const catB = getStatCategory(b[0]);
-    if (catA !== catB) return catA.localeCompare(catB);
-
-    // Then sort by absolute value (descending)
-    return Math.abs(b[1]) - Math.abs(a[1]);
-  });
-}
-
-// Get stat category for sorting
-function getStatCategory(stat: string): string {
-  if (
-    stat.includes("damage") ||
-    stat.includes("attack") ||
-    stat.includes("spell") ||
-    stat.includes("critical")
-  ) {
-    return "offensive";
-  }
-  if (
-    stat.includes("life") ||
-    stat.includes("mana") ||
-    stat.includes("resistance") ||
-    stat.includes("defence")
-  ) {
-    return "defensive";
-  }
-  return "other";
-}
-
-// Format stat value for display
-export function formatStatValue(value: number, stat: string): string {
-  // Handle percentage stats
-  if (stat.includes("percent") || stat.includes("chance") || stat.includes("multiplier")) {
-    return `${value > 0 ? "+" : ""}${value}%`;
+    if (!node) continue;
+    for (const line of node.description) {
+      const { key, value } = parseStatLine(line);
+      const existing = totals.get(key);
+      if (!existing) {
+        totals.set(key, { key, value, category: statCategory(key) });
+      } else if (existing.value !== null && value !== null) {
+        existing.value = round(existing.value + value);
+      }
+    }
   }
 
-  // Handle flat values
-  return value > 0 ? `+${value}` : value.toString();
-}
-
-// Get stat color based on value
-export function getStatColor(value: number): string {
-  if (value > 0) return "text-green-400";
-  if (value < 0) return "text-red-400";
-  return "text-gray-400";
-}
-
-// Calculate total value for a specific stat across nodes
-export function calculateTotalStatValue(statName: string, nodes: TreeNodeData[]): number {
-  return nodes.reduce((total, node) => {
-    const statValue = node.description
-      .filter((desc) => desc.includes(statName))
-      .reduce((sum, desc) => {
-        const { value } = extractStatValue(desc);
-        return sum + value;
-      }, 0);
-    return total + statValue;
-  }, 0);
-}
-
-// Get all unique stats from nodes
-export function getAllUniqueStats(nodes: TreeNodeData[]): Set<string> {
-  const stats = new Set<string>();
-  nodes.forEach((node) => {
-    node.description.forEach((desc) => {
-      const { name } = extractStatValue(desc);
-      if (name) stats.add(normalizeStatName(name));
-    });
-  });
-  return stats;
-}
-
-// Group stats by category
-export function groupStatsByCategory(
-  stats: [string, number][]
-): Record<string, [string, number][]> {
-  return stats.reduce(
-    (groups, stat) => {
-      const category = getStatCategory(stat[0]);
-      if (!groups[category]) groups[category] = [];
-      groups[category].push(stat);
-      return groups;
-    },
-    {} as Record<string, [string, number][]>
+  const order = (category: StatCategory) => STAT_CATEGORIES.indexOf(category);
+  return [...totals.values()].sort(
+    (a, b) =>
+      order(a.category) - order(b.category) ||
+      (b.value ?? -Infinity) - (a.value ?? -Infinity) ||
+      a.key.localeCompare(b.key)
   );
+}
+
+/** The stat as words with its total in place of "#", e.g. "30% increased chance to Shock". */
+export function formatStat({ key, value }: Pick<StatTotal, "key" | "value">): string {
+  return value === null ? key : key.replace("#", String(value));
 }
