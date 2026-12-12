@@ -94,7 +94,7 @@ export function SkillTreeClient() {
     getShareLink,
   } = useSkillTree();
 
-  // PD.6: a finger tap on a node opens its details in a bottom sheet.
+  // A finger tap on a node opens its details in a bottom sheet.
   const [sheetOpen, setSheetOpen] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
   const sheetVisible = sheetOpen && selectedNode !== null;

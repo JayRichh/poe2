@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { pinchTransform, placeTooltip } from "./treeUtils";
 
-describe("pinchTransform (PD.5)", () => {
+describe("pinchTransform", () => {
   const start = { scale: 1, pan: { x: 0, y: 0 }, a: { x: 100, y: 100 }, b: { x: 200, y: 100 } };
 
   it("doubles the scale when the fingers spread to twice the distance, around the midpoint", () => {
@@ -30,7 +30,7 @@ describe("pinchTransform (PD.5)", () => {
   });
 });
 
-describe("placeTooltip (PD.29)", () => {
+describe("placeTooltip", () => {
   const bounds = { width: 1000, height: 600 };
   const size = { width: 400, height: 200 };
 

@@ -33,7 +33,7 @@ const tree: TreeData = {
   },
 };
 
-describe("parseStatLine (PD.26)", () => {
+describe("parseStatLine", () => {
   it("sums the first number only and keeps % in the key", () => {
     expect(parseStatLine("15% increased chance to Shock")).toEqual({
       key: "#% increased chance to Shock",
@@ -46,7 +46,7 @@ describe("parseStatLine (PD.26)", () => {
   });
 });
 
-describe("calculateNodeStats (PD.26)", () => {
+describe("calculateNodeStats", () => {
   it("merges the same stat into one total with exact numbers", () => {
     const stats = calculateNodeStats(new Set(["a", "b", "c", "missing"]), tree);
     expect(stats.map((s) => [s.category, formatStat(s)])).toEqual([

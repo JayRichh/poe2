@@ -54,7 +54,7 @@ export default function Error({
             </ul>
           </nav>
 
-          {/* Raw error text is for developers only; production users see the plain message (PD.13). */}
+          {/* Raw error text is for developers only; production users see the plain message. */}
           {process.env.NODE_ENV === "development" && (
             <div className="mt-4 p-4 bg-background/40 backdrop-blur-sm rounded-lg border-2 border-border/50 text-left">
               <Text className="text-sm font-mono text-foreground/60 break-words">

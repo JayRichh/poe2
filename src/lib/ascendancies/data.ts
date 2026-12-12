@@ -18,7 +18,7 @@ export function descriptionVersion(ascendancy: Pick<Ascendancy, "introduced">): 
   return ascendancy.introduced === GAME_VERSION ? GAME_VERSION : DATA_VERSION.ascendancyDescriptions;
 }
 
-/** Key features and mechanics that name a damage type, for the card's damage line (PD.16). */
+/** Key features and mechanics that name a damage type, for the card's damage line. */
 export function damageFocus(ascendancy: Pick<Ascendancy, "keyFeatures" | "mechanics">): string[] {
   return [...new Set([...ascendancy.keyFeatures, ...ascendancy.mechanics])].filter((entry) =>
     /\b(physical|fire|cold|lightning|chaos|elemental)\b/i.test(entry)

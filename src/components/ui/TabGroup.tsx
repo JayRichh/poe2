@@ -58,7 +58,7 @@ export function TabGroup({
   const styles = variants[variant];
   const tablistRef = useRef<HTMLDivElement>(null);
   // Per-instance ids: two tab groups on one page (the DPS weapon panels) must not share them,
-  // and only the rendered panel may be referenced by aria-controls (PD.40).
+  // and only the rendered panel may be referenced by aria-controls.
   const uid = useId();
 
   // Enable animations only after hydration

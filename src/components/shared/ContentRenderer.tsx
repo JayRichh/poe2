@@ -12,7 +12,7 @@ import { generateSlug } from "~/utils/slug";
 
 import type { ContentBlockFields, ContentSection, RelatedContent } from "~/lib/shared/types";
 
-/** Paragraphs, or numbered steps when the block asks for them; then its table, if any (PD.15). */
+/** Paragraphs, or numbered steps when the block asks for them; then its table, if any. */
 function ContentBlock({ content, steps, table }: { content: string[] } & ContentBlockFields) {
   return (
     <>
@@ -120,7 +120,7 @@ export function ContentRenderer({ sections, relatedContent, titleAsH1 }: Content
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              // Anchor for the page's section list; the guide page builds the same slug (PD.35).
+              // Anchor for the page's section list; the guide page builds the same slug.
               id={anchor(section)}
               className="relative scroll-mt-48"
             >

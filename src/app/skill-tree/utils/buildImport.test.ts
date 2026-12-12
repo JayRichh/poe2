@@ -117,7 +117,7 @@ describe("pruneUnknownNodes", () => {
   });
 });
 
-describe("ascendancy page links (PA.7)", () => {
+describe("ascendancy page links", () => {
   it("resolves every /ascendancies/<id> to a class in the tree data", () => {
     const treeClasses = new Set(
       (nodesJson as { ascendancies: Array<{ class?: string }> }).ascendancies.map((n) => n.class)

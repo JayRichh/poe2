@@ -13,7 +13,7 @@ import {
   skillsForLines,
 } from "./textHighlighting";
 
-describe("cleanStatText (PD.25)", () => {
+describe("cleanStatText", () => {
   it("keeps the label of [Key|Label], the key of [Key], and drops braces and tags", () => {
     expect(cleanStatText("16% increased [Thorns|Thorns] damage")).toBe("16% increased Thorns damage");
     expect(cleanStatText("15% increased chance to [Shock]")).toBe("15% increased chance to Shock");
@@ -36,7 +36,7 @@ describe("cleanStatText (PD.25)", () => {
   });
 });
 
-describe("highlighting from keywords.json and skills.json (PD.27, PD.28)", () => {
+describe("highlighting from keywords.json and skills.json", () => {
   it("matches whole words only, longest term first, with escaped keys", () => {
     const re = buildTermRegex(["Heavy Stun", "heavy stunned", "a.b"])!;
     expect("Heavy Stunned enemies".match(re)).toEqual(["Heavy Stunned"]);
@@ -67,7 +67,7 @@ describe("highlighting from keywords.json and skills.json (PD.27, PD.28)", () =>
   });
 });
 
-describe("loadTreeData on the shipped 1.0.0 files (PD.25, PD.28, PD.32)", () => {
+describe("loadTreeData on the shipped 1.0.0 files", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("leaves no markup in any stat line and types masteries as mastery", async () => {

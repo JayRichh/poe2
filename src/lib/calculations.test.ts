@@ -323,7 +323,7 @@ function weaponOnly(types: Partial<Record<"Physical" | "Fire" | "Cold" | "Lightn
   return out;
 }
 
-describe("PB.1 per-type increased and more buckets", () => {
+describe("per-type increased and more buckets", () => {
   it("physical increase does not apply to fire, cold, lightning or chaos", () => {
     const calc = new DPSCalc(
       makeInputs({ ...weaponOnly({ Fire: 100, Cold: 100, Lightning: 100, Chaos: 100 }), physicalDamageIncrease: 50 })
@@ -371,7 +371,7 @@ describe("PB.1 per-type increased and more buckets", () => {
   });
 });
 
-describe("PB.2 enemy resistance, penetration and exposure", () => {
+describe("enemy resistance, penetration and exposure", () => {
   it("enemy elemental resistance reduces fire damage", () => {
     const calc = new DPSCalc(makeInputs({ ...weaponOnly({ Fire: 100 }), enemyElementalResistance: 50 }));
     expect(calc.totalDpsWeapon1).toBeCloseTo(50, 6);
@@ -430,7 +430,7 @@ describe("PB.2 enemy resistance, penetration and exposure", () => {
   });
 });
 
-describe("PB.3 shock is a separate damage-taken multiplier", () => {
+describe("shock is a separate damage-taken multiplier", () => {
   it("100 base, 50% increased physical, 20% shock => 180 (old additive model gave 170)", () => {
     const calc = new DPSCalc(makeInputs({ physicalDamageIncrease: 50, shock: true, shockMagnitude: 20 }));
     expect(calc.totalDpsWeapon1).toBeCloseTo(180, 6);
@@ -442,7 +442,7 @@ describe("PB.3 shock is a separate damage-taken multiplier", () => {
   });
 });
 
-describe("PB.4 and PB.5 removed multipliers", () => {
+describe("removed multipliers", () => {
   it("electrocution and the old support toggles no longer change damage", () => {
     const calc = new DPSCalc(
       makeInputs({
@@ -458,7 +458,7 @@ describe("PB.4 and PB.5 removed multipliers", () => {
   });
 });
 
-describe("PB.6 bow damage and projectiles", () => {
+describe("bow damage and projectiles", () => {
   it("bow damage applies only when the weapon is a bow", () => {
     expect(new DPSCalc(makeInputs({ bowDamage: 50 })).totalDpsWeapon1).toBeCloseTo(100, 6);
     expect(new DPSCalc(makeInputs({ bowDamage: 50, weapon1IsBow: true })).totalDpsWeapon1).toBeCloseTo(150, 6);
@@ -476,7 +476,7 @@ describe("PB.6 bow damage and projectiles", () => {
   });
 });
 
-describe("PB.7 crit model", () => {
+describe("crit model", () => {
   it("defaults to a 200% multiplier (+100% Critical Damage Bonus)", () => {
     const calc = new DPSCalc(makeInputs({ critChance: 50, critDamage: undefined }));
     expect(calc.totalDpsWeapon1).toBeCloseTo(150, 6);
