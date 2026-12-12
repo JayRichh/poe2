@@ -132,12 +132,10 @@ export function HeroSection({ opacity, scale, y }: HeroSectionProps) {
         className="mt-auto flex flex-col items-center gap-2 pt-20 md:pt-32"
         aria-hidden
       >
-        <motion.div
-          animate={reduceMotion ? undefined : { y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-        >
+        {/* #69: a CSS animation, so the endless bob does not keep the JS frame loop running. */}
+        <div className="motion-safe:animate-[hero-nudge_2s_ease-in-out_infinite]">
           <ChevronsDown className="h-6 w-6 text-primary/70" />
-        </motion.div>
+        </div>
       </motion.div>
     </motion.div>
   );
