@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 import { cn } from "~/utils/cn";
 
@@ -57,6 +57,9 @@ export function TabGroup({
   const activeContent = tabs.find((tab) => tab.id === activeTab)?.content;
   const styles = variants[variant];
   const tablistRef = useRef<HTMLDivElement>(null);
+  // Per-instance ids: two tab groups on one page (the DPS weapon panels) must not share them,
+  // and only the rendered panel may be referenced by aria-controls (PD.40).
+  const uid = useId();
 
   // Enable animations only after hydration
   useEffect(() => {
@@ -111,9 +114,9 @@ export function TabGroup({
               type="button"
               role="tab"
               data-tab-id={tab.id}
-              id={`tab-${tab.id}`}
+              id={`${uid}-tab-${tab.id}`}
               aria-selected={selected}
-              aria-controls={`panel-${tab.id}`}
+              aria-controls={selected ? `${uid}-panel-${tab.id}` : undefined}
               tabIndex={selected ? 0 : -1}
               onClick={() => handleTabChange(tab.id)}
               className={cn(
@@ -135,8 +138,8 @@ export function TabGroup({
           <motion.div
             key={activeTab}
             role="tabpanel"
-            id={`panel-${activeTab}`}
-            aria-labelledby={`tab-${activeTab}`}
+            id={`${uid}-panel-${activeTab}`}
+            aria-labelledby={`${uid}-tab-${activeTab}`}
             tabIndex={0}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -150,8 +153,8 @@ export function TabGroup({
       ) : (
         <div
           role="tabpanel"
-          id={`panel-${activeTab}`}
-          aria-labelledby={`tab-${activeTab}`}
+          id={`${uid}-panel-${activeTab}`}
+          aria-labelledby={`${uid}-tab-${activeTab}`}
           className="relative"
         >
           {activeContent}

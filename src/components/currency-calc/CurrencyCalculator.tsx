@@ -1,23 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
-
 import { useCurrencyCalculator } from "~/hooks/useCurrencyCalculator";
 
-const CurrencyInputPanel = dynamic(
-  () => import("./CurrencyInputPanel").then((mod) => mod.CurrencyInputPanel),
-  {
-    loading: () => <div className="h-32 bg-primary/5 animate-pulse rounded-lg" />,
-  }
-);
-
-const ResultsPanel = dynamic(() => import("./ResultsPanel").then((mod) => mod.ResultsPanel), {
-  loading: () => <div className="h-24 bg-primary/5 animate-pulse rounded-lg" />,
-});
-
-const HistoryPanel = dynamic(() => import("./HistoryPanel").then((mod) => mod.HistoryPanel), {
-  loading: () => <div className="h-48 bg-primary/5 animate-pulse rounded-lg" />,
-});
+// Plain imports: next/dynamic's chunk preload links carry no CSP nonce and logged blocked-script errors (PD.40).
+import { CurrencyInputPanel } from "./CurrencyInputPanel";
+import { HistoryPanel } from "./HistoryPanel";
+import { ResultsPanel } from "./ResultsPanel";
 
 export function CurrencyCalculator() {
   const {
