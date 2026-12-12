@@ -5,6 +5,8 @@ import type {
   ContentWithMeta,
 } from "~/lib/shared/types";
 
+import { DATA_VERSION } from "~/config/game-version";
+
 // Mechanics reference for Path of Exile 2, verified against live 0.5.x
 // (0.5.0 "Return of the Ancients", 0.5.5 "Forbidden Rites"). Source of truth: docs/poe2-2026-reference.md
 // (cross-checked vs maxroll, poe2db, official patch notes, poewiki/poe2wiki).
@@ -14,7 +16,7 @@ import type {
 // Some exact coefficients (several ailment numbers, a couple of defence
 // constants, Runic Ward regen) are single-source in the reference and flagged
 // there; where that is the case the copy below stays deliberately conservative.
-export const MECHANICS_DATA_VERSION = "0.5.x";
+export const MECHANICS_DATA_VERSION = DATA_VERSION.mechanics;
 
 export const mechanics: Record<ContentCategory, BaseContent> = {
   "status-effects": {
@@ -450,9 +452,9 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
       {
         title: "Campaign Structure",
         content: [
-          "The live campaign is 4 Acts plus 3 Interludes (Curse of Holten, The Stolen Barya, Doryani's Contingency). The old 'Cruel' second playthrough was removed in 0.3.0 - you no longer replay the campaign on a harder difficulty.",
-          "The full 1.0 release is planned to be 6 Acts with no Interludes, but that has not shipped yet.",
-          "After finishing the Acts and Interludes you unlock the Atlas and endgame mapping at roughly character level 65.",
+          "The 1.0 full release has a six-act campaign (official announcement, forum thread 4022317).",
+          "Through 0.5.x the campaign was 4 Acts plus 3 Interludes (Curse of Holten, The Stolen Barya, Doryani's Contingency). The old 'Cruel' second playthrough was removed in 0.3.0 - you no longer replay the campaign on a harder difficulty.",
+          "In 0.5.x, finishing the Acts and Interludes unlocked the Atlas and endgame mapping at roughly character level 65.",
         ],
         subsections: [
           {
