@@ -2,6 +2,7 @@ import { BuildStats } from "~/components/builds/BuildStats";
 import { Faq } from "~/components/seo/Faq";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
+import { DATA_VERSION } from "~/config/game-version";
 
 const faq = [
   {
@@ -39,6 +40,9 @@ export default function BuildsPage() {
               </span>
               <span className="px-2 py-1 bg-background/95 border border-border/50 rounded">
                 All Leagues
+              </span>
+              <span className="px-2 py-1 bg-primary/10 text-primary font-medium rounded">
+                Data: {DATA_VERSION.builds}
               </span>
             </div>
           </header>
