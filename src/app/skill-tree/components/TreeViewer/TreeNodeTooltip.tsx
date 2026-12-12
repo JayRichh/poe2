@@ -1,12 +1,13 @@
 "use client";
 
-import React, { memo, useMemo } from "react";
+import React, { memo } from "react";
 
 import { ProgressiveImage } from "~/components/ui/ProgressiveImage";
 
 import { cn } from "~/utils/cn";
 
-import { sanitizeString } from "../../utils/treeUtils";
+import { highlightStatHtml } from "../../utils/textHighlighting";
+import { NodeStatLines, NodeTypeLine } from "../NodeStatLines";
 import { TreeNodeData } from "./data";
 
 interface TreeNodeTooltipProps {
@@ -16,6 +17,8 @@ interface TreeNodeTooltipProps {
   style?: React.CSSProperties;
 }
 
+const CARD = "hidden md:grid bg-background border-2 border-border-secondary w-full p-[10px] gap-2";
+
 export const TreeNodeTooltip = memo(function TreeNodeTooltip({
   node,
   showKeywordDetails,
@@ -23,10 +26,10 @@ export const TreeNodeTooltip = memo(function TreeNodeTooltip({
   style,
 }: TreeNodeTooltipProps) {
   return (
-    <div className="pointer-events-none" style={style}>
+    <div className="pointer-events-none w-[min(400px,calc(100vw-2rem))]" style={style}>
       <div
-        className="grid bg-black z-[1000] opacity-90 shadow-2xl w-[400px] h-min"
-        style={{ gridTemplateRows: "52px min-content", maxWidth: "100svw" }}
+        className="grid bg-black opacity-90 shadow-2xl w-full h-min"
+        style={{ gridTemplateRows: "52px min-content" }}
       >
         <header className="relative text-2xl aspect-[999/131] rounded-xl grid items-center">
           <ProgressiveImage
@@ -37,100 +40,41 @@ export const TreeNodeTooltip = memo(function TreeNodeTooltip({
             height={52}
             priority
           />
-          <h2
-            className="mb-6 text-4xl whitespace-nowrap relative z-20 text-center px-12 font-medium"
-            aria-label={`Node: ${node.name}`}
-          >
+          <h2 className="mb-6 text-4xl whitespace-nowrap relative z-20 text-center px-12 font-medium">
             {node.name}
           </h2>
         </header>
-        <div className="p-4 pb-2 space-y-2">
-          <div className="grid" role="list">
-            {useMemo(
-              () =>
-                node.description.map((description, index) => (
-                  <p
-                    key={index}
-                    className="m-0 font-light text-[#9090ff]"
-                    dangerouslySetInnerHTML={{ __html: sanitizeString(description) }}
-                    role="listitem"
-                  />
-                )),
-              [node.description]
-            )}
-          </div>
-          <footer className="italic">
-            <span className="text-[#888] text-xs float-right">{node.id}</span>
-          </footer>
+        <div className="p-4 pb-3 space-y-2">
+          <NodeTypeLine node={node} />
+          {node.description.length > 0 && (
+            <NodeStatLines lines={node.description} className="m-0 font-light text-gem-sapphire-soft" />
+          )}
         </div>
       </div>
 
-      {showSkillDetails && node.skills && <SkillList skills={node.skills} />}
-      {showKeywordDetails && node.keywords && <KeywordList keywords={node.keywords} />}
+      {showSkillDetails &&
+        node.skills.map((skill) => (
+          <div key={skill.name} className={cn(CARD, "text-cyan-200")} aria-label={`Skill: ${skill.name}`}>
+            <h3 className="text-2xl font-bold text-center px-12">{skill.name}</h3>
+            <p
+              className="m-0 font-light text-gem-sapphire-soft"
+              dangerouslySetInnerHTML={{ __html: highlightStatHtml(skill.description) }}
+            />
+          </div>
+        ))}
+      {showKeywordDetails &&
+        node.keywords.map((keyword) => (
+          <div
+            key={keyword.name}
+            className={cn(CARD, "text-orange-200")}
+            aria-label={`Keyword: ${keyword.name}`}
+          >
+            <h3 className="text-2xl font-bold text-center px-12">{keyword.name}</h3>
+            <p className="m-0 font-light text-gem-sapphire-soft">{keyword.description}</p>
+          </div>
+        ))}
     </div>
   );
 });
 
-const SkillList = memo(function SkillList({ skills }: { skills: TreeNodeData["skills"] }) {
-  return (
-    <>
-      {skills.map((skill, index) => (
-        <div
-          key={index}
-          className={cn(
-            "hidden md:grid bg-[#0f0f0f] w-[400px] border-2 border-[#595343]",
-            "p-[10px] text-cyan-200 gap-2"
-          )}
-          role="complementary"
-          aria-label={`Skill: ${skill.name}`}
-        >
-          <header className="relative text-2xl rounded-xl grid items-center">
-            <h2 className="mb-6 text-4xl font-bold whitespace-nowrap relative z-20 text-center px-12">
-              {skill.name} <span className="text-cyan-200 text-sm font-medium"></span>
-            </h2>
-          </header>
-          <p
-            className="m-0 font-light text-[#7d7aad]"
-            dangerouslySetInnerHTML={{ __html: sanitizeString(skill.description) }}
-          />
-        </div>
-      ))}
-    </>
-  );
-});
-
-const KeywordList = memo(function KeywordList({
-  keywords,
-}: {
-  keywords: TreeNodeData["keywords"];
-}) {
-  return (
-    <>
-      {keywords.map((keyword, index) => (
-        <div
-          key={index}
-          className={cn(
-            "hidden md:grid bg-[#0f0f0f] w-[400px] border-2 border-[#595343]",
-            "p-[10px] text-orange-200 gap-2"
-          )}
-          role="complementary"
-          aria-label={`Keyword: ${keyword.name}`}
-        >
-          <header className="relative text-2xl rounded-xl grid items-center">
-            <h2 className="mb-6 text-4xl font-bold whitespace-nowrap relative z-20 text-center px-12">
-              {keyword.name} <span className="text-orange-200 text-sm font-medium"></span>
-            </h2>
-          </header>
-          <p
-            className="m-0 font-light text-[#7d7aad]"
-            dangerouslySetInnerHTML={{ __html: sanitizeString(keyword.description) }}
-          />
-        </div>
-      ))}
-    </>
-  );
-});
-
 TreeNodeTooltip.displayName = "TreeNodeTooltip";
-SkillList.displayName = "SkillList";
-KeywordList.displayName = "KeywordList";

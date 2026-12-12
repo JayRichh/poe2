@@ -1,12 +1,5 @@
-import {
-  Keyword,
-  NodeDataJSON,
-  NodeType,
-  NodesJSON,
-  Skill,
-  TreeData,
-  TreeNodeData,
-} from "../components/TreeViewer/data";
+import { NodeDataJSON, NodeType, NodesJSON, TreeData, TreeNodeData } from "../components/TreeViewer/data";
+import { cleanStatLines, keywordsForLines, skillsForLines } from "./textHighlighting";
 
 async function fetchJson<T>(path: string): Promise<T> {
   try {
@@ -37,21 +30,6 @@ async function fetchJson<T>(path: string): Promise<T> {
   }
 }
 
-interface RawSkillData {
-  [key: string]: {
-    name: string;
-    description: string;
-    icon?: string;
-  };
-}
-
-interface RawKeywordData {
-  [key: string]: {
-    name: string;
-    description: string;
-  };
-}
-
 function validateNodeData(data: any): data is NodesJSON {
   return (
     data &&
@@ -76,51 +54,32 @@ function enrichNode(
   position: { x: number; y: number },
   type: NodeType,
   ascendancy: string | null,
-  descriptions: NodeDataJSON,
-  skills: RawSkillData,
-  keywords: RawKeywordData
+  descriptions: NodeDataJSON
 ): TreeNodeData {
   const nodeDesc = descriptions[nodeId];
-
-  if (!nodeDesc) {
-    return {
-      id: nodeId,
-      type,
-      position,
-      name: nodeId,
-      description: [],
-      skills: [],
-      keywords: [],
-      connections: [],
-      ascendancy,
-    };
-  }
+  const lines = cleanStatLines(nodeDesc?.stats ?? []);
 
   return {
     id: nodeId,
     type,
     position,
-    name: nodeDesc.name,
-    description: nodeDesc.stats || [],
-    skills: (nodeDesc.skills || []).map((skillId: string) => ({
-      name: skills[skillId]?.name || skillId,
-      description: skills[skillId]?.description || "",
-      icon: skills[skillId]?.icon,
-    })),
-    keywords: [],
+    name: nodeDesc?.name ?? nodeId,
+    description: lines,
+    skills: skillsForLines(lines),
+    keywords: keywordsForLines(lines),
     connections: [],
     ascendancy,
   };
 }
 
-function mapNodeType(kind: string): NodeType {
+export function mapNodeType(kind: string, id = ""): NodeType {
+  // The export marks masteries only by id ("mastery_life135"); "Temporal Mastery" is a notable.
+  if (id.startsWith("mastery_")) return "mastery";
   switch (kind) {
     case "keystone":
       return "keystone";
     case "notable":
       return "notable";
-    case "small":
-      return "normal";
     default:
       return "normal";
   }
@@ -128,22 +87,18 @@ function mapNodeType(kind: string): NodeType {
 
 export async function loadTreeData(): Promise<TreeData> {
   try {
-    // Check browser cache first
-    const cachedData = globalThis.window ? sessionStorage.getItem("skill-tree-data") : null;
-
-    if (cachedData) {
-      const parsed = JSON.parse(cachedData);
-      if (parsed && Object.keys(parsed.nodes).length > 0) {
-        return parsed;
-      }
+    // Load all required data files
+    try {
+      // Earlier builds cached a 2 MB copy of the old tree shape here; free it.
+      globalThis.window?.sessionStorage.removeItem("skill-tree-data");
+    } catch {
+      // Storage can be unavailable; nothing to free.
     }
 
-    // Load all required data files
-    const [nodesData, descriptions, skills, keywords] = await Promise.all([
+    // Skill and keyword text is bundled through textHighlighting.ts, so only the node files are fetched.
+    const [nodesData, descriptions] = await Promise.all([
       fetchJson<NodesJSON>("/data/nodes.json"),
       fetchJson<NodeDataJSON>("/data/nodes_desc.json"),
-      fetchJson<RawSkillData>("/data/skills.json"),
-      fetchJson<RawKeywordData>("/data/keywords.json"),
     ]);
 
     // Validate node data
@@ -159,10 +114,10 @@ export async function loadTreeData(): Promise<TreeData> {
 
     // Flatten and process all node types
     const allNodes = [
-      ...nodesData.keystones.map((n: BaseNode) => ({ ...n, type: mapNodeType(n.kind) })),
-      ...nodesData.notables.map((n: BaseNode) => ({ ...n, type: mapNodeType(n.kind) })),
-      ...nodesData.smalls.map((n: BaseNode) => ({ ...n, type: mapNodeType(n.kind) })),
-      ...nodesData.ascendancies.map((n: BaseNode) => ({ ...n, type: mapNodeType(n.kind) })),
+      ...nodesData.keystones.map((n: BaseNode) => ({ ...n, type: mapNodeType(n.kind, n.id) })),
+      ...nodesData.notables.map((n: BaseNode) => ({ ...n, type: mapNodeType(n.kind, n.id) })),
+      ...nodesData.smalls.map((n: BaseNode) => ({ ...n, type: mapNodeType(n.kind, n.id) })),
+      ...nodesData.ascendancies.map((n: BaseNode) => ({ ...n, type: mapNodeType(n.kind, n.id) })),
     ];
 
     // Process nodes
@@ -173,9 +128,7 @@ export async function loadTreeData(): Promise<TreeData> {
           { x: node.x, y: node.y },
           node.type,
           node.class || null,
-          descriptions,
-          skills,
-          keywords
+          descriptions
         );
       } catch (error) {
         console.error(`Error processing node ${node.id}:`, error);
@@ -197,15 +150,6 @@ export async function loadTreeData(): Promise<TreeData> {
     // Validate enriched data
     if (Object.keys(enrichedData.nodes).length === 0) {
       throw new Error("No valid nodes after processing");
-    }
-
-    // Cache the enriched data in browser
-    if (globalThis.window) {
-      try {
-        sessionStorage.setItem("skill-tree-data", JSON.stringify(enrichedData));
-      } catch (error) {
-        console.warn("Failed to cache skill tree data:", error);
-      }
     }
 
     return enrichedData;
