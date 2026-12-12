@@ -100,6 +100,26 @@ function processNewsContent(news: NewsPost): NewsPost {
   };
 }
 
+/** Cut at the first block end near the limit, so the preview does not split a tag. */
+function findBreakpoint(text: string, limit: number): number {
+  for (const bp of ["</p>", "</li>", "</ul>", "</ol>", "<br>", "<br/>", "<br />"]) {
+    const pos = text.indexOf(bp, limit - 100);
+    if (pos !== -1 && pos < limit + 100) return pos + bp.length;
+  }
+  return limit;
+}
+
+/**
+ * List pages hand posts to client components, which serialise every prop into the page.
+ * Send only the opening of the body and no fullContent; the detail page has the rest (#80).
+ */
+export function toListPost(post: NewsPost, limit = 1000): NewsPost {
+  const listPost = { ...post, fullContent: undefined };
+  const cutoff = findBreakpoint(post.content, limit);
+  if (post.content.length <= cutoff) return listPost;
+  return { ...listPost, content: post.content.slice(0, cutoff) + "...", contentCut: true };
+}
+
 export class NewsService {
   static async getLatestNews(params: NewsQueryParams = {}): Promise<PaginatedResponse<NewsPost>> {
     const { page = 1, itemsPerPage = 10, category, source, timeRange, type } = params;

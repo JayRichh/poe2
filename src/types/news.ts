@@ -14,6 +14,8 @@ export interface NewsPost {
   slug?: string;
   processedContent?: string;
   fullContent?: string;
+  /** Set by toListPost when `content` holds only the opening of the body. */
+  contentCut?: boolean;
 }
 
 export type PatchNote = NewsPost;
