@@ -85,16 +85,18 @@ interface ContentRendererProps {
 }
 
 export function ContentRenderer({ sections, relatedContent, titleAsH1 }: ContentRendererProps) {
-  const anchor = (section: ContentSection) => section.id ?? generateSlug(section.title);
+  const anchor = (section: { id?: string; title: string }) => section.id ?? generateSlug(section.title);
+  // The first section is the page top, so the list starts with its subsections.
+  const toc = sections.flatMap((section, i) => [...(i > 0 ? [section] : []), ...(section.subsections ?? [])]);
   return (
     <div className="w-full min-h-0 overflow-y-auto">
       <div className="max-w-6xl mx-auto space-y-12 pb-12">
         {/* #34: mechanics pages list their sections; the first section is the page top. */}
-        {titleAsH1 && sections.length > 2 && (
+        {titleAsH1 && toc.length > 1 && (
           <nav aria-label="On this page" className="rounded-lg border border-border/60 p-4">
             <p className="mb-2 text-sm font-semibold text-foreground/70">On this page</p>
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-              {sections.slice(1).map((section) => (
+              {toc.map((section) => (
                 <li key={anchor(section)}>
                   <a href={`#${anchor(section)}`} className="text-primary hover:underline">
                     {section.title}
@@ -161,10 +163,13 @@ export function ContentRenderer({ sections, relatedContent, titleAsH1 }: Content
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: subIndex * 0.1 }}
-                      className="bg-accent/5 rounded-xl p-8 border border-border/50 min-h-0"
+                      id={anchor(subsection)}
+                      className="scroll-mt-48 bg-accent/5 rounded-xl p-8 border border-border/50 min-h-0"
                     >
                       <Text variant="h3" className="text-xl font-semibold mb-6">
-                        {subsection.title}
+                        <a href={`#${anchor(subsection)}`} className="hover:underline">
+                          {subsection.title}
+                        </a>
                       </Text>
 
                       <div className="grid gap-8 lg:grid-cols-2 min-h-0">
