@@ -237,7 +237,7 @@ export function GlobalSearch() {
         </div>
 
         {/* cmdk always points the input's aria-controls at its list id, so keep an empty list
-            in the DOM while no visible list is open (PD.40, aria-valid-attr-value). */}
+            in the DOM while no visible list is open (aria-valid-attr-value). */}
         {(!isOpen || (query && isSearching)) && <Command.List hidden />}
 
         <AnimatePresence mode="wait">

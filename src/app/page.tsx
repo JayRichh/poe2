@@ -13,7 +13,7 @@ import { isOneLineHotfix } from "~/utils/sitemap";
 // @nivo stay out of the initial home bundle. The page shell itself is a server
 // component; only the interactive bits hydrate.
 // Each placeholder matches its section's rendered height (measured on a production build at
-// 375, 768 and 1280px wide) so the page does not jump when a chunk arrives (PD.22).
+// 375, 768 and 1280px wide) so the page does not jump when a chunk arrives.
 const fallback = (heights: string) =>
   function SectionFallback() {
     return <div className={`w-full animate-pulse rounded-xl bg-card/40 ${heights}`} />;

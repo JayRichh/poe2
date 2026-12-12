@@ -25,7 +25,7 @@ const GEM_SLOTS = [
 type GemSlot = { itemId: string | null; name: string | null };
 
 export default function SkillsPage() {
-  // Categories, counts and search come from public/data/skills.json, nothing hardcoded (PD.34).
+  // Categories, counts and search come from public/data/skills.json, nothing hardcoded.
   const [skills, setSkills] = useState<SkillEntry[] | null>(null);
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [query, setQuery] = useState("");

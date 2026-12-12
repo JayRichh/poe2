@@ -247,7 +247,7 @@ export function TreeViewer({
     [scale, handleZoom]
   );
 
-  // Pointer input (PD.5): one pointer pans, two pinch. Window listeners keep a drag
+  // Pointer input: one pointer pans, two pinch. Window listeners keep a drag
   // going outside the container; no pointer capture, so node clicks keep their target.
   const viewRef = useRef<ViewTransform>({ scale, pan: panOffset });
   const pointersRef = useRef(new Map<number, Point>());
@@ -419,7 +419,7 @@ export function TreeViewer({
     );
   }, [filteredNodes, scale, panOffset, hasLoaded, imageSize, containerSize]);
 
-  // PD.39: thousands of nodes mount at once on load; a deferred value lets React
+  // Thousands of nodes mount at once on load; a deferred value lets React
   // render them in an interruptible background pass instead of one long task.
   const deferredNodes = useDeferredValue(visibleNodes);
 
@@ -436,7 +436,7 @@ export function TreeViewer({
   }, [hasLoaded, rampDone, renderLimit]);
   const renderedNodes = rampDone ? deferredNodes : deferredNodes.slice(0, renderLimit);
 
-  // PD.29: measure the tooltip before paint, then flip and clamp it inside the canvas.
+  // Measure the tooltip before paint, then flip and clamp it inside the canvas.
   const [tooltipSize, setTooltipSize] = useState({ width: 0, height: 0 });
   useLayoutEffect(() => {
     const el = tooltipRef.current;

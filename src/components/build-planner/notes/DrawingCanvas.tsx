@@ -26,7 +26,7 @@ export function DrawingCanvas({ className = "" }: DrawingCanvasProps) {
     currentStep: -1,
   });
 
-  // Pointer events cover mouse, pen and finger; capture keeps the stroke when the pointer leaves (PD.21).
+  // Pointer events cover mouse, pen and finger; capture keeps the stroke when the pointer leaves.
   const startDrawing = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
     if (!canvas || (e.pointerType === "mouse" && e.button !== 0)) return;

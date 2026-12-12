@@ -62,7 +62,7 @@ export async function generateMetadata({
   };
 }
 
-// Server component: the page ships no client code of its own; ContentRenderer is the client island (PD.14).
+// Server component: the page ships no client code of its own; ContentRenderer is the client island.
 export default async function MechanicPage({ params }: PageProps) {
   const slug = (await params).slug as ContentCategory;
   const mechanic = mechanics[slug];

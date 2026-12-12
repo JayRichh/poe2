@@ -65,7 +65,7 @@ const TreeNode = React.memo(function TreeNode({
       borderColor: `${colors.border}${Math.round(glowOpacity * 255)
         .toString(16)
         .padStart(2, "0")}`,
-      // PD.39: no will-change, perspective or transform on resting nodes. Each one is its
+      // No will-change, perspective or transform on resting nodes. Each one is its
       // own paint chunk or layer, and thousands of them dominated load (Layerize, Paint).
       transform: scale === 1 ? undefined : `scale(${scale})`,
       // Use CSS custom properties for glow effect

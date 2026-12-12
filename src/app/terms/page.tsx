@@ -18,7 +18,7 @@ export default function TermsOfService() {
       <Text as="h1" variant="h1" className="text-4xl font-bold mb-2">
         Terms of Service
       </Text>
-      {/* Same date the sitemap reports for this page (config/content-dates.ts), PD.24. */}
+      {/* Same date the sitemap reports for this page (config/content-dates.ts). */}
       <Text className="mb-8 text-sm text-foreground-secondary">
         Last updated{" "}
         <time dateTime={PAGE_LAST_MODIFIED["/terms"]}>

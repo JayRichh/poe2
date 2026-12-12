@@ -10,7 +10,7 @@ type HeaderRule = {
   headers: Array<{ key: string; value: string }>;
 };
 
-describe("X-Robots-Tag on *.vercel.app (PA.9)", async () => {
+describe("X-Robots-Tag on *.vercel.app", async () => {
   const rules: HeaderRule[] = await nextConfig.headers();
   const rule = rules.find((r) => r.headers.some((h) => h.key === "X-Robots-Tag"));
   const host = rule?.has?.find((h) => h.type === "host")?.value;

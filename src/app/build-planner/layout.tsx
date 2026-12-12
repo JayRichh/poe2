@@ -23,7 +23,7 @@ export default function BuildPlannerLayout({ children }: { children: React.React
   const pathname = usePathname();
   const isVisible = useHeaderScroll();
 
-  // Content clears nav (48/64px) + sub-nav (48px) + search bar (45px) at every breakpoint (PD.11).
+  // Content clears nav (48/64px) + sub-nav (48px) + search bar (45px) at every breakpoint.
   return (
     <div className="min-h-screen pt-12 sm:pt-16">
         <div
