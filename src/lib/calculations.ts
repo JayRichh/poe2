@@ -317,6 +317,8 @@ export class DPSCalc {
    * ("Penetration can't reduce a target's Resistance below 0% by default", poe2db glossary
    * "Resistance Penetration", https://poe2db.tw/us/Keywords). Chaos uses its own resistance.
    * Physical mitigation (armour) is not modelled here.
+   * Per-element exposure and penetration (`fireExposure`, `coldPenetration`, ...) add to the
+   * all-elements values for that element only; they default to 0, so older setups are unchanged.
    */
   resistanceFactor(t: DamageType): number {
     if (t === "physical") return 1;
@@ -331,8 +333,8 @@ export class DPSCalc {
       0,
       applyResistance(1, {
         baseResist: num(this.i.enemyElementalResistance),
-        exposure: Math.max(0, exposure),
-        penetration: Math.max(0, num(this.i.resPenetration)),
+        exposure: Math.max(0, exposure) + Math.max(0, num(this.i[`${t}Exposure`])),
+        penetration: Math.max(0, num(this.i.resPenetration)) + Math.max(0, num(this.i[`${t}Penetration`])),
       })
     );
   }

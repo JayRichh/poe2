@@ -430,6 +430,46 @@ describe("PB.2 enemy resistance, penetration and exposure", () => {
   });
 });
 
+describe("per-element exposure and penetration (#52)", () => {
+  it("fire exposure lowers fire resistance only: 50 - 30 = 20% fire, cold stays at 50%", () => {
+    const r = new DPSCalc(
+      makeInputs({ ...weaponOnly({ Fire: 100, Cold: 100 }), enemyElementalResistance: 50, fireExposure: 30 })
+    ).getResults();
+    expect(r.finalFireDamage).toBeCloseTo(80, 9);
+    expect(r.finalColdDamage).toBeCloseTo(50, 9);
+    expect(r.totalDpsWeapon1).toBeCloseTo(130, 9);
+  });
+
+  it("cold penetration adds to all-elements penetration for cold only", () => {
+    // cold: 50 - (10 + 25) = 15% => 85 ; lightning: 50 - 10 = 40% => 60
+    const r = new DPSCalc(
+      makeInputs({
+        ...weaponOnly({ Cold: 100, Lightning: 100 }),
+        enemyElementalResistance: 50,
+        resPenetration: 10,
+        coldPenetration: 25,
+      })
+    ).getResults();
+    expect(r.finalColdDamage).toBeCloseTo(85, 9);
+    expect(r.finalLightningDamage).toBeCloseTo(60, 9);
+  });
+
+  it("lightning exposure stacks with all-elements exposure and can go below 0; penetration then stops", () => {
+    // 20 - 30 - 15 = -25% => x1.25 ; 40 lightning penetration cannot lower it further
+    const calc = new DPSCalc(
+      makeInputs({
+        ...weaponOnly({ Lightning: 100 }),
+        enemyElementalResistance: 20,
+        exposure: true,
+        exposureMagnitude: 30,
+        lightningExposure: 15,
+        lightningPenetration: 40,
+      })
+    );
+    expect(calc.totalDpsWeapon1).toBeCloseTo(125, 9);
+  });
+});
+
 describe("PB.3 shock is a separate damage-taken multiplier", () => {
   it("100 base, 50% increased physical, 20% shock => 180 (old additive model gave 170)", () => {
     const calc = new DPSCalc(makeInputs({ physicalDamageIncrease: 50, shock: true, shockMagnitude: 20 }));

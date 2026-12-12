@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { DPSCalc } from "~/lib/calculations";
+
 import {
   decodeSetup,
   defaultSettings,
@@ -40,6 +42,8 @@ describe("normalizeSettings — saved history and old test cases still load", ()
     expect(s.moreDamage).toBe(50); // 1.5x legacy factor
     expect(s.fireDamageIncrease).toBe(0);
     expect(s.enemyElementalResistance).toBe(0);
+    expect(s.fireExposure + s.coldExposure + s.lightningExposure).toBe(0);
+    expect(s.firePenetration + s.coldPenetration + s.lightningPenetration).toBe(0);
     expect("supportGems" in s).toBe(false);
     expect("electrocution" in s).toBe(false);
   });
@@ -75,6 +79,21 @@ describe("encodeSetup / decodeSetup — shareable URL state", () => {
       settings: { ...defaultSettings, critChance: 30, exposure: true, enemyElementalResistance: 40 },
     };
     expect(decodeSetup(encodeSetup(setup))).toEqual(setup);
+  });
+
+  it("a link shared before per-element exposure (#52) loads with those inputs at 0 and the same DPS", () => {
+    // Token from the pre-#52 encoder: fire 100 + cold 50, enemy res 50, exposure on, 10% penetration.
+    const token =
+      "N4Ig7gjCBcoGYEsBOBTAsggdjCAGXANCIqmgIYAeO+RAxgPYA2AJhttAKyEgMvlWdcAXyJgATDGAiQAZ0kgUmFAFsAngFFGKxQBcyjAEooZCGXsy0UMLkRQUADvRkBXVDB1JnKIqhkAFRRQPMh0EenY8ISEgA";
+    const setup = decodeSetup(token);
+    expect(setup).not.toBeNull();
+    const s = setup!.settings;
+    expect([s.fireExposure, s.coldExposure, s.lightningExposure]).toEqual([0, 0, 0]);
+    expect([s.firePenetration, s.coldPenetration, s.lightningPenetration]).toEqual([0, 0, 0]);
+    const inputs: Record<string, number | boolean> = { ...s };
+    for (const [k, v] of Object.entries(setup!.weapon1)) inputs[`weapon1${k[0].toUpperCase()}${k.slice(1)}`] = v;
+    // 141.75 is what the engine on main before #52 returns for this token.
+    expect(new DPSCalc(inputs).totalDpsWeapon1).toBeCloseTo(141.75, 9);
   });
 
   it("encodes an all-default setup as an empty token", () => {
