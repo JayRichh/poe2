@@ -57,9 +57,11 @@ function parseCard(card: Element, category: string): ItemBase | null {
 export function parseItemCards(doc: Document): ItemBase[] {
   const items: ItemBase[] = [];
   const seen = new Set<string>();
-  const panes = Array.from(doc.querySelectorAll(".tab-content > .tab-pane[id]")).map(
-    (pane) => [pane, tabName(doc, pane.id)] as const
-  );
+  const panes: (readonly [Element, string])[] = Array.from(
+    doc.querySelectorAll(".tab-content > .tab-pane[id]")
+  ).map((pane) => [pane, tabName(doc, pane.id)] as const);
+  // Some category pages (Trial_Coins, Pinnacle_Keys) list their cards without tabs (#60).
+  if (panes.length === 0) panes.push([doc.body, clean(doc.title.split(" - ")[0])]);
   for (const [pane, name] of panes) {
     if (!name || SKIPPED_TAB.test(name)) continue;
     for (const card of Array.from(pane.querySelectorAll(".d-flex.border-top.rounded"))) {

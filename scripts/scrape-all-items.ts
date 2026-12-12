@@ -13,7 +13,8 @@ import type { AllItemData, ItemCategory, ItemGroup } from "../src/types/itemType
 
 // Define item groups structure
 const ITEM_GROUPS: ItemGroup[] = [
-  { name: "Gems", categories: ["Skill_Gems", "Support_Gems", "Spirit_Gems"] },
+  // Spirit gems are listed on the Skill_Gems page (all 26 on poe2db/us/Spirit_Gems), so no own category (#60).
+  { name: "Gems", categories: ["Skill_Gems", "Support_Gems"] },
   {
     name: "One Handed Weapons",
     categories: [
@@ -48,9 +49,9 @@ const ITEM_GROUPS: ItemGroup[] = [
   { name: "Flasks", categories: ["Life_Flasks", "Mana_Flasks", "Charms"] },
   {
     name: "Currency",
-    categories: ["Stackable_Currency", "Distilled_Emotions", "Essence", "Splinter", "Catalyst"],
+    categories: ["Stackable_Currency", "Liquid_Emotions", "Essence", "Splinter", "Catalysts"],
   },
-  { name: "Waystones", categories: ["Waystones", "Map_Fragments", "Misc_Map_Items"] },
+  { name: "Waystones", categories: ["Waystones", "Map_Fragments"] },
   { name: "Jewels", categories: ["Jewels"] },
   {
     name: "Other",
@@ -61,7 +62,7 @@ const ITEM_GROUPS: ItemGroup[] = [
       "Hideout_Doodads",
       "Relics",
       "Inscribed_Ultimatum",
-      "Socketable",
+      "Augment",
       "Tablet",
       "Omen",
       "Trial_Coins",
@@ -81,6 +82,12 @@ const SUB_PAGES: Record<string, string[]> = {
     "Armoured_Shields",
   ],
 };
+
+/**
+ * Categories whose smaller fresh list may replace the old one, for a reviewed shrink only:
+ * POE2_ITEMS_ALLOW_SHRINK=Splinter,Waystones npm run scrape:items. Default: none.
+ */
+const ALLOW_SHRINK = new Set((process.env.POE2_ITEMS_ALLOW_SHRINK ?? "").split(",").filter(Boolean));
 
 const countItems = (data: AllItemData) =>
   Object.values(data).reduce(
@@ -117,7 +124,8 @@ runMain(async () => {
           if (subItems.length === 0) console.warn(`${category}/${sub}: sub-page parsed 0 items`);
           items.push(...subItems);
         }
-        if (items.length > 0 && items.length >= (before?.items.length ?? 0)) {
+        const shrinkOk = ALLOW_SHRINK.has(category);
+        if (items.length > 0 && (shrinkOk || items.length >= (before?.items.length ?? 0))) {
           next = {
             name: category.replace(/_/g, " "),
             url: `/${category}`,

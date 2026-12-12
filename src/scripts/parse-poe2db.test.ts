@@ -2,7 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { mergeSkills, parseItemCards, parseModifiers, parseSkillGems } from "./parse-poe2db";
+import {
+  mergeSkills,
+  parseItemCards,
+  parseModifiers,
+  parseSkillGems,
+} from "./parse-poe2db";
 import { toDocument } from "./scrape-guard";
 
 const fixture = (name: string, url: string) =>
@@ -11,6 +16,17 @@ const fixture = (name: string, url: string) =>
 describe("poe2db parsers (fixtures saved 2026-12-12)", () => {
   const wands = fixture("poe2db-wands.html", "https://poe2db.tw/us/Wands");
   const gemsPage = fixture("poe2db-skill-gems.html", "https://poe2db.tw/us/Skill_Gems");
+
+  it("reads cards from a page without tabs (Trial_Coins, saved 2026-12-13)", () => {
+    const items = parseItemCards(
+      fixture("poe2db-trial-coins.html", "https://poe2db.tw/us/Trial_Coins")
+    );
+    expect(items.map((i) => i.name)).toEqual(
+      expect.arrayContaining(["Djinn Barya", "Test of Strength Barya", "Test of Will Barya"])
+    );
+    expect(items).toHaveLength(5);
+    expect(items[0].tabSource).toBe("Trial Coins");
+  });
 
   it("reads unique and base wands, skipping Ref and modifier tabs", () => {
     const items = parseItemCards(wands);
