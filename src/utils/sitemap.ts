@@ -127,3 +127,12 @@ export async function generateBuildPlannerSitemapRoutes(
     return [mainRoute, ...subRoutes];
   });
 }
+
+/**
+ * One-line hotfix notes (a single bullet) are too thin to index on their own.
+ * They stay reachable from the patch-notes index, but the sitemap and the home link skip them.
+ */
+export function isOneLineHotfix(post: { type?: string; title?: string; content?: string }): boolean {
+  if (post.type !== "patch-note" || !/hotfix/i.test(post.title ?? "")) return false;
+  return (post.content?.match(/<li[\s>]/gi) ?? []).length <= 1;
+}

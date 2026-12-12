@@ -7,6 +7,8 @@ import { HeroSectionWrapper } from "~/components/home/HeroSectionWrapper";
 
 import { NewsService } from "~/services/news-service";
 
+import { isOneLineHotfix } from "~/utils/sitemap";
+
 // Heavy / animation-laden sections are lazy client islands so framer-motion and
 // @nivo stay out of the initial home bundle. The page shell itself is a server
 // component; only the interactive bits hydrate.
@@ -42,8 +44,10 @@ const SkillTreeSection = dynamic(
 );
 
 export default async function HomePage() {
-  // Server-rendered so crawlers always see a link to the newest patch note.
-  const [latestPatch] = (await NewsService.getPatchNotes({ itemsPerPage: 1 })).items;
+  // Server-rendered so crawlers always see a link to the newest patch note the sitemap keeps:
+  // one-line hotfixes are skipped (issue #41, option B).
+  const recentPatches = (await NewsService.getPatchNotes({ itemsPerPage: 20 })).items;
+  const latestPatch = recentPatches.find((note) => !isOneLineHotfix(note)) ?? recentPatches[0];
 
   return (
     <div className="flex flex-col items-center w-full relative min-h-screen">
