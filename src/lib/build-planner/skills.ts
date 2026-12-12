@@ -28,12 +28,13 @@ export function filterSkills(skills: SkillEntry[], type: string | null, query: s
 /** Normalise the raw JSON (an object keyed by name) into a list; drops malformed entries. */
 export function parseSkills(raw: unknown): SkillEntry[] {
   if (typeof raw !== "object" || raw === null) return [];
-  return Object.values(raw as Record<string, unknown>).filter(
-    (s): s is SkillEntry =>
-      typeof s === "object" &&
-      s !== null &&
-      typeof (s as SkillEntry).name === "string" &&
-      typeof (s as SkillEntry).type === "string" &&
-      Array.isArray((s as SkillEntry).stats)
-  );
+  return Object.values(raw as Record<string, unknown>).flatMap((value) => {
+    if (typeof value !== "object" || value === null) return [];
+    const s = value as Partial<SkillEntry> & { tags?: unknown; description?: unknown };
+    // Scraped gems carry tags and a description in place of type and stats.
+    const type = typeof s.type === "string" ? s.type : Array.isArray(s.tags) ? s.tags[0] : undefined;
+    const stats = Array.isArray(s.stats) ? s.stats : typeof s.description === "string" ? [s.description] : undefined;
+    if (typeof s.name !== "string" || typeof type !== "string" || !stats) return [];
+    return [{ name: s.name, type, stats, icon: s.icon }];
+  });
 }

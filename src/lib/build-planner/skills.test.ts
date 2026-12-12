@@ -7,13 +7,15 @@ const raw = {
   "Unbound Avatar": { name: "Unbound Avatar", type: "Buff", stats: ["Gain Unbound Avatar."] },
   "Time Snap": { name: "Time Snap", type: "Spell", stats: ["Resets cooldowns."] },
   Broken: { name: "Broken" },
+  "Leap Slam": { name: "Leap Slam", description: "Jump into the air.", tags: ["Attack", "Slam"] },
 };
 
 describe("build-planner skills (PD.34)", () => {
   const skills = parseSkills(raw);
 
   it("parses keyed JSON and drops malformed entries", () => {
-    expect(skills.map((s) => s.name)).toEqual(["Meditate", "Unbound Avatar", "Time Snap"]);
+    expect(skills.map((s) => s.name)).toEqual(["Meditate", "Unbound Avatar", "Time Snap", "Leap Slam"]);
+    expect(skills[3]).toMatchObject({ type: "Attack", stats: ["Jump into the air."] });
     expect(parseSkills(null)).toEqual([]);
   });
 
@@ -21,6 +23,7 @@ describe("build-planner skills (PD.34)", () => {
     expect(skillTypeCounts(skills)).toEqual([
       { type: "Spell", count: 2 },
       { type: "Buff", count: 1 },
+      { type: "Attack", count: 1 },
     ]);
   });
 
