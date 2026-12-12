@@ -3887,7 +3887,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Skill_Gems",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Support_Gems": {
       "name": "Support Gems",
@@ -9496,7 +9496,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Support_Gems",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Spirit_Gems": {
       "name": "Spirit Gems",
@@ -10886,17 +10886,35 @@
         }
       ],
       "source": "https://poe2db.tw/us/Claws",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Daggers": {
       "name": "Daggers",
       "url": "/Daggers",
       "items": [
         {
+          "name": "Winter's Bite",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/daggers/uniques/nevermelt.webp",
+          "url": "/us/Winters_Bite",
+          "category": "Daggers Unique /4",
+          "requirements": {
+            "level": 1
+          },
+          "modifiers": [
+            "No Physical Damage",
+            "Adds (8—10) to (15—18) Cold Damage",
+            "Hits with this Weapon Impale Frozen Enemies 5 times",
+            "Treat Cold Damage as though it was Physical for determining Impale Magnitude",
+            "Freezes targets with Opening Blows",
+            "(40—50)% less Freeze Duration on Enemies"
+          ],
+          "tabSource": "Daggers Unique /4"
+        },
+        {
           "name": "Seske's Spoon",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/daggers/uniques/headscrambler.webp",
           "url": "/us/Seskes_Spoon",
-          "category": "Daggers Unique /3",
+          "category": "Daggers Unique /4",
           "requirements": {
             "level": 5
           },
@@ -10907,13 +10925,13 @@
             "Hits Daze enemies that are on full life",
             "Recover (22—33) Mana when you Kill an Enemy with a Critical Hit"
           ],
-          "tabSource": "Daggers Unique /3"
+          "tabSource": "Daggers Unique /4"
         },
         {
           "name": "Viper's Pledge",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/daggers/uniques/theriver.webp",
           "url": "/us/Vipers_Pledge",
-          "category": "Daggers Unique /3",
+          "category": "Daggers Unique /4",
           "requirements": {
             "level": 39
           },
@@ -10930,13 +10948,13 @@
             "50% chance to inflict Bleeding on Hit",
             "Projectiles from Dagger Skills can Chain from any number of Bleeding targets"
           ],
-          "tabSource": "Daggers Unique /3"
+          "tabSource": "Daggers Unique /4"
         },
         {
           "name": "Belmund's Bane",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/daggers/uniques/belmundsbane.webp",
           "url": "/us/Belmunds_Bane",
-          "category": "Daggers Unique /3",
+          "category": "Daggers Unique /4",
           "requirements": {
             "level": 61
           },
@@ -10953,7 +10971,7 @@
             "Targets you have Extracted Impale from cannot ever recover life",
             "Projectiles from Spells Chain +1 times"
           ],
-          "tabSource": "Daggers Unique /3"
+          "tabSource": "Daggers Unique /4"
         },
         {
           "name": "Ethereal Blade",
@@ -12577,7 +12595,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Daggers",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Wands": {
       "name": "Wands",
@@ -14403,17 +14421,40 @@
         }
       ],
       "source": "https://poe2db.tw/us/Wands",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "One_Hand_Swords": {
       "name": "One Hand Swords",
       "url": "/One_Hand_Swords",
       "items": [
         {
+          "name": "Redbeak",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/onehandswords/uniques/redbeak.webp",
+          "url": "/us/Redbeak",
+          "category": "One Hand Swords Unique /4",
+          "requirements": {
+            "level": 1
+          },
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/duelistparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [
+            "Adds (13—16) to (21—24) Physical Damage",
+            "+5% to Critical Hit Chance",
+            "10% increased Attack Speed",
+            "You count as on Low Life if you reached Low Life in the past 20 seconds",
+            "100% increased Damage while on Low Life",
+            "redbeak sword glows red [1]"
+          ],
+          "tabSource": "One Hand Swords Unique /4"
+        },
+        {
           "name": "Greentusk",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/onehandswords/uniques/greentusk.webp",
           "url": "/us/Greentusk",
-          "category": "One Hand Swords Unique /3",
+          "category": "One Hand Swords Unique /4",
           "requirements": {
             "level": 10
           },
@@ -14428,13 +14469,13 @@
             "+(10—20) to Dexterity",
             "Engage applies Parried on Hit while in Off-hand Hits do not remove the Parried Debuff while in your Main Hand All Hits count as Consuming the Parried Debuff while in your Main Hand"
           ],
-          "tabSource": "One Hand Swords Unique /3"
+          "tabSource": "One Hand Swords Unique /4"
         },
         {
           "name": "Elysium",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/onehandswords/uniques/warpedhorizon.webp",
           "url": "/us/Elysium",
-          "category": "One Hand Swords Unique /3",
+          "category": "One Hand Swords Unique /4",
           "requirements": {
             "level": 27
           },
@@ -14451,13 +14492,13 @@
             "Gain Sand-Ingrained after using a Skill from Ready Stance",
             "Breaks (100—150) Armour on Hit"
           ],
-          "tabSource": "One Hand Swords Unique /3"
+          "tabSource": "One Hand Swords Unique /4"
         },
         {
           "name": "Benevolence",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/onehandswords/uniques/chayulassword.webp",
           "url": "/us/Benevolence",
-          "category": "One Hand Swords Unique /3",
+          "category": "One Hand Swords Unique /4",
           "requirements": {
             "level": 54
           },
@@ -14473,7 +14514,7 @@
             "Chaos Incarnate",
             "play makoto chaos slash effects on strikes [1]"
           ],
-          "tabSource": "One Hand Swords Unique /3"
+          "tabSource": "One Hand Swords Unique /4"
         },
         {
           "name": "Golden Blade",
@@ -16268,7 +16309,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/One_Hand_Swords",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "One_Hand_Axes": {
       "name": "One Hand Axes",
@@ -17650,7 +17691,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/One_Hand_Axes",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "One_Hand_Maces": {
       "name": "One Hand Maces",
@@ -19620,7 +19661,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/One_Hand_Maces",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Sceptres": {
       "name": "Sceptres",
@@ -19749,6 +19790,7 @@
             "url": "/us/Purity_of_Fire"
           },
           "modifiers": [
+            "50% reduced Spirit",
             "Gain 25% of Damage as Extra Fire Damage",
             "Allies in your Presence deal (15—23) to (28—35) added Attack Fire Damage",
             "50% of your Base Life Regeneration is granted to Allies in your Presence",
@@ -19772,6 +19814,7 @@
             "url": "/us/Purity_of_Ice"
           },
           "modifiers": [
+            "50% reduced Spirit",
             "Allies in your Presence deal (15—23) to (28—35) added Attack Cold Damage",
             "Gain 25% of Damage as Extra Cold Damage",
             "50% of your Base Life Regeneration is granted to Allies in your Presence",
@@ -19795,6 +19838,7 @@
             "url": "/us/Purity_of_Lightning"
           },
           "modifiers": [
+            "50% reduced Spirit",
             "Gain 25% of Damage as Extra Lightning Damage",
             "Allies in your Presence deal 1 to (56—70) added Attack Lightning Damage",
             "50% of your Base Life Regeneration is granted to Allies in your Presence",
@@ -21380,7 +21424,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Sceptres",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Spears": {
       "name": "Spears",
@@ -23601,7 +23645,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Spears",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Flails": {
       "name": "Flails",
@@ -25048,7 +25092,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Flails",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     }
   },
   "Two Handed Weapons": {
@@ -26953,7 +26997,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Bows",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Staves": {
       "name": "Staves",
@@ -27241,11 +27285,11 @@
             "url": "/us/Abyssal_Pact"
           },
           "modifiers": [
-            "+(1—2) to Level of all Minion Skills",
-            "Minions explode on death, dealing (8—12)% of their maximumlife as Physical Damage to enemies within 2 metres",
-            "+133 to [Spirit",
-            "Minions deal 112% increased Damag]",
-            "18% reduced Cast Speed"
+            "+(100—150) to Spirit",
+            "+1 to Level of all Minion Skills",
+            "(10—20)% reduced Cast Speed",
+            "Minions deal (80—120)% increased Damage",
+            "Minions explode on death, dealing (8—12)% of their maximumlife as Physical Damage to enemies within 2 metres"
           ],
           "tabSource": "Staves Unique /13"
         },
@@ -28914,7 +28958,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Staves",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Two_Hand_Swords": {
       "name": "Two Hand Swords",
@@ -28957,10 +29001,11 @@
           },
           "modifiers": [
             "Hits with this Weapon have (2—4) to (5—7) Added Cold Damage per Player Level",
-            "+(10—13)% to Critical Hit Chance",
+            "+(5—8)% to Critical Hit Chance",
             "+(10—20)% to Critical Damage Bonus",
             "Hits with this Weapon Penetrate 50% Cold Resistance against Frozen Enemies",
-            "(50—100)% increased Immobilisation Buildup"
+            "(50—100)% increased Immobilisation Buildup",
+            "Life Leech recovers based on your Cold damage as well as Physical damage"
           ],
           "tabSource": "Two Hand Swords Unique /5"
         },
@@ -30779,7 +30824,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Two_Hand_Swords",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Two_Hand_Axes": {
       "name": "Two Hand Axes",
@@ -32161,7 +32206,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Two_Hand_Axes",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Two_Hand_Maces": {
       "name": "Two Hand Maces",
@@ -34187,7 +34232,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Two_Hand_Maces",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Quarterstaves": {
       "name": "Quarterstaves",
@@ -36048,7 +36093,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Quarterstaves",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Crossbows": {
       "name": "Crossbows",
@@ -36058,7 +36103,7 @@
           "name": "Mist Whisper",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/twohandweapons/crossbows/uniques/mistwhisper.webp",
           "url": "/us/Mist_Whisper",
-          "category": "Crossbows Unique /5",
+          "category": "Crossbows Unique /6",
           "requirements": {
             "level": 1
           },
@@ -36069,13 +36114,13 @@
             "30% increased Chill Duration on Enemies",
             "Attacks Chain 2 additional times"
           ],
-          "tabSource": "Crossbows Unique /5"
+          "tabSource": "Crossbows Unique /6"
         },
         {
           "name": "Rampart Raptor",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/twohandweapons/crossbows/uniques/rampartraptor.webp",
           "url": "/us/Rampart_Raptor",
-          "category": "Crossbows Unique /5",
+          "category": "Crossbows Unique /6",
           "requirements": {
             "level": 5
           },
@@ -36085,13 +36130,13 @@
             "30% reduced Reload speed",
             "Bolts fired by Crossbow Attacks have 100% chance to notexpend Ammunition if you've Reloaded Recently"
           ],
-          "tabSource": "Crossbows Unique /5"
+          "tabSource": "Crossbows Unique /6"
         },
         {
           "name": "Double Vision",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/twohandweapons/crossbows/uniques/doublevision.webp",
           "url": "/us/Double_Vision",
-          "category": "Crossbows Unique /5",
+          "category": "Crossbows Unique /6",
           "requirements": {
             "level": 20
           },
@@ -36107,13 +36152,33 @@
             "When you Reload, triggers Gemini Surge to alternatelygain (2—6) Cold Surges or (2—6) Fire Surges",
             "trigger reload infusion on reload [1]"
           ],
-          "tabSource": "Crossbows Unique /5"
+          "tabSource": "Crossbows Unique /6"
+        },
+        {
+          "name": "Ancestral Arbalest",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/twohandweapons/crossbows/uniques/ironcommander.webp",
+          "url": "/us/Ancestral_Arbalest",
+          "category": "Crossbows Unique /6",
+          "requirements": {
+            "level": 50
+          },
+          "modifiers": [
+            "(75—110)% increased Physical Damage",
+            "+(30—50) to Spirit",
+            "(25—50)% increased Totem Life",
+            "Hits with this weapon have (1—2) to (3—4) Added Physical Damage per 10 Spirit",
+            "100% increased Reservation Efficiency of Totem Skills",
+            "Place up to your Totem Limit when placing a Ballista Totem",
+            "Ancestral Bond",
+            "totem art variation from ancestral commander unique [10]"
+          ],
+          "tabSource": "Crossbows Unique /6"
         },
         {
           "name": "The Last Lament",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/twohandweapons/crossbows/uniques/thegranddesign.webp",
           "url": "/us/The_Last_Lament",
-          "category": "Crossbows Unique /5",
+          "category": "Crossbows Unique /6",
           "requirements": {
             "level": 75
           },
@@ -36131,13 +36196,13 @@
             "Sacrifice 300 Life to not consume the last bolt when firing",
             "enable grand design clip handling [1]"
           ],
-          "tabSource": "Crossbows Unique /5"
+          "tabSource": "Crossbows Unique /6"
         },
         {
           "name": "Redemption",
           "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/twohandweapons/crossbows/uniques/theredemption.webp",
           "url": "/us/Redemption",
-          "category": "Crossbows Unique /5",
+          "category": "Crossbows Unique /6",
           "requirements": {
             "level": 65
           },
@@ -36147,7 +36212,7 @@
             "(20—40)% reduced Cooldown Recovery Rate",
             "Gain 1 Explosive Rhythm every (1—2) time you use a Grenade SkillRemove all Explosive Rhythm on reaching 10 to gain Explosive Fervour for 10 Seconds"
           ],
-          "tabSource": "Crossbows Unique /5"
+          "tabSource": "Crossbows Unique /6"
         },
         {
           "name": "Makeshift Crossbow",
@@ -37883,7 +37948,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Crossbows",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Traps": {
       "name": "Traps",
@@ -38830,7 +38895,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Traps",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Fishing_Rods": {
       "name": "Fishing Rods",
@@ -38847,7 +38912,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Fishing_Rods",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     }
   },
   "Off-hand": {
@@ -39988,7 +40053,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Quivers",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Shields": {
       "name": "Shields",
@@ -42098,11 +42163,1538 @@
           },
           "modifiers": [],
           "tabSource": "Bucklers Item /51"
+        },
+        {
+          "name": "Arvil's Wheel",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/uniques/arvilswheel.webp",
+          "url": "/us/Arvils_Wheel",
+          "category": "Targes Unique /3",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [
+            "(60—100)% increased Armour and Evasion",
+            "+(40—60) to maximum Life",
+            "+(40—60) to maximum Mana",
+            "Lose 1% of maximum Life on Kill",
+            "Lose 1% of maximum Mana on Kill",
+            "(30—50)% increased Skill Effect Duration"
+          ],
+          "tabSource": "Targes Unique /3"
+        },
+        {
+          "name": "Feathered Fortress",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/uniques/featheredfortress.webp",
+          "url": "/us/Feathered_Fortress",
+          "category": "Targes Unique /3",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [
+            "+(20—30) to Strength",
+            "+(20—30) to Dexterity",
+            "+(20—30)% to Fire Resistance",
+            "+(20—30)% to Cold Resistance",
+            "No Movement Speed Penalty from Blocking Skills"
+          ],
+          "tabSource": "Targes Unique /3"
+        },
+        {
+          "name": "Eyes of the Runefather",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/uniques/vindromyr.webp",
+          "url": "/us/Eyes_of_the_Runefather",
+          "category": "Targes Unique /3",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [
+            "(300—400)% increased Armour and Evasion",
+            "+(40—50)% to Cold Resistance",
+            "Off-hand Hits inflict Runefather's Challenge",
+            "Gain 1 Runefather's Boast per Power of targets affected by Runefather's Challenge you kill",
+            "Inflicts Runefather's Challenge on enemies 6 metres in front of you when Raised, no more than once every 2 seconds"
+          ],
+          "tabSource": "Targes Unique /3"
+        },
+        {
+          "name": "Hardwood Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield01.webp",
+          "url": "/us/Hardwood_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Pelage Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield02.webp",
+          "url": "/us/Pelage_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Studded Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield03.webp",
+          "url": "/us/Studded_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Crescent Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield04.webp",
+          "url": "/us/Crescent_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Chiseled Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield05.webp",
+          "url": "/us/Chiseled_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Feathered Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield06.webp",
+          "url": "/us/Feathered_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Stratified Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield07.webp",
+          "url": "/us/Stratified_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Carved Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield08.webp",
+          "url": "/us/Carved_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Mosaic Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield09.webp",
+          "url": "/us/Mosaic_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Aureate Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield10.webp",
+          "url": "/us/Aureate_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Grand Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield11.webp",
+          "url": "/us/Grand_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Ironwood Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield01.webp",
+          "url": "/us/Ironwood_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Fur-lined Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield02.webp",
+          "url": "/us/Fur-lined_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Mercenary Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield03.webp",
+          "url": "/us/Mercenary_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Polished Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield04.webp",
+          "url": "/us/Polished_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Stone Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield05.webp",
+          "url": "/us/Stone_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Avian Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield06.webp",
+          "url": "/us/Avian_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Mammoth Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield02.webp",
+          "url": "/us/Mammoth_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Baroque Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield04.webp",
+          "url": "/us/Baroque_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Soaring Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield06.webp",
+          "url": "/us/Soaring_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Golden Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield10.webp",
+          "url": "/us/Golden_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Venerable Defender",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield10.webp",
+          "url": "/us/Venerable_Defender",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Hardwood Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield01.webp",
+          "url": "/us/Runeforged_Hardwood_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Pelage Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield02.webp",
+          "url": "/us/Runeforged_Pelage_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Studded Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield03.webp",
+          "url": "/us/Runeforged_Studded_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Crescent Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield04.webp",
+          "url": "/us/Runeforged_Crescent_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Chiseled Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield05.webp",
+          "url": "/us/Runeforged_Chiseled_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Feathered Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield06.webp",
+          "url": "/us/Runeforged_Feathered_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Stratified Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield07.webp",
+          "url": "/us/Runeforged_Stratified_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Carved Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield08.webp",
+          "url": "/us/Runeforged_Carved_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Mosaic Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield09.webp",
+          "url": "/us/Runeforged_Mosaic_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Aureate Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield10.webp",
+          "url": "/us/Runeforged_Aureate_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Grand Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield11.webp",
+          "url": "/us/Runeforged_Grand_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "[DNT-UNUSED] Venerable Defender",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield10.webp",
+          "url": "/us/DNT-UNUSED_Venerable_Defender",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Polished Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield04.webp",
+          "url": "/us/Runeforged_Polished_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Stone Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield05.webp",
+          "url": "/us/Runeforged_Stone_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Avian Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield06.webp",
+          "url": "/us/Runeforged_Avian_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Mammoth Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield02.webp",
+          "url": "/us/Runeforged_Mammoth_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Baroque Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield04.webp",
+          "url": "/us/Runeforged_Baroque_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Soaring Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield06.webp",
+          "url": "/us/Runeforged_Soaring_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runeforged Golden Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield10.webp",
+          "url": "/us/Runeforged_Golden_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runemastered Hardwood Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield01.webp",
+          "url": "/us/Runemastered_Hardwood_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runemastered Crescent Targe",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield04.webp",
+          "url": "/us/Runemastered_Crescent_Targe",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runemastered Venerable Defender",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield10.webp",
+          "url": "/us/Runemastered_Venerable_Defender",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Runemastered Venerable Defender",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/shield10.webp",
+          "url": "/us/Runemastered_Venerable_Defender",
+          "category": "Targes Item /47",
+          "grantedSkill": {
+            "name": "Parry",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/huntressbucklerparry.webp",
+            "url": "/us/Parry"
+          },
+          "modifiers": [],
+          "tabSource": "Targes Item /47"
+        },
+        {
+          "name": "Alkem Eira",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/uniques/alkemeira.webp",
+          "url": "/us/Alkem_Eira",
+          "category": "Crest Shields Unique /8",
+          "requirements": {
+            "level": 1
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [
+            "(15—20)% increased Block chance",
+            "(30—50)% increased Armour and Energy Shield",
+            "+(50—70) to maximum Mana",
+            "Damage Blocked is Recouped as Mana"
+          ],
+          "tabSource": "Crest Shields Unique /8"
+        },
+        {
+          "name": "Oaksworn",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/uniques/oaksworn.webp",
+          "url": "/us/Oaksworn",
+          "category": "Crest Shields Unique /8",
+          "requirements": {
+            "level": 7
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [
+            "(20—30)% increased Block chance",
+            "(80—120)% increased Armour and Energy Shield",
+            "+(17—23)% to Chaos Resistance",
+            "50% increased Life Regeneration rate"
+          ],
+          "tabSource": "Crest Shields Unique /8"
+        },
+        {
+          "name": "Saffell's Frame",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/uniques/saffelsframe.webp",
+          "url": "/us/Saffells_Frame",
+          "category": "Crest Shields Unique /8",
+          "requirements": {
+            "level": 16
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [
+            "+(15—25)% to Fire Resistance",
+            "+(15—25)% to Cold Resistance",
+            "+(15—25)% to Lightning Resistance",
+            "Cannot Block",
+            "Modifiers to Maximum Block Chance instead apply to Maximum Resistances"
+          ],
+          "tabSource": "Crest Shields Unique /8"
+        },
+        {
+          "name": "Crest of Ardura",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/uniques/crestofardura.webp",
+          "url": "/us/Crest_of_Ardura",
+          "category": "Crest Shields Unique /8",
+          "requirements": {
+            "level": 28
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [
+            "(60—100)% increased Armour and Energy Shield",
+            "+(10—20) to Intelligence",
+            "(30—50)% increased Mana Regeneration Rate",
+            "(30—50)% increased Cooldown Recovery Rate"
+          ],
+          "tabSource": "Crest Shields Unique /8"
+        },
+        {
+          "name": "Mahuxotl's Machination",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/uniques/mahuxotlsmachination.webp",
+          "url": "/us/Mahuxotls_Machination",
+          "category": "Crest Shields Unique /8",
+          "requirements": {
+            "level": 48
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [
+            "(66—333)% increased effect of Socketed Soul Cores",
+            "(333—666)% increased Armour and Energy Shield",
+            "Everlasting Sacrifice"
+          ],
+          "tabSource": "Crest Shields Unique /8"
+        },
+        {
+          "name": "Rise of the Phoenix",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest06.webp",
+          "url": "/us/Rise_of_the_Phoenix",
+          "category": "Crest Shields Unique /8",
+          "requirements": {
+            "level": 36
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [
+            "+5% to Maximum Fire Resistance",
+            "+(20—25)% to Fire Resistance",
+            "+25% to Fire Resistance while on Low Life",
+            "Regenerate 3% of maximum Life per second",
+            "Regenerate 3% of maximum Life per second while on Low Life"
+          ],
+          "tabSource": "Crest Shields Unique /8"
+        },
+        {
+          "name": "Aegis Aurora",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/uniques/aegisaurora.webp",
+          "url": "/us/Aegis_Aurora",
+          "category": "Crest Shields Unique /8",
+          "requirements": {
+            "level": 61
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [
+            "(200—300)% increased Armour and Energy Shield",
+            "+5% to Maximum Cold Resistance",
+            "+(15—25)% to all Elemental Resistances",
+            "Recover Energy Shield equal to 2% of Armour over 4 seconds when you Block"
+          ],
+          "tabSource": "Crest Shields Unique /8"
+        },
+        {
+          "name": "Prism Guardian",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/uniques/prismguardian.webp",
+          "url": "/us/Prism_Guardian",
+          "category": "Crest Shields Unique /8",
+          "requirements": {
+            "level": 65
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [
+            "(150—200)% increased Armour and Energy Shield",
+            "+50 to Spirit",
+            "+(20—30) to Dexterity",
+            "+(10—20)% to all Elemental Resistances",
+            "1% increased Spirit Reservation Efficiency of Buff Skills per 100 Maximum Life"
+          ],
+          "tabSource": "Crest Shields Unique /8"
+        },
+        {
+          "name": "Blazon Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest01.webp",
+          "url": "/us/Blazon_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Sigil Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest02.webp",
+          "url": "/us/Sigil_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 7
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Emblem Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest03.webp",
+          "url": "/us/Emblem_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 16
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Jingling Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest04.webp",
+          "url": "/us/Jingling_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 28
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Sectarian Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest05.webp",
+          "url": "/us/Sectarian_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 33
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Omen Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest06.webp",
+          "url": "/us/Omen_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 36
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Wayward Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest07.webp",
+          "url": "/us/Wayward_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 45
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Seer Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest08.webp",
+          "url": "/us/Seer_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 50
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Stoic Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest09.webp",
+          "url": "/us/Stoic_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 54
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Empyreal Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest10.webp",
+          "url": "/us/Empyreal_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 57
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Deified Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest11.webp",
+          "url": "/us/Deified_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 61
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Painted Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest01.webp",
+          "url": "/us/Painted_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 45
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Engraved Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest02.webp",
+          "url": "/us/Engraved_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 48
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Descry Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest03.webp",
+          "url": "/us/Descry_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 51
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Dekharan Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest04.webp",
+          "url": "/us/Dekharan_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 54
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Quartered Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest05.webp",
+          "url": "/us/Quartered_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 59
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Glowering Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest06.webp",
+          "url": "/us/Glowering_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 62
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Intricate Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest02.webp",
+          "url": "/us/Intricate_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 65
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Sekheman Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest04.webp",
+          "url": "/us/Sekheman_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 70
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Vaal Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest06.webp",
+          "url": "/us/Vaal_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 75
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Blacksteel Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest07.webp",
+          "url": "/us/Blacksteel_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 80
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Blazon Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest01.webp",
+          "url": "/us/Runeforged_Blazon_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Sigil Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest02.webp",
+          "url": "/us/Runeforged_Sigil_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 7
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Emblem Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest03.webp",
+          "url": "/us/Runeforged_Emblem_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 16
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Jingling Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest04.webp",
+          "url": "/us/Runeforged_Jingling_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 28
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Sectarian Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest05.webp",
+          "url": "/us/Runeforged_Sectarian_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 33
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Omen Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest06.webp",
+          "url": "/us/Runeforged_Omen_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 36
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Wayward Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest07.webp",
+          "url": "/us/Runeforged_Wayward_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 45
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Seer Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest08.webp",
+          "url": "/us/Runeforged_Seer_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 50
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Stoic Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest09.webp",
+          "url": "/us/Runeforged_Stoic_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 54
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Empyreal Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest10.webp",
+          "url": "/us/Runeforged_Empyreal_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 57
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Deified Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest11.webp",
+          "url": "/us/Runeforged_Deified_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 61
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Dekharan Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest04.webp",
+          "url": "/us/Runeforged_Dekharan_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 54
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Quartered Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest05.webp",
+          "url": "/us/Runeforged_Quartered_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 59
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Glowering Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest06.webp",
+          "url": "/us/Runeforged_Glowering_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 62
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Intricate Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest02.webp",
+          "url": "/us/Runeforged_Intricate_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 65
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Sekheman Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest04.webp",
+          "url": "/us/Runeforged_Sekheman_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 70
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Vaal Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest06.webp",
+          "url": "/us/Runeforged_Vaal_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 75
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runeforged Blacksteel Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest07.webp",
+          "url": "/us/Runeforged_Blacksteel_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 80
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runemastered Blazon Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest01.webp",
+          "url": "/us/Runemastered_Blazon_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 40
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runemastered Sigil Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest02.webp",
+          "url": "/us/Runemastered_Sigil_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 40
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runemastered Emblem Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest03.webp",
+          "url": "/us/Runemastered_Emblem_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 38
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runemastered Jingling Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest04.webp",
+          "url": "/us/Runemastered_Jingling_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 38
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runemastered Omen Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest06.webp",
+          "url": "/us/Runemastered_Omen_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 48
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
+        },
+        {
+          "name": "Runemastered Intricate Crest Shield",
+          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/shields/crest02.webp",
+          "url": "/us/Runemastered_Intricate_Crest_Shield",
+          "category": "Crest Shields Item /45",
+          "requirements": {
+            "level": 65
+          },
+          "grantedSkill": {
+            "name": "Raise Shield",
+            "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/bruteshieldblock.webp",
+            "url": "/us/Raise_Shield"
+          },
+          "modifiers": [],
+          "tabSource": "Crest Shields Item /45"
         }
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Shields",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Foci": {
       "name": "Foci",
@@ -43724,7 +45316,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Foci",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     }
   },
   "Armour": {
@@ -46801,7 +48393,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Gloves",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Boots": {
       "name": "Boots",
@@ -49460,7 +51052,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Boots",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Body_Armours": {
       "name": "Body Armours",
@@ -54679,7 +56271,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Body_Armours",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Helmets": {
       "name": "Helmets",
@@ -54843,7 +56435,7 @@
             "(240—340)% increased Armour and Energy Shield",
             "(15—25) Life Regeneration per second",
             "(15—25)% increased Mana Regeneration Rate",
-            "Alternating every 5 seconds:Take 40% less Damage from HitsTake 40% less Damage over time"
+            "Runic Influx"
           ],
           "tabSource": "Helmets Unique /57"
         },
@@ -55147,7 +56739,7 @@
             "level": 51
           },
           "modifiers": [
-            "(140—200)% increased Armour",
+            "(80—100)% increased Armour",
             "+(180—220) to maximum Life",
             "Attacks gain added Physical damage equal to (15—20)% of their Life Cost",
             "Enemies in your Presence have at least 10% of Life Reserved",
@@ -55452,7 +57044,7 @@
             "(40—60)% increased Evasion Rating",
             "+(100—150) to Accuracy Rating",
             "+(40—60) to maximum Mana",
-            "100% increased Culling Strike Threshold"
+            "You have Executioner"
           ],
           "tabSource": "Helmets Unique /57"
         },
@@ -58500,7 +60092,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Helmets",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     }
   },
   "Jewellery": {
@@ -61095,7 +62687,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Amulets",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Rings": {
       "name": "Rings",
@@ -63749,7 +65341,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Rings",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Belts": {
       "name": "Belts",
@@ -65505,7 +67097,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Belts",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     }
   },
   "Flasks": {
@@ -65541,8 +67133,7 @@
           },
           "modifiers": [
             "(100—150)% increased Charges per use",
-            "Regenerate (2.5—5)% of maximum Runic Ward per second during Effect",
-            "Gain Guard equal to Current Runic Ward for 10 seconds when Effect ends"
+            "Lose 50% of current Runic Ward when Effect ends to gain200% of that amount as Guard for 10 seconds"
           ],
           "tabSource": "Life Flasks Unique /3"
         },
@@ -66132,7 +67723,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Life_Flasks",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Mana_Flasks": {
       "name": "Mana Flasks",
@@ -66763,7 +68354,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Mana_Flasks",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Charms": {
       "name": "Charms",
@@ -67487,7 +69078,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Charms",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     }
   },
   "Currency": {
@@ -70480,7 +72071,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Stackable_Currency",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Distilled_Emotions": {
       "name": "Distilled Emotions",
@@ -71850,7 +73441,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Essence",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Splinter": {
       "name": "Splinter",
@@ -75417,7 +77008,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Jewels",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     }
   },
   "Other": {
@@ -75756,7 +77347,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Hideout",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Strongbox": {
       "name": "Strongbox",
@@ -77631,7 +79222,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Strongbox",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Expedition_Logbook": {
       "name": "Expedition Logbook",
@@ -77650,7 +79241,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Expedition_Logbook",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Hideout_Doodads": {
       "name": "Hideout Doodads",
@@ -82755,7 +84346,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Hideout_Doodads",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Relics": {
       "name": "Relics",
@@ -84107,7 +85698,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Relics",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Inscribed_Ultimatum": {
       "name": "Inscribed Ultimatum",
@@ -84522,7 +86113,7 @@
         }
       ],
       "source": "https://poe2db.tw/us/Inscribed_Ultimatum",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Socketable": {
       "name": "Socketable",
@@ -84899,7 +86490,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Tablet",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Omen": {
       "name": "Omen",
@@ -85406,7 +86997,7 @@
       ],
       "modifiers": [],
       "source": "https://poe2db.tw/us/Omen",
-      "scrapedAt": "2026-12-12T09:52:30.237Z"
+      "scrapedAt": "2026-12-12T13:18:03.176Z"
     },
     "Trial_Coins": {
       "name": "Trial Coins",

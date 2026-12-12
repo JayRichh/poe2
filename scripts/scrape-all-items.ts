@@ -72,7 +72,14 @@ const ITEM_GROUPS: ItemGroup[] = [
 
 /** Categories whose page only links item-class sub-pages; their items are joined under the category. */
 const SUB_PAGES: Record<string, string[]> = {
-  Shields: ["Tower_Shields", "Bucklers", "Parrying_Shields", "Armoured_Shields"],
+  Shields: [
+    "Tower_Shields",
+    "Bucklers",
+    "Targes",
+    "Crest_Shields",
+    "Parrying_Shields",
+    "Armoured_Shields",
+  ],
 };
 
 const countItems = (data: AllItemData) =>
@@ -105,7 +112,10 @@ runMain(async () => {
         const items = parseItemCards(doc);
         for (const sub of SUB_PAGES[category] ?? []) {
           const subUrl = `${POE2DB_BASE}/us/${sub}`;
-          items.push(...parseItemCards(toDocument(await politeFetch(subUrl), subUrl)));
+          const subItems = parseItemCards(toDocument(await politeFetch(subUrl), subUrl));
+          // A stub sub-page must not pass silently behind a count-only guard.
+          if (subItems.length === 0) console.warn(`${category}/${sub}: sub-page parsed 0 items`);
+          items.push(...subItems);
         }
         if (items.length > 0 && items.length >= (before?.items.length ?? 0)) {
           next = {
