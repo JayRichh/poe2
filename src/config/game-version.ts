@@ -21,7 +21,7 @@ export const DATA_VERSION = {
   currencyCalculator: "0.1.x",
   /**
    * items.json scraped 2026-12-12 from poe2db.tw (home page names Version 1.0.0). Kept from
-   * the 2025-01 scrape where poe2db now 404s or lists fewer items: Shields, Spirit_Gems,
+   * the 2025-01 scrape where poe2db now 404s or lists fewer items: Spirit_Gems,
    * Distilled_Emotions, Splinter, Catalyst, Waystones, Map_Fragments, Misc_Map_Items,
    * Socketable, Trial_Coins, Pinnacle_Keys.
    */

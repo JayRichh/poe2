@@ -11,7 +11,10 @@ const toUsPath = (href: string) =>
 
 /** Tabs that repeat other tabs or are not item lists (anointment passives, map recipes, tables). */
 const SKIPPED_TAB =
-  /\bRef\b|Gemcutting|Tier Level|Drop Level|Modifiers Calc|Passives|Recipes|Penalty|Levels|Content|EndGame Maps/;
+  /\bRef\b|Gemcutting|Tier Level|Drop Level|Modifiers Calc|Passives|Recipes|Penalty|Levels|Content|EndGame Maps|Skills\b/;
+
+/** Lower-case CDN paths: the form the old file and item-image-mapping.json keys use (the CDN serves both). */
+const lowerUrl = (src: string | null | undefined) => (src ?? "").toLowerCase();
 
 const tabName = (doc: Document, paneId: string) =>
   clean(doc.querySelector(`.nav-link[href="#${paneId}"]`)?.textContent);
@@ -33,14 +36,14 @@ function parseCard(card: Element, category: string): ItemBase | null {
 
   return {
     name,
-    icon: card.querySelector(".flex-shrink-0 img")?.getAttribute("src") ?? "",
+    icon: lowerUrl(card.querySelector(".flex-shrink-0 img")?.getAttribute("src")),
     url: toUsPath(href),
     category,
     requirements: level ? { level: parseInt(level, 10) } : undefined,
     grantedSkill: skillLink
       ? {
           name: clean(skillLink.textContent),
-          icon: body.querySelector(".implicitMod img")?.getAttribute("src") ?? "",
+          icon: lowerUrl(body.querySelector(".implicitMod img")?.getAttribute("src")),
           url: toUsPath(skillLink.getAttribute("href") ?? ""),
         }
       : undefined,

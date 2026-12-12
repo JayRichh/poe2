@@ -70,6 +70,11 @@ const ITEM_GROUPS: ItemGroup[] = [
   },
 ];
 
+/** Categories whose page only links item-class sub-pages; their items are joined under the category. */
+const SUB_PAGES: Record<string, string[]> = {
+  Shields: ["Tower_Shields", "Bucklers", "Parrying_Shields", "Armoured_Shields"],
+};
+
 const countItems = (data: AllItemData) =>
   Object.values(data).reduce(
     (n, cats) => n + Object.values(cats).reduce((m, c) => m + c.items.length, 0),
@@ -98,6 +103,10 @@ runMain(async () => {
       try {
         const doc = toDocument(await politeFetch(url), url);
         const items = parseItemCards(doc);
+        for (const sub of SUB_PAGES[category] ?? []) {
+          const subUrl = `${POE2DB_BASE}/us/${sub}`;
+          items.push(...parseItemCards(toDocument(await politeFetch(subUrl), subUrl)));
+        }
         if (items.length > 0 && items.length >= (before?.items.length ?? 0)) {
           next = {
             name: category.replace(/_/g, " "),

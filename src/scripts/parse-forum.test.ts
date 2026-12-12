@@ -1,6 +1,7 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { isPatchNoteTitle, parseForumThreads, parseStaffPost } from "./parse-forum";
 import { toDocument } from "./scrape-guard";
@@ -37,5 +38,17 @@ describe("forum parsers (fixtures saved 2026-12-12)", () => {
     expect(parseForumThreads(toDocument("<html><body></body></html>", "https://x.test/"))).toEqual(
       []
     );
+  });
+});
+
+describe("scrapePatchNotes guard", () => {
+  it("rejects when the forum list parses 0 rows and leaves patch-notes.json untouched", async () => {
+    const { scrapePatchNotes } = await import("../../scripts/patch-notes-service");
+    const guard = await import("./scrape-guard");
+    vi.spyOn(guard, "politeFetch").mockResolvedValue("<html><body>moved</body></html>");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "pn-guard-"));
+    fs.writeFileSync(path.join(dir, "patch-notes.json"), "[]");
+    await expect(scrapePatchNotes({ dataDir: dir })).rejects.toThrow(/0 thread rows/);
+    expect(fs.readFileSync(path.join(dir, "patch-notes.json"), "utf8")).toBe("[]");
   });
 });

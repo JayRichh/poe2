@@ -24,7 +24,9 @@ describe("poe2db parsers (fixtures saved 2026-12-12)", () => {
       requirements: { level: 1 },
       grantedSkill: { name: "Chaos Bolt", url: "/us/Chaos_Bolt" },
     });
-    expect(items[0].icon).toMatch(/^https:\/\/cdn\.poe2db\.tw\/.*TheWickedQuill\.webp$/);
+    expect(items[0].icon).toBe(
+      "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/wands/uniques/thewickedquill.webp"
+    );
     expect(items[0].modifiers).toContain("+(60—100) to maximum Mana");
     expect(items.every((i) => i.name && i.url && i.icon)).toBe(true);
   });
