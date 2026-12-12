@@ -3,15 +3,28 @@ export interface ImageData {
   alt: string;
 }
 
-export interface ContentSection {
+/** A small data table built from a section's existing text. */
+export interface ContentTable {
+  caption: string;
+  columns: string[];
+  rows: string[][];
+}
+
+export interface ContentBlockFields {
+  /** Render `content` as a numbered list of steps instead of paragraphs. */
+  steps?: boolean;
+  table?: ContentTable;
+}
+
+export interface ContentSection extends ContentBlockFields {
   title: string;
   content: string[];
   image?: ImageData;
-  subsections?: {
+  subsections?: ({
     title: string;
     content: string[];
     image?: ImageData;
-  }[];
+  } & ContentBlockFields)[];
 }
 
 export interface RelatedContent {

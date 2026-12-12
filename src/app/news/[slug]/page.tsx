@@ -126,6 +126,9 @@ export default async function NewsItemPage({ params }: PageProps) {
                     <img
                       src={news.imageUrl}
                       alt={news.title}
+                      width={768}
+                      height={256}
+                      decoding="async"
                       className="object-cover w-full h-full rounded-lg"
                     />
                   </div>

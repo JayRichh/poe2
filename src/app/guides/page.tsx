@@ -2,6 +2,8 @@ import { Book } from "lucide-react";
 
 import type { Metadata } from "next";
 
+import Link from "next/link";
+
 import { IconMap } from "~/components/mechanics/IconMap";
 
 import { GUIDES_DATA_VERSION, guidesWithMeta } from "~/lib/guides/data";
@@ -34,7 +36,7 @@ export default function GuidesPage() {
       {guidesWithMeta.map((guide) => {
         const Icon = IconMap[guide.icon] || Book;
         return (
-          <a
+          <Link
             key={guide.id}
             href={`/guides/${guide.id}`}
             className="group flex flex-col p-6 rounded-xl border border-border/50 hover:border-primary/50 transition-colors bg-background/50 hover:bg-background/80"
@@ -53,7 +55,7 @@ export default function GuidesPage() {
                 {guide.sections.length} section{guide.sections.length !== 1 ? "s" : ""}
               </p>
             )}
-          </a>
+          </Link>
         );
       })}
       </div>

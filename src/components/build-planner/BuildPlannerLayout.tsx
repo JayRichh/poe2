@@ -73,6 +73,8 @@ export function BuildPlannerLayout({
                   variant="ghost"
                   size="icon"
                   onClick={sidebarDimensions.toggleCollapse}
+                  aria-label={sidebarDimensions.isCollapsed ? "Expand navigation" : "Collapse navigation"}
+                  aria-expanded={!sidebarDimensions.isCollapsed}
                   className={`p-1.5 hover:bg-muted/50 rounded-lg transition-colors ${sidebarDimensions.isCollapsed ? "w-full flex justify-center" : ""}`}
                 >
                   {sidebarDimensions.isCollapsed ? (

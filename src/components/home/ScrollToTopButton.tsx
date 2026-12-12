@@ -45,7 +45,9 @@ export function ScrollToTopButton() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-10 right-10 z-[200]"
+            // Phones: sit above the AdSense anchor ad (up to ~100px) and the home indicator,
+            // and away from the bottom-right thumb zone. Mounted once, in the client layout (PD.4).
+            className="fixed bottom-[calc(7.5rem+env(safe-area-inset-bottom))] right-3 z-[200] sm:bottom-10 sm:right-10"
           >
             <Button
               onClick={scrollToTop}
@@ -53,7 +55,7 @@ export function ScrollToTopButton() {
               size="sm"
               className="flex items-center gap-2 bg-background/50 hover:bg-background/80 border-border/50 hover:border-accent/50 shadow-lg backdrop-blur-sm transition-all"
             >
-              <ArrowUp className="w-4 h-4" />
+              <ArrowUp className="w-4 h-4" aria-hidden="true" />
               Top
             </Button>
           </motion.div>

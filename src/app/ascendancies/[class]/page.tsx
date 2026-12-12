@@ -11,7 +11,7 @@ import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 
 import {
-  POE2_DATA_VERSION,
+  descriptionVersion,
   type AscendancyClass,
   ascendancies,
   ascendanciesWithMeta,
@@ -97,7 +97,7 @@ export default async function AscendancyPage({ params }: PageProps) {
                 {ascendancy.title}
               </Text>
               <span className="px-2 py-1 text-xs rounded-md bg-primary/10 text-primary/90">
-                Data: {POE2_DATA_VERSION}
+                Data: {descriptionVersion(ascendancy)}
               </span>
             </div>
             <Text className="text-sm text-foreground/70 mb-2">

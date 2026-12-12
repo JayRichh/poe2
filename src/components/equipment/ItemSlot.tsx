@@ -40,12 +40,12 @@ export function ItemSlot({ label, item, selected, onSelect, style }: ItemSlotPro
           <span className={cn("line-clamp-2 text-xs font-medium leading-tight", r!.text)}>
             {item.name || "Unnamed"}
           </span>
-          <span className="text-[10px] uppercase tracking-wide text-foreground/40">{label}</span>
+          <span className="text-xs uppercase tracking-wide text-foreground/40">{label}</span>
         </>
       ) : (
         <>
           <Plus className="h-4 w-4 text-foreground/30 transition-colors group-hover:text-primary/70" />
-          <span className="text-[10px] uppercase tracking-wide text-foreground/40">{label}</span>
+          <span className="text-xs uppercase tracking-wide text-foreground/40">{label}</span>
         </>
       )}
     </button>

@@ -1,0 +1,83 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+import { mergeSkills, parseItemCards, parseModifiers, parseSkillGems } from "./parse-poe2db";
+import { toDocument } from "./scrape-guard";
+
+const fixture = (name: string, url: string) =>
+  toDocument(fs.readFileSync(path.join(__dirname, "__fixtures__", name), "utf8"), url);
+
+describe("poe2db parsers (fixtures saved 2026-12-12)", () => {
+  const wands = fixture("poe2db-wands.html", "https://poe2db.tw/us/Wands");
+  const gemsPage = fixture("poe2db-skill-gems.html", "https://poe2db.tw/us/Skill_Gems");
+
+  it("reads unique and base wands, skipping Ref and modifier tabs", () => {
+    const items = parseItemCards(wands);
+    expect(new Set(items.map((i) => i.tabSource))).toEqual(
+      new Set(["Wands Unique /11", "Wands Item /19"])
+    );
+    expect(items.filter((i) => i.tabSource === "Wands Unique /11")).toHaveLength(11);
+    expect(items[0]).toMatchObject({
+      name: "The Wicked Quill",
+      url: "/us/The_Wicked_Quill",
+      requirements: { level: 1 },
+      grantedSkill: { name: "Chaos Bolt", url: "/us/Chaos_Bolt" },
+    });
+    expect(items[0].icon).toBe(
+      "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/wands/uniques/thewickedquill.webp"
+    );
+    expect(items[0].modifiers).toContain("+(60—100) to maximum Mana");
+    expect(items.every((i) => i.name && i.url && i.icon)).toBe(true);
+  });
+
+  it("groups Modifiers Calc data into prefix and suffix families", () => {
+    const mods = parseModifiers(wands);
+    expect(mods.length).toBeGreaterThan(10);
+    const mana = mods.find((m) => m.family === "IncreasedMana");
+    expect(mana).toMatchObject({ type: "prefix", tags: ["mana"] });
+    expect(mana?.tiers[0]).toEqual({
+      name: "Beryl",
+      level: 1,
+      stats: ["+(10—14) to maximum Mana"],
+    });
+  });
+
+  it("reads skill gems with tags, tier, description, icon and source", () => {
+    const gems = parseSkillGems(gemsPage);
+    expect(gems.length).toBeGreaterThan(400);
+    expect(new Set(gems.map((g) => g.name)).size).toBe(gems.length);
+    expect(gems.some((g) => g.name.startsWith("[DNT]"))).toBe(false);
+    expect(gems[0]).toMatchObject({
+      name: "Leap Slam",
+      tier: 7,
+      tags: ["Attack", "Melee", "Slam", "AoE", "Travel", "Payoff"],
+      source: "https://poe2db.tw/us/Leap_Slam",
+    });
+    expect(gems[0].description).toMatch(/^Jump into the air/);
+    expect(gems[0].iconUrl).toMatch(/^https:\/\/cdn\.poe2db\.tw\//);
+  });
+
+  it("merges skills by name and keeps the old local icon", () => {
+    const merged = mergeSkills({ Meditate: { name: "Meditate", icon: "Meditate.png" } }, [
+      { name: "Meditate", description: "d", tags: [], source: "s", iconUrl: "u" },
+      { name: "Spark", description: "e", tags: [], source: "t" },
+    ]);
+    expect(merged.Meditate).toMatchObject({ icon: "Meditate.png", iconUrl: "u", description: "d" });
+    expect(Object.keys(merged)).toEqual(["Meditate", "Spark"]);
+  });
+
+  it("parses 0 rows from an empty page", () => {
+    const empty = toDocument("<html><body></body></html>", "https://poe2db.tw/us/X");
+    expect(parseItemCards(empty)).toEqual([]);
+    expect(parseModifiers(empty)).toEqual([]);
+    expect(parseSkillGems(empty)).toEqual([]);
+  });
+});
+
+describe("poe2db data version (fixture saved 2026-12-12)", () => {
+  it("home page names the 1.0.0 league", () => {
+    const html = fs.readFileSync(path.join(__dirname, "__fixtures__", "poe2db-home.html"), "utf8");
+    expect(html).toContain('<a href="/us/Version_1.0.0">Version 1.0.0');
+  });
+});

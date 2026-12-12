@@ -2,23 +2,17 @@
 
 import { Search } from "lucide-react";
 
-import { useCallback, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+
+import Link from "next/link";
 
 import { BuildPlannerLayout } from "~/components/build-planner/BuildPlannerLayout";
 import { Button } from "~/components/ui/Button";
 import { Input } from "~/components/ui/Input";
 import { Text } from "~/components/ui/Text";
 
+import { filterSkills, parseSkills, type SkillEntry, skillTypeCounts } from "~/lib/build-planner/skills";
 import { useBuildSection } from "~/lib/build-planner/useBuildSection";
-
-const SKILL_GROUPS = [
-  { name: "Attack Skills", count: 0 },
-  { name: "Spell Skills", count: 0 },
-  { name: "Aura Skills", count: 0 },
-  { name: "Movement Skills", count: 0 },
-  { name: "Support Gems", count: 0 },
-  { name: "Spirit Gems", count: 0 },
-] as const;
 
 const GEM_SLOTS = [
   { name: "Weapon", slots: 3 },
@@ -28,13 +22,14 @@ const GEM_SLOTS = [
   { name: "Boots", slots: 4 },
 ] as const;
 
-type SkillGroup = (typeof SKILL_GROUPS)[number]["name"];
 type GemSlot = { itemId: string | null; name: string | null };
 
 export default function SkillsPage() {
-  const [selectedGroup, setSelectedGroup] = useState<SkillGroup | null>(null);
+  // Categories, counts and search come from public/data/skills.json, nothing hardcoded (PD.34).
+  const [skills, setSkills] = useState<SkillEntry[] | null>(null);
+  const [selectedType, setSelectedType] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
   const [selectedSocket, setSelectedSocket] = useState<{ item: string; slot: number } | null>(null);
-  const [isSearching, setIsSearching] = useState(false);
   const [gemSlots, setGemSlots] = useState<Record<string, GemSlot[]>>(() =>
     GEM_SLOTS.reduce(
       (acc, item) => ({
@@ -45,12 +40,31 @@ export default function SkillsPage() {
     )
   );
 
-  const handleSearch = useCallback(
-    debounce((value: string) => {
-      setIsSearching(false);
-    }, 300),
-    []
-  );
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/data/skills.json")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((raw) => !cancelled && setSkills(parseSkills(raw)))
+      .catch(() => !cancelled && setSkills([]));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const typeCounts = useMemo(() => skillTypeCounts(skills ?? []), [skills]);
+  const results = useMemo(() => filterSkills(skills ?? [], selectedType, query), [skills, selectedType, query]);
+  const selectedName = selectedSocket ? gemSlots[selectedSocket.item]?.[selectedSocket.slot]?.name : null;
+  const selectedSkill = skills?.find((skill) => skill.name === selectedName) ?? null;
+
+  const assignSkill = (skill: SkillEntry | null) => {
+    if (!selectedSocket) return;
+    setGemSlots((current) => ({
+      ...current,
+      [selectedSocket.item]: (current[selectedSocket.item] ?? []).map((slot, i) =>
+        i === selectedSocket.slot ? { itemId: skill?.name ?? null, name: skill?.name ?? null } : slot
+      ),
+    }));
+  };
 
   // Hydrate by overlaying stored sockets onto the default skeleton, so a build
   // shared from another version (or one missing a slot GEM_SLOTS later added)
@@ -75,22 +89,23 @@ export default function SkillsPage() {
       description="Configure your character's skills and gem setup"
       actions={
         <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => (window.location.href = "/build-planner/import-export")}
+          <Link
+            href="/build-planner/import-export"
+            className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm font-medium transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             Import / Export
-          </Button>
+          </Link>
           <Button variant="primary" size="sm" onClick={handleSave}>
             {saved ? "Saved!" : "Save"}
           </Button>
         </div>
       }
-      sidebar={
-        <div className="p-4 space-y-4">
+    >
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+        {/* Gem Slots */}
+        <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <Text className="font-medium">Skills</Text>
+            <Text className="font-medium">Sockets</Text>
             <Button
               variant="ghost"
               size="sm"
@@ -110,68 +125,6 @@ export default function SkillsPage() {
               Clear All
             </Button>
           </div>
-
-          {/* Skill Categories */}
-          <div className="space-y-2">
-            {SKILL_GROUPS.map((group) => (
-              <button
-                key={group.name}
-                onClick={() => setSelectedGroup(group.name)}
-                className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center justify-between transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50 ${
-                  selectedGroup === group.name
-                    ? "bg-primary/10 text-primary hover:bg-primary/20"
-                    : "hover:bg-muted/50"
-                }`}
-                role="tab"
-                aria-selected={selectedGroup === group.name}
-                tabIndex={0}
-              >
-                <span>{group.name}</span>
-                <span
-                  className={`${
-                    selectedGroup === group.name ? "text-primary" : "text-foreground/40"
-                  }`}
-                >
-                  {group.count}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          <div className="border-t border-border/50 my-4" />
-
-          {/* Search */}
-          <div className="relative">
-            <Input
-              placeholder="Search skills..."
-              className="pl-10"
-              onChange={(e) => {
-                setIsSearching(true);
-                handleSearch(e.target.value);
-              }}
-              aria-label="Search skills"
-            />
-            <Search
-              className={`absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 transition-colors ${
-                isSearching ? "text-primary" : "text-foreground/40"
-              }`}
-            />
-          </div>
-
-          {/* Skill List */}
-          <div className="space-y-2">
-            <Text className="text-sm text-foreground/60">
-              {selectedGroup
-                ? "No skills found in this category"
-                : "Select a category to view available skills"}
-            </Text>
-          </div>
-        </div>
-      }
-    >
-      <div className="grid grid-cols-2 gap-8">
-        {/* Gem Slots */}
-        <div className="space-y-6">
           {GEM_SLOTS.map((item) => (
             <div key={item.name} className="p-4 rounded-lg border border-border/50 space-y-4">
               <Text className="font-medium">{item.name}</Text>
@@ -187,9 +140,8 @@ export default function SkillsPage() {
                           ? "border-solid border-primary/50 hover:bg-primary/5"
                           : "border-dashed border-border/50 hover:border-primary/50"
                     }`}
-                    role="button"
-                    aria-label={socket.itemId ? `Socket with ${socket.name}` : "Empty socket"}
-                    tabIndex={0}
+                    aria-label={`${item.name} socket ${i + 1}: ${socket.name ?? "empty"}`}
+                    aria-pressed={selectedSocket?.item === item.name && selectedSocket?.slot === i}
                   >
                     <Text
                       className={`text-sm ${
@@ -205,53 +157,89 @@ export default function SkillsPage() {
           ))}
         </div>
 
-        {/* Skill Configuration */}
+        {/* Skill browser: works from the skill data that exists */}
         <div className="space-y-6">
           <div
             className={`p-4 rounded-lg border transition-colors ${
               selectedSocket ? "border-primary/50 bg-primary/5" : "border-border/50"
             }`}
           >
-            <Text className="font-medium">Selected Skill</Text>
-            <Text className="text-sm text-foreground/60 mt-2">
+            <Text className="font-medium">Selected Socket</Text>
+            <Text className="text-sm text-foreground/70 mt-2">
               {selectedSocket
-                ? `Configuring ${selectedSocket.item} socket ${selectedSocket.slot + 1}`
-                : "Select a skill gem to view its details and configuration"}
+                ? `${selectedSocket.item} socket ${selectedSocket.slot + 1}: pick a skill below to place it here.`
+                : "Select a socket, then pick a skill below."}
             </Text>
+            {selectedSkill && (
+              <div className="mt-3 space-y-2">
+                <Text className="font-semibold">
+                  {selectedSkill.name} <span className="text-sm font-normal text-foreground/70">· {selectedSkill.type}</span>
+                </Text>
+                <ul className="list-disc space-y-1 pl-5 text-sm text-foreground/80">
+                  {selectedSkill.stats.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+                <Button variant="ghost" size="sm" onClick={() => assignSkill(null)}>
+                  Remove from socket
+                </Button>
+              </div>
+            )}
           </div>
 
           <div className="p-4 rounded-lg border border-border/50 space-y-4">
-            <Text className="font-medium">Skill Stats</Text>
-            <div className="space-y-2">
-              {["Cast Time", "Mana Cost", "Critical Strike Chance", "Effectiveness"].map((stat) => (
-                <div key={stat} className="flex items-center justify-between">
-                  <Text className="text-sm text-foreground/60">{stat}</Text>
-                  <Text className="text-sm">-</Text>
-                </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Skill type">
+              {[{ type: null as string | null, count: skills?.length ?? 0 }, ...typeCounts].map(({ type, count }) => (
+                <button
+                  key={type ?? "all"}
+                  type="button"
+                  onClick={() => setSelectedType(type)}
+                  aria-pressed={selectedType === type}
+                  className={`min-h-9 rounded-lg px-3 py-1.5 text-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
+                    selectedType === type ? "bg-primary/10 text-primary" : "hover:bg-muted/50"
+                  }`}
+                >
+                  {type ?? "All"} <span className="tabular-nums text-foreground/60">{count}</span>
+                </button>
               ))}
             </div>
-          </div>
 
-          <div className="p-4 rounded-lg border border-border/50 space-y-4">
-            <Text className="font-medium">Requirements</Text>
-            <div className="space-y-2">
-              {["Level", "Strength", "Dexterity", "Intelligence"].map((req) => (
-                <div key={req} className="flex items-center justify-between">
-                  <Text className="text-sm text-foreground/60">{req}</Text>
-                  <Text className="text-sm">-</Text>
-                </div>
-              ))}
+            <div className="relative">
+              <Input
+                type="search"
+                placeholder="Search skills..."
+                className="pl-10"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search skills"
+              />
+              <Search
+                className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-foreground/40"
+                aria-hidden="true"
+              />
             </div>
-          </div>
 
-          <div className="p-4 rounded-lg border border-border/50 space-y-4">
-            <div className="flex items-center justify-between">
-              <Text className="font-medium">Support Gems</Text>
-              <Button variant="ghost" size="sm" disabled={!selectedSocket}>
-                Add Support
-              </Button>
-            </div>
-            <Text className="text-sm text-foreground/60">No support gems linked to this skill</Text>
+            {skills === null ? (
+              <Text className="text-sm text-foreground/70">Loading skills…</Text>
+            ) : results.length === 0 ? (
+              <Text className="text-sm text-foreground/70">No skills match.</Text>
+            ) : (
+              <ul className="space-y-2" aria-live="polite">
+                {results.map((skill) => (
+                  <li key={skill.name}>
+                    <button
+                      type="button"
+                      onClick={() => assignSkill(skill)}
+                      disabled={!selectedSocket}
+                      className="flex w-full min-h-11 items-center justify-between gap-3 rounded-lg border border-border/50 px-3 py-2 text-left text-sm transition-colors hover:border-primary/50 disabled:cursor-default disabled:hover:border-border/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                    >
+                      <span className="font-medium">{skill.name}</span>
+                      <span className="text-foreground/60">{skill.type}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </div>
@@ -259,14 +247,3 @@ export default function SkillsPage() {
   );
 }
 
-function debounce<T extends (...args: any[]) => void>(
-  func: T,
-  wait: number
-): (...args: Parameters<T>) => void {
-  let timeout: NodeJS.Timeout;
-
-  return (...args: Parameters<T>) => {
-    clearTimeout(timeout);
-    timeout = setTimeout(() => func(...args), wait);
-  };
-}

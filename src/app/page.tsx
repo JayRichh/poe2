@@ -4,47 +4,55 @@ import Link from "next/link";
 import { Container } from "~/components/ui/Container";
 
 import { HeroSectionWrapper } from "~/components/home/HeroSectionWrapper";
-import { ScrollToTopButton } from "~/components/home/ScrollToTopButton";
 
 import { NewsService } from "~/services/news-service";
+
+import { isOneLineHotfix } from "~/utils/sitemap";
 
 // Heavy / animation-laden sections are lazy client islands so framer-motion and
 // @nivo stay out of the initial home bundle. The page shell itself is a server
 // component; only the interactive bits hydrate.
-const sectionFallback = <div className="w-full h-[320px] animate-pulse rounded-xl bg-card/40" />;
+// Each placeholder matches its section's rendered height (measured on a production build at
+// 375, 768 and 1280px wide) so the page does not jump when a chunk arrives (PD.22).
+const fallback = (heights: string) =>
+  function SectionFallback() {
+    return <div className={`w-full animate-pulse rounded-xl bg-card/40 ${heights}`} />;
+  };
 
 const UpdateTimeline = dynamic(
   () => import("~/components/home/UpdateTimeline").then((m) => m.UpdateTimeline),
-  { loading: () => sectionFallback }
+  { loading: fallback("h-[2300px] md:h-[1900px]") }
 );
 const ItemsSection = dynamic(
   () => import("~/components/home/ItemsSection").then((m) => m.ItemsSection),
-  { loading: () => sectionFallback }
+  { loading: fallback("h-[570px] md:h-[520px] lg:h-[540px]") }
 );
 const BuildsPreviewSection = dynamic(
   () => import("~/components/home/BuildsPreviewSection").then((m) => m.BuildsPreviewSection),
-  { loading: () => sectionFallback }
+  { loading: fallback("h-[740px] md:h-[755px] lg:h-[785px]") }
 );
 const PatchNotesSection = dynamic(
   () => import("~/components/home/PatchNotesSection").then((m) => m.PatchNotesSection),
-  { loading: () => sectionFallback }
+  { loading: fallback("h-[990px]") }
 );
 const CalculatorsSection = dynamic(
   () => import("~/components/home/CalculatorsSection").then((m) => m.CalculatorsSection),
-  { loading: () => sectionFallback }
+  { loading: fallback("h-[1940px] md:h-[1715px] lg:h-[900px]") }
 );
 const GameSystemsSection = dynamic(
   () => import("~/components/home/GameSystemsSection").then((m) => m.GameSystemsSection),
-  { loading: () => sectionFallback }
+  { loading: fallback("h-[1940px] md:h-[1890px] lg:h-[1200px]") }
 );
 const SkillTreeSection = dynamic(
   () => import("~/components/home/SkillTreeSection").then((m) => m.SkillTreeSection),
-  { loading: () => sectionFallback }
+  { loading: fallback("h-[1340px] md:h-[1415px] lg:h-[810px]") }
 );
 
 export default async function HomePage() {
-  // Server-rendered so crawlers always see a link to the newest patch note.
-  const [latestPatch] = (await NewsService.getPatchNotes({ itemsPerPage: 1 })).items;
+  // Server-rendered so crawlers always see a link to the newest patch note the sitemap keeps:
+  // one-line hotfixes are skipped (issue #41, option B).
+  const recentPatches = (await NewsService.getPatchNotes({ itemsPerPage: 20 })).items;
+  const latestPatch = recentPatches.find((note) => !isOneLineHotfix(note)) ?? recentPatches[0];
 
   return (
     <div className="flex flex-col items-center w-full relative min-h-screen">
@@ -64,8 +72,6 @@ export default async function HomePage() {
           )}
         </Container>
       </section>
-
-      <ScrollToTopButton />
 
       {/* Signature pivot: the update timeline leads the showcase. */}
       <UpdateTimeline />

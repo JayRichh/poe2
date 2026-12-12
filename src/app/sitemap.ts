@@ -6,6 +6,7 @@ import { ascendanciesWithMeta } from "~/lib/ascendancies/data";
 import { guides } from "~/lib/guides/data";
 import { mechanics } from "~/lib/mechanics/data";
 import { NewsService } from "~/services/news-service";
+import { isOneLineHotfix } from "~/utils/sitemap";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -52,14 +53,6 @@ function latestDate(posts: Array<{ date?: string }>): Date | undefined {
   return times.length > 0 ? new Date(Math.max(...times)) : undefined;
 }
 
-/**
- * One-line hotfix notes (a single bullet) are too thin to index on their own.
- * They stay reachable from the patch-notes index, just not listed here.
- */
-function isOneLineHotfix(post: { type?: string; title?: string; content?: string }): boolean {
-  if (post.type !== "patch-note" || !/hotfix/i.test(post.title ?? "")) return false;
-  return (post.content?.match(/<li[\s>]/gi) ?? []).length <= 1;
-}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE.url;

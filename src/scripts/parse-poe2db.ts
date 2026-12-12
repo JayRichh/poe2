@@ -1,0 +1,203 @@
+/** Parsers for poe2db.tw pages (server-rendered HTML; in-game text). */
+import type { ItemBase, ItemModifier, ModifierTier } from "~/types/itemTypes";
+
+export const POE2DB_BASE = "https://poe2db.tw";
+
+const clean = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
+
+/** poe2db links are relative ("The_Wicked_Quill") or "/us/X"; keep the old "/us/X" form. */
+const toUsPath = (href: string) =>
+  href.startsWith("/us/") || /^https?:/.test(href) ? href : `/us/${href.replace(/^\//, "")}`;
+
+/** Tabs that repeat other tabs or are not item lists (anointment passives, map recipes, tables). */
+const SKIPPED_TAB =
+  /\bRef\b|Gemcutting|Tier Level|Drop Level|Modifiers Calc|Passives|Recipes|Penalty|Levels|Content|EndGame Maps|Skills\b/;
+
+/** Lower-case CDN paths: the form the old file and item-image-mapping.json keys use (the CDN serves both). */
+const lowerUrl = (src: string | null | undefined) => (src ?? "").toLowerCase();
+
+const tabName = (doc: Document, paneId: string) =>
+  clean(doc.querySelector(`.nav-link[href="#${paneId}"]`)?.textContent);
+
+function parseCard(card: Element, category: string): ItemBase | null {
+  const body = card.querySelector(".flex-grow-1");
+  const link = body?.querySelector("a[href]");
+  const href = link?.getAttribute("href");
+  if (!body || !link || !href) return null;
+  const name = clean(link.querySelector(".uniqueName")?.textContent ?? link.textContent);
+  if (!name) return null;
+
+  const level = clean(body.querySelector(".requirements")?.textContent).match(/Level (\d+)/)?.[1];
+  const skillLink = body.querySelector(".implicitMod a[href]");
+  const modifiers = Array.from(body.querySelectorAll(".explicitMod"))
+    .map((m) => clean(m.textContent))
+    .filter(Boolean);
+  const description = clean(body.querySelector(".description")?.textContent) || undefined;
+
+  return {
+    name,
+    icon: lowerUrl(card.querySelector(".flex-shrink-0 img")?.getAttribute("src")),
+    url: toUsPath(href),
+    category,
+    requirements: level ? { level: parseInt(level, 10) } : undefined,
+    grantedSkill: skillLink
+      ? {
+          name: clean(skillLink.textContent),
+          icon: lowerUrl(body.querySelector(".implicitMod img")?.getAttribute("src")),
+          url: toUsPath(skillLink.getAttribute("href") ?? ""),
+        }
+      : undefined,
+    modifiers,
+    description,
+    tabSource: category,
+  };
+}
+
+/** Item cards from every item tab of a category page, de-duplicated across tabs. */
+export function parseItemCards(doc: Document): ItemBase[] {
+  const items: ItemBase[] = [];
+  const seen = new Set<string>();
+  const panes = Array.from(doc.querySelectorAll(".tab-content > .tab-pane[id]")).map(
+    (pane) => [pane, tabName(doc, pane.id)] as const
+  );
+  for (const [pane, name] of panes) {
+    if (!name || SKIPPED_TAB.test(name)) continue;
+    for (const card of Array.from(pane.querySelectorAll(".d-flex.border-top.rounded"))) {
+      const item = parseCard(card, name);
+      if (!item) continue;
+      const key = `${item.name}|${item.url}|${item.grantedSkill?.name ?? ""}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      items.push(item);
+    }
+  }
+  return items;
+}
+
+interface RawMod {
+  Name: string;
+  Level: string;
+  ModGenerationTypeID: string;
+  ModFamilyList?: string[];
+  str: string;
+  mod_no?: string[];
+}
+
+/** The JSON object passed to `new ModsView(...)` in an inline script, if present. */
+function readModsView(doc: Document): { normal?: RawMod[] } | null {
+  const marker = "new ModsView(";
+  const script = Array.from(doc.querySelectorAll("script")).find((s) =>
+    s.textContent?.includes(marker)
+  )?.textContent;
+  if (!script) return null;
+  const start = script.indexOf(marker) + marker.length;
+  // Walk to the matching brace, skipping string contents.
+  let depth = 0;
+  let inString = false;
+  for (let i = start; i < script.length; i++) {
+    const c = script[i];
+    if (inString) {
+      if (c === "\\") i++;
+      else if (c === '"') inString = false;
+    } else if (c === '"') inString = true;
+    else if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) return JSON.parse(script.slice(start, i + 1));
+  }
+  return null;
+}
+
+/** Prefix and suffix families from the Modifiers Calc data (ModGenerationTypeID 1 and 2). */
+export function parseModifiers(doc: Document): ItemModifier[] {
+  const raw = readModsView(doc)?.normal ?? [];
+  const toText = (html: string) => {
+    const el = doc.createElement("div");
+    el.innerHTML = html.replace(/<br\s*\/?>/gi, "\n");
+    return (el.textContent ?? "").split("\n").map(clean).filter(Boolean);
+  };
+  const families = new Map<string, ItemModifier>();
+  for (const mod of raw) {
+    const type =
+      mod.ModGenerationTypeID === "1"
+        ? "prefix"
+        : mod.ModGenerationTypeID === "2"
+          ? "suffix"
+          : null;
+    if (!type) continue;
+    const family = (mod.ModFamilyList ?? []).join(", ") || mod.Name;
+    const key = `${type}|${family}`;
+    let entry = families.get(key);
+    if (!entry) {
+      const tags = (mod.mod_no ?? []).flatMap((b) => b.match(/data-tag="([^"]+)"/)?.[1] ?? []);
+      entry = { family, type, tags, tiers: [] };
+      families.set(key, entry);
+    }
+    const tier: ModifierTier = {
+      name: mod.Name,
+      level: parseInt(mod.Level, 10),
+      stats: toText(mod.str),
+    };
+    entry.tiers.push(tier);
+  }
+  const out = Array.from(families.values());
+  out.forEach((f) => f.tiers.sort((a, b) => a.level - b.level));
+  return out;
+}
+
+export interface SkillGem {
+  name: string;
+  description: string;
+  tags: string[];
+  tier?: number;
+  iconUrl?: string;
+  source: string;
+}
+
+/** skills.json: keyed by skill name; read by the skill tree as {name, description, icon?}. */
+export type SkillsFile = Record<string, Record<string, unknown> & { name: string }>;
+
+/**
+ * Union by name with the old file; scraped fields win on a shared name. `icon` (a local
+ * /skills/ file name) is left alone: the CDN image goes in `iconUrl`.
+ */
+export function mergeSkills(old: SkillsFile, gems: SkillGem[]): SkillsFile {
+  const out: SkillsFile = { ...old };
+  for (const gem of gems) out[gem.name] = { ...old[gem.name], ...gem };
+  return out;
+}
+
+/** Gems of the "Skill Gems Summary" tab (cards with tags, tier, description and icon). */
+export function parseSkillGems(doc: Document): SkillGem[] {
+  const pane = doc.querySelector("#SkillGemsSummary");
+  if (!pane) return [];
+  const gems: SkillGem[] = [];
+  const seen = new Set<string>();
+  for (const card of Array.from(pane.querySelectorAll(".d-flex.border-top.rounded"))) {
+    const body = card.querySelector(".flex-grow-1");
+    const link = body?.querySelector("a[href]");
+    const name = clean(link?.textContent);
+    // First card per name wins (later repeats are variants without a tier);
+    // "[DNT]" marks untranslated placeholder data.
+    if (!body || !link || !name || seen.has(name) || name.startsWith("[DNT]")) continue;
+    seen.add(name);
+    const tagsEl = body.querySelector(".default");
+    const tags = tagsEl ? clean(tagsEl.textContent).split(",").map(clean).filter(Boolean) : [];
+    let tier: number | undefined;
+    const descParts: string[] = [];
+    // Description is the text after the name, tag and "Tier: N" lines.
+    for (const node of Array.from(body.childNodes)) {
+      if (node === link.parentElement || node === tagsEl) continue;
+      const m = clean(node.textContent).match(/^Tier: (\d+)$/);
+      if (m) tier = parseInt(m[1], 10);
+      else descParts.push(node.nodeName === "BR" ? " " : (node.textContent ?? ""));
+    }
+    gems.push({
+      name,
+      description: clean(descParts.join("")),
+      tags,
+      tier,
+      iconUrl: card.querySelector(".flex-shrink-0 img")?.getAttribute("src") ?? undefined,
+      source: `${POE2DB_BASE}${toUsPath(link.getAttribute("href") ?? "")}`,
+    });
+  }
+  return gems;
+}

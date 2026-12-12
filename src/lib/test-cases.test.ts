@@ -16,3 +16,17 @@ describe("TEST_CASES — bow damage only on bows (PB.6)", () => {
     });
   }
 });
+
+describe("TEST_CASES — 1.0 values (issue #51)", () => {
+  for (const [name, config] of Object.entries(TEST_CASES)) {
+    it(`${name}: crit multiplier starts at the 1.0 default of 200%`, () => {
+      expect(config.settings.critDamage).toBeGreaterThanOrEqual(200);
+    });
+    it(`${name}: carries no keys the engine ignores and no invented support-gem effect`, () => {
+      for (const dead of ["supportGems", "damageMultiplier", "electrocution", "electrocutionDuration"]) {
+        expect(config.settings).not.toHaveProperty(dead);
+      }
+      expect(normalizeSettings(config.settings).moreDamage).toBe(0);
+    });
+  }
+});

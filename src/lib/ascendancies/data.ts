@@ -6,9 +6,24 @@
 // (Duelist, Shadow and their ascendancies) use only notable names and class
 // attributes from the export, plus forum thread 4022027 for the Infiltrator.
 
-import { DATA_VERSION } from "~/config/game-version";
+import { DATA_VERSION, GAME_VERSION } from "~/config/game-version";
 
 export const POE2_DATA_VERSION = DATA_VERSION.ascendancies;
+
+/**
+ * Game version an ascendancy's text was checked against (issue #49): the 1.0 additions
+ * were written from the 1.0 export; the older descriptions date from 0.5.x.
+ */
+export function descriptionVersion(ascendancy: Pick<Ascendancy, "introduced">): string {
+  return ascendancy.introduced === GAME_VERSION ? GAME_VERSION : DATA_VERSION.ascendancyDescriptions;
+}
+
+/** Key features and mechanics that name a damage type, for the card's damage line (PD.16). */
+export function damageFocus(ascendancy: Pick<Ascendancy, "keyFeatures" | "mechanics">): string[] {
+  return [...new Set([...ascendancy.keyFeatures, ...ascendancy.mechanics])].filter((entry) =>
+    /\b(physical|fire|cold|lightning|chaos|elemental)\b/i.test(entry)
+  );
+}
 
 export type BaseClassId =
   | "warrior"

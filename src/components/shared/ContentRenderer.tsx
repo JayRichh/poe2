@@ -8,7 +8,74 @@ import Link from "next/link";
 
 import { Text } from "~/components/ui/Text";
 
-import type { ContentSection, RelatedContent } from "~/lib/shared/types";
+import { generateSlug } from "~/utils/slug";
+
+import type { ContentBlockFields, ContentSection, RelatedContent } from "~/lib/shared/types";
+
+/** Paragraphs, or numbered steps when the block asks for them; then its table, if any (PD.15). */
+function ContentBlock({ content, steps, table }: { content: string[] } & ContentBlockFields) {
+  return (
+    <>
+      {steps ? (
+        <ol className="list-decimal space-y-2 pl-6 marker:font-semibold marker:text-primary">
+          {content.map((text, i) => (
+            <li key={i} className="leading-relaxed pl-1">
+              {text}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        content.map((text, i) => (
+          <motion.p
+            key={i}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1 }}
+            className="leading-relaxed"
+          >
+            {text}
+          </motion.p>
+        ))
+      )}
+      {table && (
+        <div className="not-prose mt-6 overflow-x-auto rounded-lg border border-border/50">
+          <table className="w-full min-w-[32rem] text-left text-sm">
+            <caption className="px-4 py-2 text-left text-sm font-semibold text-foreground">
+              {table.caption}
+            </caption>
+            <thead className="bg-primary/5 text-foreground">
+              <tr>
+                {table.columns.map((column) => (
+                  <th key={column} scope="col" className="px-4 py-2 font-semibold">
+                    {column}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-border/50 text-foreground/90">
+              {table.rows.map((row) => (
+                <tr key={row[0]}>
+                  {row.map((cell, i) =>
+                    i === 0 ? (
+                      <th key={i} scope="row" className="px-4 py-2 font-medium text-foreground">
+                        {cell}
+                      </th>
+                    ) : (
+                      <td key={i} className="px-4 py-2 align-top">
+                        {cell}
+                      </td>
+                    )
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </>
+  );
+}
 
 interface ContentRendererProps {
   sections: ContentSection[];
@@ -35,7 +102,9 @@ export function ContentRenderer({ sections, relatedContent, titleAsH1 }: Content
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="relative"
+              // Anchor for the page's section list; the guide page builds the same slug (PD.35).
+              id={generateSlug(section.title)}
+              className="relative scroll-mt-48"
             >
               {/* Section Header */}
               <div className="mb-12">
@@ -48,18 +117,7 @@ export function ContentRenderer({ sections, relatedContent, titleAsH1 }: Content
               {/* Main Section Content */}
               <div className="grid gap-8 lg:grid-cols-2 min-h-0">
                 <div className="prose prose-invert max-w-none min-h-0">
-                  {section.content.map((text, i) => (
-                    <motion.p
-                      key={i}
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: i * 0.1 }}
-                      className="leading-relaxed"
-                    >
-                      {text}
-                    </motion.p>
-                  ))}
+                  <ContentBlock content={section.content} steps={section.steps} table={section.table} />
                 </div>
 
                 {section.image && (
@@ -93,18 +151,11 @@ export function ContentRenderer({ sections, relatedContent, titleAsH1 }: Content
 
                       <div className="grid gap-8 lg:grid-cols-2 min-h-0">
                         <div className="prose prose-invert max-w-none min-h-0">
-                          {subsection.content.map((text, i) => (
-                            <motion.p
-                              key={i}
-                              initial={{ opacity: 0 }}
-                              whileInView={{ opacity: 1 }}
-                              viewport={{ once: true }}
-                              transition={{ delay: i * 0.1 }}
-                              className="leading-relaxed"
-                            >
-                              {text}
-                            </motion.p>
-                          ))}
+                          <ContentBlock
+                            content={subsection.content}
+                            steps={subsection.steps}
+                            table={subsection.table}
+                          />
                         </div>
 
                         {subsection.image && (
