@@ -91,22 +91,21 @@ export function useDPSCalculator() {
   useEffect(() => {
     if (Number.isNaN(results.dpsIncrease) || Math.abs(results.dpsIncrease) <= 0.001) return;
     const timer = setTimeout(() => {
-      setHistory((prev: DPSState[]) => {
-        const lastEntry = prev[prev.length - 1];
-        if (
-          lastEntry?.results &&
-          Math.abs(lastEntry.results.dpsIncrease - results.dpsIncrease) < 0.001
-        ) {
-          return prev;
-        }
-        const newState: DPSState = deepClone({ weapon1, weapon2, settings, results });
-        return [...prev, newState].slice(-10);
-      });
+      // #58: compare outside the updater, so the event fires only when an entry is added.
+      const lastEntry = history[history.length - 1];
+      if (
+        lastEntry?.results &&
+        Math.abs(lastEntry.results.dpsIncrease - results.dpsIncrease) < 0.001
+      ) {
+        return;
+      }
+      const newState: DPSState = deepClone({ weapon1, weapon2, settings, results });
+      setHistory([...history, newState].slice(-10));
       // One event per settled comparison, from a browser-only timer (issue #40).
       track("calculate", { tool: "dps" });
     }, 500);
     return () => clearTimeout(timer);
-  }, [results, weapon1, weapon2, settings, setHistory]);
+  }, [results, weapon1, weapon2, settings, history, setHistory]);
 
   const getDamageTypePercentages = useCallback(
     (weaponResults: {
