@@ -79,7 +79,9 @@ export function PatchNotesSection() {
             Stay informed about the latest Path of Exile 2 patch notes and updates.
           </Text>
         </div>
-        <div className="w-full h-[830px] animate-pulse bg-card/50 rounded-xl" />
+        {/* #69: keyed so React mounts the grid as a new node. Reusing this pulsing node for the
+            grid made Chrome report it as moving from the viewport to its real place (CLS 0.88). */}
+        <div key="skeleton" className="w-full h-[830px] animate-pulse bg-card/50 rounded-xl" />
       </div>
     );
   }
