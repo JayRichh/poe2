@@ -15,6 +15,7 @@ export const TEST_CASES = {
       coldMax: 0,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     weapon2: {
       physicalMin: 4,
@@ -27,6 +28,7 @@ export const TEST_CASES = {
       coldMax: 0,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     settings: {
       // Basic settings for new player
@@ -76,6 +78,7 @@ export const TEST_CASES = {
       coldMax: 0,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     weapon2: {
       physicalMin: 10,
@@ -88,6 +91,7 @@ export const TEST_CASES = {
       coldMax: 0,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     settings: {
       // Mid-game settings
@@ -137,6 +141,7 @@ export const TEST_CASES = {
       coldMax: 0,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     weapon2: {
       physicalMin: 20,
@@ -149,6 +154,7 @@ export const TEST_CASES = {
       coldMax: 15,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     settings: {
       // Endgame settings
@@ -186,7 +192,7 @@ export const TEST_CASES = {
   },
 
   physical: {
-    // Basic Physical Weapon
+    // Physical bow
     weapon1: {
       physicalMin: 80,
       physicalMax: 120,
@@ -198,6 +204,7 @@ export const TEST_CASES = {
       coldMax: 0,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     weapon2: {
       physicalMin: 90,
@@ -210,6 +217,7 @@ export const TEST_CASES = {
       coldMax: 0,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     settings: {
       attackSpeed: 1.2,
@@ -243,7 +251,7 @@ export const TEST_CASES = {
   },
 
   elemental: {
-    // Elemental Weapon with Status Effects
+    // Elemental bow with status effects
     weapon1: {
       physicalMin: 30,
       physicalMax: 45,
@@ -255,6 +263,7 @@ export const TEST_CASES = {
       coldMax: 0,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     weapon2: {
       physicalMin: 25,
@@ -267,6 +276,7 @@ export const TEST_CASES = {
       coldMax: 0,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     settings: {
       attackSpeed: 1.5,
@@ -300,7 +310,7 @@ export const TEST_CASES = {
   },
 
   hybrid: {
-    // Full Configuration with All Support Gems
+    // Hybrid bow: full configuration with all support gems
     weapon1: {
       physicalMin: 60,
       physicalMax: 90,
@@ -312,6 +322,7 @@ export const TEST_CASES = {
       coldMax: 15,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     weapon2: {
       physicalMin: 50,
@@ -324,6 +335,7 @@ export const TEST_CASES = {
       coldMax: 20,
       chaosMin: 0,
       chaosMax: 0,
+      isBow: true,
     },
     settings: {
       attackSpeed: 1.8,
