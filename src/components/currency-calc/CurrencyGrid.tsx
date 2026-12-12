@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Input } from "~/components/ui/Input";
+
 import { CurrencyGroup, groupCurrencies } from "~/lib/currencies/utils";
 
 import { CurrencyIcon } from "./CurrencyIcon";
@@ -37,7 +38,10 @@ export function CurrencyGrid() {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const groups = Object.entries(groupedCurrencies)
-    .map(([group, currencies]) => [group, currencies.filter((c) => c.name.toLowerCase().includes(q))] as const)
+    .map(
+      ([group, currencies]) =>
+        [group, currencies.filter((c) => c.name.toLowerCase().includes(q))] as const
+    )
     .filter(([, currencies]) => currencies.length > 0);
 
   return (
@@ -51,7 +55,10 @@ export function CurrencyGrid() {
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Search currency"
         />
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+        <Search
+          className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden
+        />
       </div>
       {groups.length === 0 && (
         <p className="text-center text-muted-foreground" role="status">

@@ -107,7 +107,9 @@ export function CurrencyInputPanel({
 
         <button
           type="button"
-          onClick={() => onChange({ fromCurrency: inputs.toCurrency, toCurrency: inputs.fromCurrency })}
+          onClick={() =>
+            onChange({ fromCurrency: inputs.toCurrency, toCurrency: inputs.fromCurrency })
+          }
           aria-label="Swap currencies"
           title="Swap currencies"
           className="self-end justify-self-center rounded-lg border border-border/50 p-2.5 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"

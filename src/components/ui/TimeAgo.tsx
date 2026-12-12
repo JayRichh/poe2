@@ -1,9 +1,10 @@
 "use client";
 
-import { timeAgo } from "~/utils/date";
 import { Clock } from "lucide-react";
 
 import { useEffect, useState } from "react";
+
+import { timeAgo } from "~/utils/date";
 
 interface TimeAgoProps {
   date: string;
@@ -31,7 +32,6 @@ export function TimeAgo({ date }: TimeAgoProps) {
   };
 
   const [timeAgoText, setTimeAgoText] = useState(formatStableDate(date));
-
 
   useEffect(() => {
     // Switch to relative time after hydration

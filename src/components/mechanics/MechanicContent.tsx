@@ -19,13 +19,19 @@ export function MechanicContent({ sections }: MechanicContentProps) {
     <div className="space-y-12">
       {sections.length > 1 && (
         <nav aria-label="On this page" className="rounded-lg border border-border/60 p-4">
-          <Text variant="h2" className="mb-2 text-sm font-semibold uppercase tracking-wide text-foreground/70">
+          <Text
+            variant="h2"
+            className="mb-2 text-sm font-semibold uppercase tracking-wide text-foreground/70"
+          >
             On this page
           </Text>
           <ul className="space-y-1 text-sm">
             {sections.map((section) => (
               <li key={section.title}>
-                <a href={`#${generateSlug(section.title)}`} className="text-primary hover:underline">
+                <a
+                  href={`#${generateSlug(section.title)}`}
+                  className="text-primary hover:underline"
+                >
                   {section.title}
                 </a>
               </li>
