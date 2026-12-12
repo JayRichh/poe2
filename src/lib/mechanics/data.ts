@@ -7,6 +7,8 @@ import type {
 
 import { DATA_VERSION } from "~/config/game-version";
 
+import speedKeywords from "../../../public/data/speed-keywords.json";
+
 // Mechanics reference for Path of Exile 2, verified against live 0.5.x
 // (0.5.0 "Return of the Ancients", 0.5.5 "Forbidden Rites"). Source of truth: docs/poe2-2026-reference.md
 // (cross-checked vs maxroll, poe2db, official patch notes, poewiki/poe2wiki).
@@ -136,7 +138,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   "character-stats": {
     title: "Attributes & Defences",
-    description: "Core attributes, Spirit, and PoE2's defence layers",
+    description: "Core attributes, Spirit, speed, and PoE2's defence layers",
     sections: [
       {
         title: "Core Attributes",
@@ -155,6 +157,11 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
             ],
           },
         ],
+      },
+      {
+        // In-game keyword text from poe2db.tw/us/Keywords (npm run scrape:keywords, #43).
+        title: "Attack, Cast & Movement Speed",
+        content: speedKeywords.keywords.map((k) => `${k.name}: ${k.description}`),
       },
       {
         title: "Defence Layers",

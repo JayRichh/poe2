@@ -231,3 +231,12 @@ export function parseVersionNotes(doc: Document): string {
   return body.innerHTML.trim();
 }
 
+/** Keyword definitions (in-game text) from poe2db.tw/us/Keywords, as plain text. */
+export function parseKeywords(doc: Document): { name: string; description: string }[] {
+  return Array.from(doc.querySelectorAll(".d-flex.border-top.rounded"))
+    .map((card) => ({
+      name: clean(card.querySelector("a.fontinSmallCaps")?.textContent),
+      description: clean(card.querySelector(".fontinRegular")?.textContent),
+    }))
+    .filter((k) => k.name && k.description);
+}

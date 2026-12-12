@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import {
   mergeSkills,
   parseItemCards,
+  parseKeywords,
   parseModifiers,
   parseSkillGems,
   parseVersionNotes,
@@ -116,5 +117,20 @@ describe("poe2db data version (fixture saved 2026-12-12)", () => {
         '<img src="https://poe2db.tw/image/a.webp">'
     );
     expect(parseVersionNotes(toDocument("<p>none</p>", "https://poe2db.tw/us/x"))).toBe("");
+  });
+});
+
+describe("poe2db keywords (markup saved 2026-12-13)", () => {
+  it("reads keyword names and plain-text definitions", () => {
+    const doc = toDocument(
+      '<div class="col"><div class="d-flex border-top rounded"><div class="flex-shrink-0"></div>' +
+        '<div class="flex-grow-1 ms-2"><a href="Skill_Speed" class="strong fontinSmallCaps">Skill Speed</a>' +
+        '<div class="fontinRegular">Stacks with <span class="KeywordPopups">Attack</span> Speed.</div>' +
+        "</div></div></div>",
+      "https://poe2db.tw/us/Keywords"
+    );
+    expect(parseKeywords(doc)).toEqual([
+      { name: "Skill Speed", description: "Stacks with Attack Speed." },
+    ]);
   });
 });
