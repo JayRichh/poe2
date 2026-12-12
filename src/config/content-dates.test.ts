@@ -36,7 +36,7 @@ describe("content dates", () => {
   it.each(["invalid", "2026-02-30", "2026-13-01"])(
     "returns undefined for an invalid configured date: %s",
     (value) => {
-      vi.spyOn(PAGE_LAST_MODIFIED, "/", "get").mockReturnValue(value as "2026-10-30");
+      vi.spyOn(PAGE_LAST_MODIFIED, "/", "get").mockReturnValue(value as (typeof PAGE_LAST_MODIFIED)["/"]);
       expect(getContentLastModified("/")).toBeUndefined();
     }
   );

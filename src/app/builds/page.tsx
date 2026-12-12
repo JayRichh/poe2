@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { BuildStats } from "~/components/builds/BuildStats";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
+import { DATA_VERSION } from "~/config/game-version";
 
 export default function BuildsPage() {
   return (
@@ -44,6 +45,9 @@ export default function BuildsPage() {
               >
                 All Leagues
               </motion.span>
+              <span className="px-2 py-1 bg-primary/10 text-primary font-medium rounded">
+                Data: {DATA_VERSION.builds}
+              </span>
             </div>
           </motion.header>
 

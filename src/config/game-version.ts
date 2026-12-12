@@ -19,4 +19,8 @@ export const DATA_VERSION = {
   guides: "0.5.x",
   speedCalculator: "0.5.x",
   currencyCalculator: "0.1.x",
+  /** items.json last scraped 2025-01-08: after 0.1.0 launch, before 0.1.1 (patch-notes.json, forum 3696353). */
+  buildPlanner: "0.1.x",
+  /** ladder-stats.json snapshot 2025-02-27: after 0.1.1e (forum 3729207), before 0.2.0 (forum 3740562). */
+  builds: "0.1.x",
 } as const;
