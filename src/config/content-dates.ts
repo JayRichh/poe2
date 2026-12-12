@@ -11,23 +11,24 @@
  * dates below are only their fallback when the feed is empty.
  */
 export const PAGE_LAST_MODIFIED = {
-  "/": "2026-10-30",
+  "/": "2026-12-12",
+  "/build-planner": "2026-12-12",
   "/build-planner/equipment": "2026-06-26",
   "/build-planner/skills": "2026-06-26",
   "/build-planner/stats": "2026-06-26",
   "/build-planner/notes": "2026-06-26",
   "/build-planner/import-export": "2026-06-26",
   "/calculators": "2026-10-30",
-  "/calculators/dps": "2026-10-30",
-  "/calculators/speed": "2026-10-30",
-  "/calculators/currency": "2026-10-30",
-  "/builds": "2026-10-30",
-  "/skill-tree": "2026-10-30",
-  "/news": "2026-10-28",
-  "/news/patch-notes": "2026-10-28",
-  "/guides": "2026-06-25",
-  "/mechanics": "2026-10-30",
-  "/ascendancies": "2026-06-25",
+  "/calculators/dps": "2026-12-12",
+  "/calculators/speed": "2026-12-12",
+  "/calculators/currency": "2026-12-12",
+  "/builds": "2026-12-12",
+  "/skill-tree": "2026-12-12",
+  "/news": "2026-11-18",
+  "/news/patch-notes": "2026-11-18",
+  "/guides": "2026-12-12",
+  "/mechanics": "2026-12-12",
+  "/ascendancies": "2026-12-12",
   "/privacy": "2026-10-30",
   "/terms": "2026-10-30",
 } as const;
@@ -37,9 +38,9 @@ export const PAGE_LAST_MODIFIED = {
  * Prefixes end in "/" so they never shadow the index route above.
  */
 export const COLLECTION_LAST_MODIFIED = {
-  "/mechanics/": "2026-10-30",
-  "/guides/": "2026-06-25",
-  "/ascendancies/": "2026-06-25",
+  "/mechanics/": "2026-12-12",
+  "/guides/": "2026-12-12",
+  "/ascendancies/": "2026-12-12",
 } as const;
 
 /** Parse a calendar date at UTC midnight; omit invalid configuration. */

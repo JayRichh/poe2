@@ -27,7 +27,7 @@ export function SkillTreeLayoutClient({ children }: { children: React.ReactNode 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <Text as="h1" className="sr-only">
-        Passive Skill Tree Planner
+        POE2 Passive Skill Tree Planner
       </Text>
       <TreeDataPrefetcher />
       <div

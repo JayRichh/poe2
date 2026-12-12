@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@vercel/analytics";
+
 import { useCallback, useMemo, useState } from "react";
 
 import { useLocalStorage } from "~/hooks/useLocalStorage";
@@ -73,6 +75,7 @@ export function useCurrencyCalculator() {
 
       setResults(result);
       setHistory((prev) => [result, ...prev].slice(0, 10));
+      track("calculate", { tool: "currency" });
 
       return result;
     } catch (err) {

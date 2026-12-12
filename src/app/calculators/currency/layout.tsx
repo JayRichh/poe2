@@ -6,7 +6,7 @@ import { JsonLd } from "~/components/seo/JsonLd";
 import { toolJsonLd } from "~/utils/metadata";
 
 const description =
-  "Convert between different Path of Exile 2 currency types with real-time exchange rates and historical price tracking.";
+  "Convert between Path of Exile 2 currencies with chaos-denominated reference ratios, keep a conversion history, and browse the full currency reference.";
 
 export const metadata: Metadata = {
   title: "POE2 Currency Calculator - Exchange Rates & Conversion",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "POE2 Currency Calculator",
     description:
-      "Convert between Path of Exile 2 currency types with real-time rates and historical tracking.",
+      "Convert between Path of Exile 2 currencies with reference ratios and a conversion history.",
     type: "website",
     images: ["/poe2logonobg.png"],
   },

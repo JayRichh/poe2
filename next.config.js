@@ -1,5 +1,7 @@
 const crypto = require("crypto");
 
+const VERCEL_APP_HOST = "(?:.+\\.)?vercel\\.app";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -212,6 +214,13 @@ const nextConfig = {
               "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; frame-src 'self' https://vercel.live/ https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'none'; object-src 'none';",
           },
         ],
+      },
+      // Keep Vercel preview and deployment hosts out of search results.
+      // Next anchors `has` values (^...$) and matches the bare hostname.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: VERCEL_APP_HOST }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
       {
         source: "/data/:path*",

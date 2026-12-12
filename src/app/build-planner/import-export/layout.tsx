@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import type { PropsWithChildren } from "react";
 
 export const metadata: Metadata = {
-  title: "Build Planner · Import & Export",
+  title: "POE2 Build Planner: Import, Export & Share",
   description:
-    "Import and export your Path of Exile 2 builds. Share build codes, back up your planned characters, and load builds from the community.",
+    "POE2 build planner import and export: share a Path of Exile 2 build as a link, back it up to a JSON file, or load a build someone shared with you.",
   alternates: {
     canonical: "/build-planner/import-export",
   },

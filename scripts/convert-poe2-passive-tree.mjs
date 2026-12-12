@@ -98,8 +98,16 @@ for (const node of [...baseNodes, ...ascendancyNodes]) {
   };
 }
 
+// 0.5.x exports carry a top-level `edges` list; the 1.0.0 export drops it and
+// keeps only each node's `out` hashes, which hold the same links.
+const sourceEdges =
+  source.edges ??
+  Object.entries(source.nodes).flatMap(([hash, node]) =>
+    (node.out ?? []).map((to) => ({ from: hash, to }))
+  );
+
 const connectionKeys = new Set();
-for (const edge of source.edges ?? []) {
+for (const edge of sourceEdges) {
   const from = hashToId.get(String(edge.from));
   const to = hashToId.get(String(edge.to));
   if (!from || !to || !includedIds.has(from) || !includedIds.has(to)) continue;

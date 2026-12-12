@@ -18,7 +18,7 @@ export interface RelatedContent {
   title: string;
   description: string;
   href: string;
-  type: "guide" | "mechanic";
+  type: "guide" | "mechanic" | "tool";
 }
 
 export interface BaseContent {

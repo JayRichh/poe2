@@ -1,9 +1,22 @@
-"use client";
-
 import { CurrencyCalculator } from "~/components/currency-calc/CurrencyCalculator";
 import { CurrencyGrid } from "~/components/currency-calc/CurrencyGrid";
+import { Faq } from "~/components/seo/Faq";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
+
+import { DATA_VERSION } from "~/config/game-version";
+
+const faq = [
+  {
+    question: "Are these live market prices?",
+    answer:
+      "No. The calculator uses static chaos-denominated reference ratios, not real-time market prices. Currency values shift every league, so treat the results as rough guidance.",
+  },
+  {
+    question: "Where is my conversion history kept?",
+    answer: "In this browser only. The last 10 conversions are saved in local storage and never sent to a server.",
+  },
+];
 
 export default function CurrencyCalcPage() {
   return (
@@ -21,7 +34,7 @@ export default function CurrencyCalcPage() {
               Approximate ratios
             </span>
             <span className="px-3 py-1 text-sm font-medium bg-background-secondary text-foreground-secondary rounded-full">
-              Data: 0.1.x · not live prices
+              Data: {DATA_VERSION.currencyCalculator} · not live prices
             </span>
           </div>
           <p className="mt-3 text-sm text-foreground-secondary/80">
@@ -46,6 +59,10 @@ export default function CurrencyCalcPage() {
           </div>
           <CurrencyGrid />
         </section>
+
+        <div className="mt-16">
+          <Faq items={faq} />
+        </div>
       </div>
     </Container>
   );

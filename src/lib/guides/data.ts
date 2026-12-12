@@ -6,11 +6,13 @@ import type {
   SectionKey,
 } from "~/lib/shared/types";
 
+import { DATA_VERSION } from "~/config/game-version";
+
 // Data verified against PoE2 0.5.x ("Return of the Ancients"). See
 // docs/poe2-2026-reference.md. Note: the "game mechanics" reference categories
 // (damage-types, status-effects, character-stats, economy) live under /mechanics
 // and are intentionally NOT duplicated here as empty guide stubs.
-export const GUIDES_DATA_VERSION = "0.5.x";
+export const GUIDES_DATA_VERSION = DATA_VERSION.guides;
 
 export const guides: Partial<Record<ContentCategory, BaseContent>> = {
   gameplay: {
@@ -103,7 +105,7 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         content: [
           "First ascendancy comes from the Act 2 Trial of the Sekhemas",
           "Second ascendancy comes from the Trial of Chaos",
-          "Each base class has 2-3 ascendancies; there are 8 base classes and 22 ascendancies in 0.5.x",
+          "Each base class has 2-3 ascendancies; the official 1.0.0 passive tree export has 10 base classes with 26 ascendancies, plus the Abyssal Lich variant",
           "Ascendancy choices cannot be changed after selection",
           "Blood Mage: avoid the Sanguimancy node early without proper life-cost setup",
           "Blood Mage Sanguimancy can be refunded at The Hooded One if needed",
@@ -210,9 +212,9 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
           "Don't rush side quests - return when stronger if needed",
           "Overlevel zones for smoother progression",
           "Focus on core defensive stats (capped resistances and life) early game",
-          "The campaign is 4 Acts plus 3 Interludes - the old 'Cruel' replay was removed in 0.3.0",
+          "The 1.0 campaign has six Acts (forum thread 4022317) - the old 'Cruel' replay was removed in 0.3.0",
           "Grab resistance and skill-point side quests as you progress each Act",
-          "After the campaign and Interludes you unlock the Atlas and endgame Waystones (~level 65)",
+          "After the campaign you unlock the Atlas and endgame Waystones",
         ],
       },
     ],

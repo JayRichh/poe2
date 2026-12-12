@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@vercel/analytics";
 import LZString from "lz-string";
 
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -279,6 +280,7 @@ export function useSkillTree() {
       setAllocatedNodes(nodeSet);
       setSelectedAscendancy(ascendancy);
       pushState(nodeSet, ascendancy);
+      track("import", { tool: "skill-tree" });
       setImportStatus({
         type: "success",
         message: `Loaded ${validNodes.length} passives from ${build.name || sourceName}${

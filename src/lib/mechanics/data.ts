@@ -5,6 +5,8 @@ import type {
   ContentWithMeta,
 } from "~/lib/shared/types";
 
+import { DATA_VERSION } from "~/config/game-version";
+
 // Mechanics reference for Path of Exile 2, verified against live 0.5.x
 // (0.5.0 "Return of the Ancients", 0.5.5 "Forbidden Rites"). Source of truth: docs/poe2-2026-reference.md
 // (cross-checked vs maxroll, poe2db, official patch notes, poewiki/poe2wiki).
@@ -14,12 +16,12 @@ import type {
 // Some exact coefficients (several ailment numbers, a couple of defence
 // constants, Runic Ward regen) are single-source in the reference and flagged
 // there; where that is the case the copy below stays deliberately conservative.
-export const MECHANICS_DATA_VERSION = "0.5.x";
+export const MECHANICS_DATA_VERSION = DATA_VERSION.mechanics;
 
 export const mechanics: Record<ContentCategory, BaseContent> = {
   "status-effects": {
     title: "Ailments & Status Effects",
-    description: "How PoE2's threshold-based ailments and status effects work in 0.5.x",
+    description: "How PoE2's threshold-based ailments and status effects work",
     sections: [
       {
         title: "Ailment Overview",
@@ -121,7 +123,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   "character-stats": {
     title: "Attributes & Defences",
-    description: "Core attributes, Spirit, and PoE2's defence layers in 0.5.x",
+    description: "Core attributes, Spirit, and PoE2's defence layers",
     sections: [
       {
         title: "Core Attributes",
@@ -191,7 +193,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   economy: {
     title: "Currency & Crafting",
-    description: "PoE2's currency orbs and crafting systems in 0.5.x",
+    description: "PoE2's currency orbs and crafting systems",
     sections: [
       {
         title: "Core Currency Orbs",
@@ -245,7 +247,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   gameplay: {
     title: "Gameplay Systems",
-    description: "Skills, support gems and core PoE2 systems in 0.5.x",
+    description: "Skills, support gems and core PoE2 systems",
     sections: [
       {
         title: "Skills & Support Gems",
@@ -284,7 +286,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   combat: {
     title: "Combat System",
-    description: "Offence, defence and accuracy fundamentals in PoE2 0.5.x",
+    description: "Offence, defence and accuracy fundamentals in PoE2",
     sections: [
       {
         title: "Combat Fundamentals",
@@ -407,7 +409,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   equipment: {
     title: "Equipment & Gearing",
-    description: "Item rarities, sockets, runes and crafting in PoE2 0.5.x",
+    description: "Item rarities, sockets, runes and crafting in PoE2",
     sections: [
       {
         title: "Equipment Basics",
@@ -445,14 +447,14 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   progression: {
     title: "Campaign & Progression",
-    description: "PoE2's campaign structure and leveling path in 0.5.x",
+    description: "PoE2's campaign structure and leveling path",
     sections: [
       {
         title: "Campaign Structure",
         content: [
-          "The live campaign is 4 Acts plus 3 Interludes (Curse of Holten, The Stolen Barya, Doryani's Contingency). The old 'Cruel' second playthrough was removed in 0.3.0 - you no longer replay the campaign on a harder difficulty.",
-          "The full 1.0 release is planned to be 6 Acts with no Interludes, but that has not shipped yet.",
-          "After finishing the Acts and Interludes you unlock the Atlas and endgame mapping at roughly character level 65.",
+          "The 1.0 full release has a six-act campaign (official announcement, forum thread 4022317).",
+          "Through 0.5.x the campaign was 4 Acts plus 3 Interludes (Curse of Holten, The Stolen Barya, Doryani's Contingency). The old 'Cruel' second playthrough was removed in 0.3.0 - you no longer replay the campaign on a harder difficulty.",
+          "In 0.5.x, finishing the Acts and Interludes unlocked the Atlas and endgame mapping at roughly character level 65.",
         ],
         subsections: [
           {
@@ -484,7 +486,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   mapping: {
     title: "Endgame & Atlas",
-    description: "Waystones, the Atlas tree and PoE2's 0.5.x endgame",
+    description: "Waystones, the Atlas tree and PoE2's endgame",
     sections: [
       {
         title: "Atlas & Waystones",
@@ -524,7 +526,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
 
   trading: {
     title: "Trading",
-    description: "How trading works in PoE2 0.5.x",
+    description: "How trading works in PoE2",
     sections: [
       {
         title: "Trading Fundamentals",

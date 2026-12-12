@@ -17,6 +17,7 @@ const STATIC_ROUTES = [
   ["/", "weekly", 1.0],
 
   // Tools — static client tools; content changes only when their page does.
+  ["/build-planner", "monthly", 0.8],
   ["/build-planner/equipment", "monthly", 0.6],
   ["/build-planner/skills", "monthly", 0.6],
   ["/build-planner/stats", "monthly", 0.6],
@@ -49,6 +50,15 @@ function latestDate(posts: Array<{ date?: string }>): Date | undefined {
     .map((post) => (post.date ? new Date(post.date).getTime() : Number.NaN))
     .filter((time) => !Number.isNaN(time));
   return times.length > 0 ? new Date(Math.max(...times)) : undefined;
+}
+
+/**
+ * One-line hotfix notes (a single bullet) are too thin to index on their own.
+ * They stay reachable from the patch-notes index, just not listed here.
+ */
+function isOneLineHotfix(post: { type?: string; title?: string; content?: string }): boolean {
+  if (post.type !== "patch-note" || !/hotfix/i.test(post.title ?? "")) return false;
+  return (post.content?.match(/<li[\s>]/gi) ?? []).length <= 1;
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -99,7 +109,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // News + patch-note articles — real publish dates.
   const newsFallback = dateOverrides.get("/news") ?? getContentLastModified("/news");
-  const newsRoutes: Entry[] = allNews.map((news) => {
+  const newsRoutes: Entry[] = allNews.filter((news) => !isOneLineHotfix(news)).map((news) => {
     const parsed = news.date ? new Date(news.date) : newsFallback;
     const lastModified = !parsed || Number.isNaN(parsed.getTime()) ? newsFallback : parsed;
 

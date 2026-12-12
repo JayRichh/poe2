@@ -12,6 +12,10 @@ const ASCENDANCY_NAMES: Record<string, string> = {
   Witch3b: "Abyssal Lich",
   Ranger1: "Deadeye",
   Ranger3: "Pathfinder",
+  Duelist1: "Master at Arms",
+  Duelist2: "Knight",
+  Shadow1: "Assassin",
+  Shadow2: "Infiltrator",
   Warrior1: "Titan",
   Warrior2: "Warbringer",
   Warrior3: "Smith of Kitava",
@@ -35,6 +39,8 @@ const ASCENDANCY_ALIASES = new Map(
   Object.entries(ASCENDANCY_NAMES).flatMap(([id, name]) => [
     [id.toLowerCase(), name],
     [name.toLowerCase(), name],
+    // URL slug form used by /ascendancies/<id>, e.g. "smith-of-kitava".
+    [name.toLowerCase().replace(/\s+/g, "-"), name],
   ])
 );
 
@@ -80,6 +86,14 @@ export function normalizeAscendancy(value: unknown): string {
   return (
     ownLookup(ASCENDANCY_NAMES, trimmed) ?? ASCENDANCY_ALIASES.get(trimmed.toLowerCase()) ?? trimmed
   );
+}
+
+const KNOWN_NAMES = new Set(Object.values(ASCENDANCY_NAMES));
+
+/** The ascendancy's display name, or undefined when the value names no known ascendancy. */
+export function knownAscendancyName(value: unknown): string | undefined {
+  const name = normalizeAscendancy(value);
+  return KNOWN_NAMES.has(name) ? name : undefined;
 }
 
 export function ascendancyImageSlug(value: string): string {

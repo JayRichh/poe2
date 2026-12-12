@@ -7,11 +7,13 @@
  * Roster) — the verified 2026 reference. Do NOT invent values here; update
  * only against that doc / official patch notes.
  *
- * Live game: 0.5.5e (Forbidden Rites event league, Sep 4 2026; latest patch notes
- * Oct 6 2026, latest hotfix Oct 28 2026), still Early Access; Path of Exile 2 fully
- * releases Dec 11 2026 (PST), per forum thread 3999366. Source: pathofexile.com
- * forum 2212 (Early Access Patch Notes).
+ * Live game: 1.0.0, the full release, free to play from Dec 11 2026 (PST), per
+ * forum threads 3999366 and 4022317 and the grindinggear/poe2-skilltree-export
+ * tag 1.0.0. The last Early Access patch was 0.5.5h (Nov 18 2026, thread 4016665).
  */
+
+import { GAME_VERSION } from "~/config/game-version";
+import { ascendanciesWithMeta, baseClasses } from "~/lib/ascendancies/data";
 
 export interface Poe2Version {
   version: string;
@@ -82,28 +84,35 @@ export const POE2_VERSIONS: Poe2Version[] = [
     date: "Sep 4, 2026",
     codename: "Forbidden Rites",
     league: "Forbidden Rites",
-    current: true,
     headlines: [
       "Campaign Rituals; Forbidden Rites-only Sacred Blooms open the Viridian Wildwood; Trial of Chaos reworked",
       "Expeditions move into the core Atlas; 17 new Soul Cores",
+    ],
+  },
+  {
+    version: GAME_VERSION,
+    date: "Dec 11, 2026",
+    codename: "Full Release",
+    current: true,
+    headlines: [
+      "Free to play, with a six-act campaign (forum thread 4022317)",
+      "Duelist (Master at Arms, Knight) and Shadow (Assassin, Infiltrator) ascendancies (official 1.0.0 tree export)",
     ],
   },
 ];
 
 export const POE2_CURRENT_VERSION = POE2_VERSIONS.find((v) => v.current) ?? POE2_VERSIONS.at(-1)!;
 
-/** EA -> 1.0 milestone facts (reference §1.0 launch & ExileCon). */
+/** 1.0 milestone facts (reference §1.0 launch & ExileCon). */
 export const POE2_MILESTONES = {
-  dataVersion: "0.5.x",
-  earlyAccess: true,
+  gameVersion: GAME_VERSION,
   fullLaunchTarget: "Dec 11, 2026",
   exileCon: "ExileCon 2026 · Nov 7-8 · Auckland",
-  fullLaunchNote: "Path of Exile 2 fully releases as a free-to-play action RPG on December 11 (PST), per the official announcement (forum thread 3999366).",
 } as const;
 
-/** Live roster counts (reference §2) — drives the GameSystems "classes" copy. */
+/** Live roster counts, derived from the ascendancy data. Drives the GameSystems "classes" copy. */
 export const POE2_ROSTER = {
-  classesLive: 8,
+  classesLive: Object.keys(baseClasses).length,
   classesPlanned: 12,
-  ascendanciesLive: 23,
+  ascendanciesLive: ascendanciesWithMeta.length,
 } as const;

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import type { PropsWithChildren } from "react";
 
 export const metadata: Metadata = {
-  title: "Build Planner · Skills",
+  title: "POE2 Build Planner: Skill Gems & Links",
   description:
-    "Plan your Path of Exile 2 skill gem setup. Choose active and support gems, link combinations, and design the skill loadout that powers your build.",
+    "POE2 build planner for skill gems: choose active and support gems, plan link combinations and design the Path of Exile 2 skill setup that powers your build.",
   alternates: {
     canonical: "/build-planner/skills",
   },

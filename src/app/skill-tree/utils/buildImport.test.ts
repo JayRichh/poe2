@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 
+import { ascendanciesWithMeta } from "~/lib/ascendancies/data";
+
+import nodesJson from "../../../../public/data/nodes.json";
 import {
   filterKnownNodeIds,
+  knownAscendancyName,
   normalizeAscendancy,
   parseTreeBuild,
   pruneUnknownNodes,
@@ -90,6 +94,15 @@ describe("Abyssal Lich", () => {
   });
 });
 
+describe("1.0.0 Duelist and Shadow ascendancies", () => {
+  it("maps the export ids to their names", () => {
+    expect(normalizeAscendancy("Duelist1")).toBe("Master at Arms");
+    expect(normalizeAscendancy("Duelist2")).toBe("Knight");
+    expect(normalizeAscendancy("Shadow1")).toBe("Assassin");
+    expect(normalizeAscendancy("Shadow2")).toBe("Infiltrator");
+  });
+});
+
 describe("pruneUnknownNodes", () => {
   const nodes = { a: 1, b: 2 };
 
@@ -101,5 +114,24 @@ describe("pruneUnknownNodes", () => {
   it("returns the same set when all ids are known", () => {
     const ids = new Set(["a", "b"]);
     expect(pruneUnknownNodes(ids, nodes)).toBe(ids);
+  });
+});
+
+describe("ascendancy page links (PA.7)", () => {
+  it("resolves every /ascendancies/<id> to a class in the tree data", () => {
+    const treeClasses = new Set(
+      (nodesJson as { ascendancies: Array<{ class?: string }> }).ascendancies.map((n) => n.class)
+    );
+    for (const { id } of ascendanciesWithMeta) {
+      const name = knownAscendancyName(id);
+      expect(name, id).toBeDefined();
+      expect(treeClasses.has(name), id).toBe(true);
+    }
+  });
+
+  it("rejects unknown and prototype-chain values", () => {
+    for (const value of ["__proto__", "constructor", "nope", "", undefined]) {
+      expect(knownAscendancyName(value)).toBeUndefined();
+    }
   });
 });

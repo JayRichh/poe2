@@ -151,7 +151,9 @@ export function ContentRenderer({ sections, relatedContent, titleAsH1 }: Content
                     </Text>
                     <Text className="mt-2 text-sm text-foreground/70">{content.description}</Text>
                     <div className="flex items-center gap-2 mt-4 text-xs text-primary uppercase tracking-wider">
-                      <span>{content.type === "guide" ? "Guide" : "Game Mechanic"}</span>
+                      <span>
+                        {content.type === "guide" ? "Guide" : content.type === "tool" ? "Tool" : "Game Mechanic"}
+                      </span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </motion.div>
