@@ -1,4 +1,6 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
+
+import { useLocalStorage } from "~/hooks/useLocalStorage";
 
 import {
   computeActionSpeed,
@@ -9,7 +11,8 @@ import {
 import type { ModifierRow, SpeedCalculatorState } from "~/types/speed-calc";
 
 let idSeq = 0;
-const nextId = () => `mod-${idSeq++}`;
+// The time part keeps new ids clear of ids restored from storage after a reload.
+const nextId = () => `mod-${Date.now().toString(36)}-${idSeq++}`;
 
 /**
  * Default modifiers are illustrative COMMON SOURCES (boots %, a skill bonus, a
@@ -44,10 +47,15 @@ export interface UseSpeedCalculator {
   addModifier: (bucket: ModifierBucket) => void;
   updateModifier: (bucket: ModifierBucket, id: string, patch: Partial<ModifierRow>) => void;
   removeModifier: (bucket: ModifierBucket, id: string) => void;
+  reset: () => void;
 }
 
 export function useSpeedCalculator(): UseSpeedCalculator {
-  const [state, setState] = useState<SpeedCalculatorState>(DEFAULT_STATE);
+  // #32: inputs survive a reload; reset writes the defaults back.
+  const [state, setState] = useLocalStorage<SpeedCalculatorState>(
+    "poe2:speed-calculator",
+    DEFAULT_STATE
+  );
 
   const movement = useMemo(
     () =>
@@ -69,22 +77,22 @@ export function useSpeedCalculator(): UseSpeedCalculator {
 
   const setBaseRunSpeed = useCallback((v: number) => {
     setState((prev) => ({ ...prev, baseRunSpeed: v }));
-  }, []);
+  }, [setState]);
 
   const setBaseAps = useCallback((v: number) => {
     setState((prev) => ({ ...prev, baseAps: v }));
-  }, []);
+  }, [setState]);
 
   const setActionLabel = useCallback((v: "attack" | "cast") => {
     setState((prev) => ({ ...prev, actionLabel: v }));
-  }, []);
+  }, [setState]);
 
   const addModifier = useCallback((bucket: ModifierBucket) => {
     setState((prev) => ({
       ...prev,
       [bucket]: [...prev[bucket], { id: nextId(), label: "New modifier", percent: 0 }],
     }));
-  }, []);
+  }, [setState]);
 
   const updateModifier = useCallback(
     (bucket: ModifierBucket, id: string, patch: Partial<ModifierRow>) => {
@@ -93,7 +101,7 @@ export function useSpeedCalculator(): UseSpeedCalculator {
         [bucket]: prev[bucket].map((m) => (m.id === id ? { ...m, ...patch } : m)),
       }));
     },
-    []
+    [setState]
   );
 
   const removeModifier = useCallback((bucket: ModifierBucket, id: string) => {
@@ -101,7 +109,9 @@ export function useSpeedCalculator(): UseSpeedCalculator {
       ...prev,
       [bucket]: prev[bucket].filter((m) => m.id !== id),
     }));
-  }, []);
+  }, [setState]);
+
+  const reset = useCallback(() => setState(DEFAULT_STATE), [setState]);
 
   return {
     state,
@@ -113,5 +123,6 @@ export function useSpeedCalculator(): UseSpeedCalculator {
     addModifier,
     updateModifier,
     removeModifier,
+    reset,
   };
 }
