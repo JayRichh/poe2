@@ -20,13 +20,13 @@ import { shimmer, toBase64 } from "~/utils/image";
 
 import { ascendancyImageSlug, hasAscendancyImage } from "../../utils/buildImport";
 import {
+  type ViewTransform,
   calculateInitialPanOffset,
   calculateZoomPanOffset,
   clampPanOffsets,
   pinchTransform,
   placeTooltip,
   searchNodes,
-  type ViewTransform,
 } from "../../utils/treeUtils";
 import { TreeNode } from "./TreeNode";
 import { TreeNodeTooltip } from "./TreeNodeTooltip";

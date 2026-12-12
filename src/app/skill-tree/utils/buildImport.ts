@@ -106,6 +106,37 @@ export function ascendancyImageSlug(value: string): string {
   return ownLookup(known, name) ?? name.toLowerCase().replace(/[^a-z0-9]+/g, "");
 }
 
+/** #76: the ascendancy list the tree data yields, so the sidebar does not reflow when it loads. */
+export const ASCENDANCY_LIST = [
+  "None",
+  "Acolyte of Chayula",
+  "Amazon",
+  "Assassin",
+  "Blood Mage",
+  "Chronomancer",
+  "Deadeye",
+  "Disciple of Varashta",
+  "Gemling Legionnaire",
+  "Infernalist",
+  "Infiltrator",
+  "Invoker",
+  "Knight",
+  "Lich",
+  "Martial Artist",
+  "Master at Arms",
+  "Oracle",
+  "Pathfinder",
+  "Ritualist",
+  "Shaman",
+  "Smith of Kitava",
+  "Spirit Walker",
+  "Stormweaver",
+  "Tactician",
+  "Titan",
+  "Warbringer",
+  "Witchhunter",
+];
+
 const ASCENDANCY_IMAGE_SLUGS = new Set([
   "acolyte",
   "bloodmage",
