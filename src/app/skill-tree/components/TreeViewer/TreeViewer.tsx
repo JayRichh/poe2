@@ -57,6 +57,7 @@ const BOTTOM_BAR_HEIGHT = 56;
 /** Movement in px after which a press counts as a drag and does not click a node. */
 const TAP_SLOP = 6;
 const TOOLTIP_ID = "tree-node-tooltip";
+const NODE_BATCH = 250;
 
 type Point = { x: number; y: number };
 
@@ -413,6 +414,19 @@ export function TreeViewer({
   // render them in an interruptible background pass instead of one long task.
   const deferredNodes = useDeferredValue(visibleNodes);
 
+  // At the opening zoom nearly every node is in view (about 4,900 on a phone).
+  // Mount them a batch per frame, keystones and notables first, so no single
+  // commit blocks the main thread for long. The ramp runs to the full node count,
+  // not the culled count, so a later zoom-out never slices again.
+  const [renderLimit, setRenderLimit] = useState(NODE_BATCH);
+  const rampDone = renderLimit >= filteredNodes.length;
+  useEffect(() => {
+    if (!hasLoaded || rampDone) return;
+    const frame = requestAnimationFrame(() => setRenderLimit((limit) => limit + NODE_BATCH));
+    return () => cancelAnimationFrame(frame);
+  }, [hasLoaded, rampDone, renderLimit]);
+  const renderedNodes = rampDone ? deferredNodes : deferredNodes.slice(0, renderLimit);
+
   // PD.29: measure the tooltip before paint, then flip and clamp it inside the canvas.
   const [tooltipSize, setTooltipSize] = useState({ width: 0, height: 0 });
   useLayoutEffect(() => {
@@ -435,6 +449,16 @@ export function TreeViewer({
         { width: containerSize.width, height: containerSize.height - BOTTOM_BAR_HEIGHT }
       )
     : null;
+
+  // Stable, so memoised TreeNodes do not all re-render on every batch or hover.
+  const handleNodeClick = useCallback(
+    (node: TreeNodeData) => {
+      onNodeSelect(node);
+      onNodeAllocate(node);
+      if (lastPointerTypeRef.current === "touch") onNodeTap?.(node);
+    },
+    [onNodeSelect, onNodeAllocate, onNodeTap]
+  );
 
   const showHover = useCallback((node: TreeNodeData) => setHoveredNode(node), []);
   const hideHover = useCallback(
@@ -594,7 +618,7 @@ export function TreeViewer({
         )}
 
         {hasLoaded &&
-          deferredNodes.map((node) => (
+          renderedNodes.map((node) => (
             <TreeNode
               key={node.id}
               node={node}
@@ -603,11 +627,7 @@ export function TreeViewer({
               isAllocated={allocatedNodes.has(node.id)}
               isPath={false}
               imageSize={imageSize}
-              onClick={() => {
-                onNodeSelect(node);
-                onNodeAllocate(node);
-                if (lastPointerTypeRef.current === "touch") onNodeTap?.(node);
-              }}
+              onClick={handleNodeClick}
               onHoverStart={showHover}
               onHoverEnd={hideHover}
               describedBy={hoveredNode?.id === node.id ? TOOLTIP_ID : undefined}

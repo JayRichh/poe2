@@ -65,23 +65,22 @@ const TreeNode = React.memo(function TreeNode({
       borderColor: `${colors.border}${Math.round(glowOpacity * 255)
         .toString(16)
         .padStart(2, "0")}`,
-      // PD.39: no will-change, perspective or 3D transform per node. Each one made a
-      // compositor layer, thousands of them, which dominated load and pan time.
-      transform: `scale(${scale})`,
+      // PD.39: no will-change, perspective or transform on resting nodes. Each one is its
+      // own paint chunk or layer, and thousands of them dominated load (Layerize, Paint).
+      transform: scale === 1 ? undefined : `scale(${scale})`,
       // Use CSS custom properties for glow effect
       ["--glow-color" as string]: `rgba(${colors.rgb},${glowOpacity})`,
       ["--glow-size" as string]: `${glowIntensity}px`,
     };
   }, [node.type, isSelected, isHighlighted, isAllocated, isPath, size, scale]);
 
-  // Calculate absolute position in pixels
+  // Centre on the node's point with plain offsets rather than a transform (see above).
   const positionStyle = useMemo(
     () => ({
-      left: `${node.position.x * imageSize.width}px`,
-      top: `${node.position.y * imageSize.height}px`,
-      transform: "translate(-50%, -50%)",
+      left: `${node.position.x * imageSize.width - size / 2}px`,
+      top: `${node.position.y * imageSize.height - size / 2}px`,
     }),
-    [node.position.x, node.position.y, imageSize.width, imageSize.height]
+    [node.position.x, node.position.y, imageSize.width, imageSize.height, size]
   );
 
   const handleClick = (e: React.MouseEvent) => {
@@ -106,7 +105,7 @@ const TreeNode = React.memo(function TreeNode({
       data-node-id={node.id}
       data-allocated={isAllocated ? "true" : "false"}
       className={`absolute cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
-        ${isSelected ? "z-50" : isHighlighted ? "z-40" : isPath ? "z-35" : "z-30"}`}
+        ${isSelected ? "z-50" : isHighlighted ? "z-40" : isPath ? "z-[35]" : ""}`}
       style={positionStyle}
       onClick={handleClick}
       onPointerEnter={(e) => e.pointerType !== "touch" && onHoverStart(node)}
@@ -117,11 +116,10 @@ const TreeNode = React.memo(function TreeNode({
       <div
         className={`
           rounded-full border-2 relative
-          before:absolute before:inset-[-8px] before:rounded-full before:opacity-0
-          before:transition-opacity before:duration-200
           ${
+            // The glow pseudo-element exists only on lit nodes: one per node was ~4,900 extra boxes.
             isSelected || isHighlighted || isPath
-              ? "before:opacity-100 before:bg-[radial-gradient(circle,var(--glow-color)_0%,transparent_70%)]"
+              ? "before:absolute before:inset-[-8px] before:rounded-full before:bg-[radial-gradient(circle,var(--glow-color)_0%,transparent_70%)]"
               : ""
           }
         `}
