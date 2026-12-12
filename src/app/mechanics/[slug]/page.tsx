@@ -1,13 +1,7 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-import { use } from "react";
-
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ContentRenderer } from "~/components/shared/ContentRenderer";
-import { Text } from "~/components/ui/Text";
 
 import { mechanics } from "~/lib/mechanics/data";
 import type { ContentCategory, RelatedContent } from "~/lib/shared/types";
@@ -37,9 +31,38 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export default function MechanicPage({ params }: PageProps) {
-  const resolvedParams = use(params);
-  const slug = resolvedParams.slug as ContentCategory;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const mechanic = mechanics[slug as ContentCategory];
+
+  if (!mechanic) {
+    return {
+      title: "Mechanic Not Found",
+      description: "The requested Path of Exile 2 mechanic guide could not be found.",
+    };
+  }
+
+  return {
+    title: `${mechanic.title} · Game Mechanics`,
+    description: `${mechanic.description.replace(/[.\s]+$/, "")}. A Path of Exile 2 mechanics reference from PoE2 Tools.`,
+    alternates: {
+      canonical: `/mechanics/${slug}`,
+    },
+    openGraph: {
+      title: `${mechanic.title} · POE2 Game Mechanics`,
+      description: mechanic.description,
+      type: "article",
+    },
+  };
+}
+
+// Server component: the page ships no client code of its own; ContentRenderer is the client island (PD.14).
+export default async function MechanicPage({ params }: PageProps) {
+  const slug = (await params).slug as ContentCategory;
   const mechanic = mechanics[slug];
 
   if (!mechanic) {
