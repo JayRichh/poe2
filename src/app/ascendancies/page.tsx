@@ -53,7 +53,7 @@ function AscendancyCard({ ascendancy }: { ascendancy: AscendancyWithMeta }) {
             <Text variant="h3" className="text-xl font-semibold">
               {ascendancy.title}
             </Text>
-            <span className="px-2 py-0.5 text-[10px] rounded-md bg-muted text-foreground/60 whitespace-nowrap">
+            <span className="px-2 py-0.5 text-xs rounded-md bg-muted text-foreground/60 whitespace-nowrap">
               {ascendancy.introduced}
             </span>
           </div>
