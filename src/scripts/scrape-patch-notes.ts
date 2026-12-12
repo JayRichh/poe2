@@ -1,13 +1,9 @@
-import { savePatchNotes, scrapePatchNotes } from "../../scripts/patch-notes-service";
-import type { NewsPost } from "../../scripts/patch-notes-service";
+import {
+  findMalformedNote,
+  savePatchNotes,
+  scrapePatchNotes,
+} from "../../scripts/patch-notes-service";
 import { runMain } from "./scrape-guard";
-
-/** Required fields of a scraped note; returns the first bad id, if any. */
-export function findMalformedNote(posts: NewsPost[]): string | undefined {
-  return posts.find(
-    (p) => !p.id || !p.title || !p.content || Number.isNaN(new Date(p.date).getTime())
-  )?.id;
-}
 
 runMain(async () => {
   console.log("Source: https://www.pathofexile.com/forum/view-forum/2212");

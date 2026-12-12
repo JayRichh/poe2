@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { savePatchNotes } from "../../scripts/patch-notes-service";
+import { findMalformedNote, savePatchNotes } from "../../scripts/patch-notes-service";
 import type { NewsPost } from "../../scripts/patch-notes-service";
 
 const post = (id: string, date: string, content = "x"): NewsPost => ({
@@ -29,5 +29,13 @@ describe("savePatchNotes", () => {
     expect(out.map((p) => p.id)).toEqual(["200", "100", "poe2-0-4-0"]);
     expect(out[1].content).toBe("new");
     fs.rmSync(dir, { recursive: true });
+  });
+});
+
+describe("findMalformedNote (#61)", () => {
+  it("returns the id of a note with no content or a bad date, else undefined", () => {
+    expect(findMalformedNote([post("a", "2026-12-01")])).toBeUndefined();
+    expect(findMalformedNote([post("a", "2026-12-01"), post("b", "2026-12-02", "")])).toBe("b");
+    expect(findMalformedNote([post("c", "not a date")])).toBe("c");
   });
 });
