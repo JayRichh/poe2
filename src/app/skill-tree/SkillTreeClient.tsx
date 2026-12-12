@@ -29,6 +29,7 @@ import { Filters } from "./components/Sidebar/Filters";
 import { NodeDetails } from "./components/Sidebar/NodeDetails";
 import { StatsPanel } from "./components/Sidebar/StatsPanel";
 import { useSkillTree } from "./hooks/useSkillTree";
+import { treeImage } from "./utils/treeImage";
 import { searchNodes } from "./utils/treeUtils";
 
 // The canvas is browser-only and heavy; load it after the page text renders.
@@ -247,6 +248,19 @@ export function SkillTreeClient() {
               </div>
             )}
           </div>
+
+          {/* #68: the tree as TreeViewer first frames it (scale 0.75, natural width 100vw, centred),
+              in the server HTML so it paints before the client code runs. TreeViewer covers it.
+              2px wider so TreeViewer's sub-pixel-larger copy does not become a later LCP entry. */}
+          {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+          <img
+            {...treeImage}
+            aria-hidden
+            loading="eager"
+            fetchPriority="high"
+            crossOrigin="anonymous"
+            className="absolute left-1/2 top-1/2 h-auto w-[calc(75vw+2px)] max-w-none -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none"
+          />
 
           {/* Tree Viewer */}
           <TreeViewer
