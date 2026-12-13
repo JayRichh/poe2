@@ -7,6 +7,7 @@ Thanks for helping. Small, focused pull requests are easiest to review.
 - Start with an issue labelled [good first issue](https://github.com/JayRichh/poe2/labels/good%20first%20issue). [help wanted](https://github.com/JayRichh/poe2/labels/help%20wanted) issues are a step up.
 - Comment on the issue to say you are taking it, so two people do not do the same work.
 - Each issue names the files, a "Check:" line that tells you when it is done, and a hint.
+- Stuck, or not sure which issue fits? Ask in [Discussions](https://github.com/JayRichh/poe2/discussions/categories/q-a).
 
 ## Run it locally
 
