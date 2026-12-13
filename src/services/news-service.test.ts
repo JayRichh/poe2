@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { NewsService, toListPost } from "~/services/news-service";
+import { NewsService, isAvatar, toListPost } from "~/services/news-service";
 
 import type { NewsPost } from "~/types/news";
 
@@ -39,5 +39,14 @@ describe("processedContent", () => {
     const note = await NewsService.getNewsById("4023062");
     expect(note?.content.length).toBeGreaterThan(100_000);
     expect(note?.processedContent?.length).toBeLessThanOrEqual(501);
+  });
+});
+
+describe("isAvatar", () => {
+  it("spots a forum avatar address and leaves a real news picture alone", () => {
+    expect(isAvatar("https://web.poecdn.com/gen/image/WzAsMSx7ImlkIjo1NzIsInNpemUiOiJhdmF0YXIifV0/a41a076c1e/Avatar.webp")).toBe(true);
+    expect(isAvatar("https://web.poecdn.com/gen/image/WzAsMSx7ImlkIjoyNCwic2l6ZSI6ImF2YXRhciJ9XQ/217ae4d1ca/Path_of_Exile_Gallery_Image.webp")).toBe(true);
+    expect(isAvatar("https://web.poecdn.com/public/news/2026-08-27/055Infographic.png")).toBe(false);
+    expect(isAvatar(undefined)).toBe(false);
   });
 });

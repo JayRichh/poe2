@@ -94,9 +94,22 @@ function removeDuplicateImages(content: string, imageUrl: string | undefined): s
   return content.replace(imgRegex, "");
 }
 
+/** Stored posts scraped before the parser fix carry the poster's avatar as their image. */
+export function isAvatar(url: string | undefined): boolean {
+  // poecdn avatar addresses carry [0,1,{"id":N,"size":"avatar"}] as base64 in the path.
+  const spec = url?.match(/\/gen\/image\/([^/]+)\//)?.[1];
+  if (!spec) return false;
+  try {
+    return atob(spec.replace(/-/g, "+").replace(/_/g, "/")).includes('"avatar"');
+  } catch {
+    return false;
+  }
+}
+
 function processNewsContent(news: NewsPost): NewsPost {
   return {
     ...news,
+    imageUrl: isAvatar(news.imageUrl) ? undefined : news.imageUrl,
     processedContent: getFirstParagraph(news.content),
     fullContent: removeDuplicateImages(news.content, news.imageUrl),
   };

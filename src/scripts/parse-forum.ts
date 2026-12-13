@@ -41,9 +41,7 @@ export function parseStaffPost(doc: Document): { content: string; imageUrl?: str
   const post = doc.querySelector("tr.newsPost") ?? doc.querySelector("tr.staff");
   const content = post?.querySelector(".content");
   if (!post || !content) return null;
-  const img =
-    content.querySelector("img")?.getAttribute("src") ??
-    post.querySelector(".avatar img")?.getAttribute("src") ??
-    undefined;
+  // Only a picture from the post body: the poster's avatar is tiny and is not a banner.
+  const img = content.querySelector("img")?.getAttribute("src") ?? undefined;
   return { content: content.innerHTML.trim(), imageUrl: img };
 }

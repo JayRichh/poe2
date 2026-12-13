@@ -90,7 +90,7 @@ export default async function PatchNotePage({ params }: PageProps) {
                 </div>
                 <span className="text-foreground/40">•</span>
                 <span>Patch Notes</span>
-                {news.replies && (
+                {Number(news.replies) > 0 && (
                   <>
                     <span className="text-foreground/40">•</span>
                     <span>{news.replies} replies</span>

@@ -95,7 +95,7 @@ export default async function NewsItemPage({ params }: PageProps) {
                 </div>
                 <span className="text-foreground/40">•</span>
                 <span>{news.type === "announcement" ? "Announcement" : "Patch Note"}</span>
-                {news.replies && (
+                {Number(news.replies) > 0 && (
                   <>
                     <span className="text-foreground/40">•</span>
                     <span>{news.replies} replies</span>
