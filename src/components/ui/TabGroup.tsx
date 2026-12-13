@@ -23,7 +23,7 @@ interface TabGroupProps {
 
 const variants = {
   pills: {
-    tab: "px-4 py-2 rounded-lg",
+    tab: "px-2.5 py-1.5 text-sm rounded-lg",
     active: "bg-primary text-primary-foreground shadow-lg",
     inactive: "hover:bg-primary/10 text-foreground/60",
     container: "p-1 bg-background/50 rounded-xl backdrop-blur-sm",
@@ -94,15 +94,14 @@ export function TabGroup({
 
   return (
     <div className={className}>
-      {/* Tab Headers — horizontally scrollable so many/long tabs never squish
-          or overflow their container on narrow viewports. */}
+      {/* Tab headers share the row and wrap to a second one when they do not fit: no sideways scroll. */}
       <div
         ref={tablistRef}
         role="tablist"
         aria-orientation="horizontal"
         onKeyDown={handleKeyDown}
         className={cn(
-          "flex gap-1 mb-8 overflow-x-auto [scrollbar-width:thin]",
+          "flex flex-wrap gap-1 mb-4",
           styles.container
         )}
       >
@@ -120,7 +119,7 @@ export function TabGroup({
               tabIndex={selected ? 0 : -1}
               onClick={() => handleTabChange(tab.id)}
               className={cn(
-                "relative shrink-0 whitespace-nowrap transition-colors duration-200",
+                "relative flex-1 whitespace-nowrap transition-colors duration-200",
                 "focus:outline-none focus:ring-2 focus:ring-primary/50",
                 styles.tab,
                 selected ? styles.active : styles.inactive
