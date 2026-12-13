@@ -43,6 +43,10 @@ If you change a page's content, bump its date in `src/config/content-dates.ts` s
 
 Open an issue first for anything larger so we can agree on the approach. [CONTRIBUTING.md](CONTRIBUTING.md) covers picking an issue, running the site and opening a pull request.
 
+## Questions
+
+Ask in [Discussions](https://github.com/JayRichh/poe2/discussions/categories/q-a): how a calculator works out a number, where a piece of game data comes from, or how to run or change the code. Bugs and wrong data go in [Issues](https://github.com/JayRichh/poe2/issues).
+
 ## Support
 
 If it helps your builds, a star helps others find it.
