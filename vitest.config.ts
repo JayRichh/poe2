@@ -6,6 +6,8 @@ export default defineConfig({
     environment: "node",
     include: ["src/**/*.test.ts"],
   },
+  // tsconfig sets jsx: "preserve" for Next; transform JSX for the test runner.
+  oxc: { jsx: { runtime: "automatic" } },
   resolve: {
     alias: {
       // Match the tsconfig path alias "~/*" -> "./src/*"

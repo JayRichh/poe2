@@ -5,12 +5,11 @@ import { Text } from "~/components/ui/Text";
 
 import type { ActionSpeedResult, MovementSpeedResult } from "~/lib/speed";
 
+import { fmtPct, fmtSigned } from "./results-text";
+
 interface MovementResultsProps {
   movement: MovementSpeedResult;
 }
-
-const fmtPct = (factor: number) => `${(factor * 100).toFixed(1)}%`;
-const fmtSigned = (percent: number) => `${percent >= 0 ? "+" : ""}${percent}%`;
 
 export function MovementResults({ movement }: MovementResultsProps) {
   return (
