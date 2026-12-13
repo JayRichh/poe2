@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
+
 import { ModifierList } from "~/components/speed-calc/ModifierList";
 import { ActionResults, MovementResults } from "~/components/speed-calc/SpeedResults";
+import { speedResultsText } from "~/components/speed-calc/results-text";
 import { Button } from "~/components/ui/Button";
 import { Card } from "~/components/ui/Card";
 import { Input } from "~/components/ui/Input";
@@ -22,6 +25,20 @@ export function SpeedCalculator() {
     removeModifier,
     reset,
   } = useSpeedCalculator();
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const copy = () =>
+    navigator.clipboard
+      .writeText(speedResultsText(movement, action, state.actionLabel))
+      .then(
+        () => {
+          setCopyState("copied");
+          setTimeout(() => setCopyState("idle"), 2000);
+        },
+        () => {
+          setCopyState("failed");
+          setTimeout(() => setCopyState("idle"), 2000);
+        }
+      );
 
   return (
     <div className="space-y-8">
@@ -127,7 +144,12 @@ export function SpeedCalculator() {
         </div>
       </Card>
 
-      <div className="flex justify-end">
+      <div className="flex justify-end gap-2">
+        <Button variant="ghost" size="sm" onClick={copy}>
+          <span aria-live="polite">
+            {copyState === "copied" ? "Copied" : copyState === "failed" ? "Copy failed" : "Copy results"}
+          </span>
+        </Button>
         <Button variant="ghost" size="sm" onClick={reset}>
           Reset to defaults
         </Button>
