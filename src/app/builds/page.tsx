@@ -8,12 +8,12 @@ const faq = [
   {
     question: "Where does the build data come from?",
     answer:
-      "From a saved snapshot of the top 1000 players in each ladder: Standard, Hardcore, SSF and HC SSF. The snapshot date is shown with the charts.",
+      "From one saved snapshot of the top 1000 players in each Early Access ladder (Standard, Hardcore, SSF and HC SSF), taken on February 27, 2025 during game version 0.1.x. It has not been refreshed since, because no allowed source publishes the ladder.",
   },
   {
     question: "Is this the current meta?",
     answer:
-      "It shows the meta as of the snapshot date. The Path of Exile 2 meta shifts every league, so treat older snapshots as a historical record rather than the current meta.",
+      "No. It predates every league since 0.2.0 and the 1.0 full release, and it has no Huntress, Druid, Duelist or Shadow ascendancies. Read it as a record of the first Early Access ladders.",
   },
 ];
 
@@ -28,15 +28,15 @@ export default function BuildsPage() {
               variant="h2"
               className="tracking-tight mb-2 bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent"
             >
-              POE2 Meta Builds & Class Statistics
+              Early Access Ladder Archive: Class Distribution
             </Text>
             <Text variant="body-lg" className="text-xl text-muted-foreground leading-relaxed">
-              Class distribution among the top 1000 players in each ladder, drawn from a saved ladder
-              snapshot. See the snapshot date below for how current this data is.
+              Class distribution among the top 1000 players in each ladder on February 27, 2025, during
+              Early Access (game version 0.1.x). This is an archive, not the current meta.
             </Text>
             <div className="flex flex-wrap gap-2 text-sm">
               <span className="px-2 py-1 bg-background/95 border border-border/50 rounded">
-                Ladder Snapshot
+                Archived snapshot
               </span>
               <span className="px-2 py-1 bg-background/95 border border-border/50 rounded">
                 Standard, Hardcore, SSF, HC SSF
@@ -48,23 +48,15 @@ export default function BuildsPage() {
           </header>
 
           <section className="p-6 rounded-lg bg-background/95 border border-border/50">
-            <Text variant="h3" className="mb-4">Class Distribution Snapshot</Text>
+            <Text variant="h3" className="mb-4">What this snapshot covers</Text>
             <Text variant="body" className="text-muted-foreground">
               The charts below show which ascendancies were most represented among the top 1000
-              players when this ladder snapshot was captured. The Path of Exile 2 meta shifts every
-              league, so treat older snapshots as a historical record rather than the current meta.
+              players when this snapshot was captured. Classes added later (Huntress, Druid, Duelist
+              and Shadow) are absent because they did not exist yet.
             </Text>
           </section>
 
           <BuildStats />
-
-          <section className="p-6 rounded-lg bg-background/95 border border-border/50">
-            <Text variant="h3" className="mb-4">Build Performance Analysis</Text>
-            <Text variant="body" className="text-muted-foreground">
-              Our statistics are derived from the top 1000 players across Standard, Hardcore, SSF,
-              and HC SSF leagues, showing which builds led each ladder when the snapshot was taken.
-            </Text>
-          </section>
 
           <Faq items={faq} />
         </div>
