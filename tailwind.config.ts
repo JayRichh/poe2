@@ -1,5 +1,6 @@
 // tailwind.config.js
 import { type Config } from "tailwindcss";
+import typography from "@tailwindcss/typography";
 import { type PluginAPI } from "tailwindcss/types/config";
 
 const config: Config = {
@@ -165,6 +166,8 @@ const config: Config = {
     },
   },
   plugins: [
+    // The `prose` classes on news, patch notes, guides and legal pages come from this plugin.
+    typography,
     {
       handler: ({ addComponents, addUtilities }: PluginAPI) => {
         addComponents({
