@@ -27,7 +27,6 @@ function setClipboard(writeText: (text: string) => Promise<void>) {
 }
 
 beforeEach(() => {
-  localStorage.clear();
   container = document.createElement("div");
   document.body.appendChild(container);
   root = createRoot(container);
