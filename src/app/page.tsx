@@ -27,10 +27,6 @@ const ItemsSection = dynamic(
   () => import("~/components/home/ItemsSection").then((m) => m.ItemsSection),
   { loading: fallback("h-[570px] md:h-[520px] lg:h-[540px]") }
 );
-const BuildsPreviewSection = dynamic(
-  () => import("~/components/home/BuildsPreviewSection").then((m) => m.BuildsPreviewSection),
-  { loading: fallback("h-[740px] md:h-[755px] lg:h-[785px]") }
-);
 const PatchNotesSection = dynamic(
   () => import("~/components/home/PatchNotesSection").then((m) => m.PatchNotesSection),
   { loading: fallback("h-[990px]") }
@@ -78,10 +74,6 @@ export default async function HomePage() {
 
       <section className="w-full pb-12 flex justify-center">
         <ItemsSection />
-      </section>
-
-      <section className="w-full py-6 flex justify-center">
-        <BuildsPreviewSection />
       </section>
 
       <section className="w-full py-6 flex justify-center">

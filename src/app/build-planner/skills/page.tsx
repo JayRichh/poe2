@@ -125,6 +125,11 @@ export default function SkillsPage() {
               Clear All
             </Button>
           </div>
+          {/* Issue #59: the per-item grid predates 1.0, where support gems socket into skill gems. */}
+          <Text className="text-sm text-foreground/70">
+            A note-taking grid, not the in-game layout: in Path of Exile 2 1.0 support gems go in the
+            sockets of each skill gem, which this page does not model yet.
+          </Text>
           {GEM_SLOTS.map((item) => (
             <div key={item.name} className="p-4 rounded-lg border border-border/50 space-y-4">
               <Text className="font-medium">{item.name}</Text>

@@ -85,9 +85,9 @@ export const BUILD_LINKS: NavLink[] = [
   {
     id: "statistics",
     href: "/builds",
-    label: "Statistics",
+    label: "Ladder Archive",
     icon: BarChart,
-    description: "Ladder class distribution",
+    description: "Early Access class distribution (Feb 2025)",
   },
 ];
 
@@ -156,7 +156,7 @@ export const SECONDARY_LINKS: NavLink[] = CONTENT_LINKS;
 export const QUICK_LINKS: NavLink[] = [
   { id: "quick-news", href: "/news", label: "Latest News", icon: Newspaper },
   { id: "quick-guides", href: "/guides", label: "Guides", icon: FileText },
-  { id: "quick-statistics", href: "/builds", label: "Ladder Stats", icon: BarChart },
+  { id: "quick-statistics", href: "/builds", label: "Ladder Archive", icon: BarChart },
   { id: "quick-mechanics", href: "/mechanics", label: "Mechanics", icon: Cog },
   { id: "quick-ascendancies", href: "/ascendancies", label: "Ascendancies", icon: Users },
 ];

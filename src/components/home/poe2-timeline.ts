@@ -103,11 +103,10 @@ export const POE2_VERSIONS: Poe2Version[] = [
 
 export const POE2_CURRENT_VERSION = POE2_VERSIONS.find((v) => v.current) ?? POE2_VERSIONS.at(-1)!;
 
-/** 1.0 milestone facts (reference §1.0 launch & ExileCon). */
+/** 1.0 milestone facts (reference §1.0 launch). */
 export const POE2_MILESTONES = {
   gameVersion: GAME_VERSION,
   fullLaunchTarget: "Dec 11, 2026",
-  exileCon: "ExileCon 2026 · Nov 7-8 · Auckland",
 } as const;
 
 /** Live roster counts, derived from the ascendancy data. Drives the GameSystems "classes" copy. */
