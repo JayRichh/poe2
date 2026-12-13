@@ -11,10 +11,10 @@
  * dates below are only their fallback when the feed is empty.
  */
 export const PAGE_LAST_MODIFIED = {
-  "/": "2026-12-12",
+  "/": "2026-12-13",
   "/build-planner": "2026-12-12",
   "/build-planner/equipment": "2026-06-26",
-  "/build-planner/skills": "2026-06-26",
+  "/build-planner/skills": "2026-12-13",
   "/build-planner/stats": "2026-06-26",
   "/build-planner/notes": "2026-06-26",
   "/build-planner/import-export": "2026-06-26",
@@ -22,7 +22,7 @@ export const PAGE_LAST_MODIFIED = {
   "/calculators/dps": "2026-12-12",
   "/calculators/speed": "2026-12-12",
   "/calculators/currency": "2026-12-12",
-  "/builds": "2026-12-12",
+  "/builds": "2026-12-13",
   "/skill-tree": "2026-12-12",
   "/news": "2026-11-18",
   "/news/patch-notes": "2026-11-18",

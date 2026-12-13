@@ -30,7 +30,8 @@ const STATIC_ROUTES = [
   ["/calculators/speed", "monthly", 0.7],
   ["/calculators/currency", "monthly", 0.7],
 
-  ["/builds", "weekly", 0.8],
+  // Archived Early Access ladder snapshot: no allowed source refreshes it (issue #46).
+  ["/builds", "yearly", 0.4],
   ["/skill-tree", "monthly", 0.8],
 
   // Content

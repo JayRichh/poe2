@@ -85,8 +85,7 @@ export function HeroSection({ opacity, scale, y }: HeroSectionProps) {
         className="relative mx-auto mb-8 mt-4 max-w-2xl px-4 text-center leading-relaxed sm:px-0"
       >
         A field guide to Path of Exile 2 in {POE2_MILESTONES.gameVersion} — the major patches,
-        the live class roster, and the tools to plan around them. Builds, DPS, skill tree, and
-        currency, all current.
+        the live class roster, and the tools to plan around them.
       </Text>
 
       {/* Primary actions — real routes only */}
@@ -121,8 +120,6 @@ export function HeroSection({ opacity, scale, y }: HeroSectionProps) {
         <span>
           Launched <span className="font-semibold text-foreground/90">{POE2_MILESTONES.fullLaunchTarget}</span>
         </span>
-        <span aria-hidden className="hidden h-3 w-px bg-border-secondary/60 sm:block" />
-        <span>{POE2_MILESTONES.exileCon}</span>
       </div>
 
       <motion.div
