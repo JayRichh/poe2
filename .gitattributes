@@ -1,0 +1,2 @@
+# Saved pages the scraper tests parse; keep them out of the language bar.
+src/scripts/__fixtures__/*.html linguist-vendored
