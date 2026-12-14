@@ -13,6 +13,9 @@ const toUsPath = (href: string) =>
 const SKIPPED_TAB =
   /\bRef\b|Gemcutting|Tier Level|Drop Level|Modifiers Calc|Passives|Recipes|Penalty|Levels|Content|EndGame Maps|Skills\b/;
 
+/** "<Category> Acronym" tabs list loosely related things, not the category's items (#84). */
+const ACRONYM_TAB = /\bAcronym\b/;
+
 /** Lower-case CDN paths: the form the old file and item-image-mapping.json keys use (the CDN serves both). */
 const lowerUrl = (src: string | null | undefined) => (src ?? "").toLowerCase();
 
@@ -63,7 +66,7 @@ export function parseItemCards(doc: Document): ItemBase[] {
   // Some category pages (Trial_Coins, Pinnacle_Keys) list their cards without tabs (#60).
   if (panes.length === 0) panes.push([doc.body, clean(doc.title.split(" - ")[0])]);
   for (const [pane, name] of panes) {
-    if (!name || SKIPPED_TAB.test(name)) continue;
+    if (!name || SKIPPED_TAB.test(name) || ACRONYM_TAB.test(name)) continue;
     for (const card of Array.from(pane.querySelectorAll(".d-flex.border-top.rounded"))) {
       const item = parseCard(card, name);
       if (!item) continue;

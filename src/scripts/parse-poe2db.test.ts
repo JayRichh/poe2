@@ -50,6 +50,24 @@ describe("poe2db parsers (fixtures saved 2026-12-12)", () => {
     expect(items.every((i) => i.name && i.url && i.icon)).toBe(true);
   });
 
+  it("skips '<Category> Acronym' tabs and keeps other item tabs (#84)", () => {
+    const card = (href: string, name: string) =>
+      `<div class="d-flex border-top rounded"><div class="flex-shrink-0"><img src="x.webp"></div>` +
+      `<div class="flex-grow-1"><a href="${href}">${name}</a></div></div>`;
+    const doc = toDocument(
+      '<ul><li><a class="nav-link" href="#SplinterItem">Splinter Item /1</a></li>' +
+        '<li><a class="nav-link" href="#SplinterAcronym">Splinter Acronym</a></li>' +
+        '<li><a class="nav-link" href="#Essence">Essence /95</a></li></ul>' +
+        '<div class="tab-content">' +
+        `<div id="SplinterItem" class="tab-pane">${card("Real_Splinter", "Real Splinter")}</div>` +
+        `<div id="SplinterAcronym" class="tab-pane">${card("Loose_Thing", "Loose Thing")}</div>` +
+        `<div id="Essence" class="tab-pane">${card("Real_Essence", "Real Essence")}</div>` +
+        "</div>",
+      "https://poe2db.tw/us/Splinters"
+    );
+    expect(parseItemCards(doc).map((i) => i.name)).toEqual(["Real Splinter", "Real Essence"]);
+  });
+
   it("groups Modifiers Calc data into prefix and suffix families", () => {
     const mods = parseModifiers(wands);
     expect(mods.length).toBeGreaterThan(10);
