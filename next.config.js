@@ -214,7 +214,7 @@ const nextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; frame-src 'self' https://vercel.live/ https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'none'; object-src 'none';",
+              "default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; frame-src 'self' https://vercel.live/ https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://ep2.adtrafficquality.google; connect-src 'self' https:; frame-ancestors 'none'; base-uri 'none'; object-src 'none';",
           },
         ],
       },

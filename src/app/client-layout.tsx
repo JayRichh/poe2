@@ -70,7 +70,8 @@ export default function ClientLayout({
     const script = document.createElement("script");
     script.async = true;
     script.nonce = nonce;
-    script.src = "//gc.zgo.at/count.js";
+    // Explicit https: a protocol-relative src loads over http on an http origin, which the CSP refuses (#57).
+    script.src = "https://gc.zgo.at/count.js";
     script.dataset.goatcounter = "https://poe2.goatcounter.com/count";
     document.head.appendChild(script);
 
