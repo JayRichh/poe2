@@ -16,6 +16,8 @@ export interface NewsPost {
   fullContent?: string;
   /** Set by toListPost when `content` holds only the opening of the body. */
   contentCut?: boolean;
+  /** Where `content` was read from, when that is not `url` (a poe2db copy of the notes). */
+  source?: string;
 }
 
 export type PatchNote = NewsPost;
