@@ -8,6 +8,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { NewsLayout } from "~/components/news/NewsLayout";
+import { PatchNoteSource } from "~/components/news/PatchNoteSource";
 import { Text } from "~/components/ui/Text";
 
 import { JsonLd } from "~/components/seo/JsonLd";
@@ -120,6 +121,8 @@ export default async function PatchNotePage({ params }: PageProps) {
                   className="mt-8 prose prose-invert max-w-none"
                   dangerouslySetInnerHTML={{ __html: demoteH1(sanitizeHtml(news.content)) }}
                 />
+
+                <PatchNoteSource source={news.source} />
 
                 {/* Back to Patch Notes Link */}
                 <div className="mt-12 pt-6 border-t border-border/30">
