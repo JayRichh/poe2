@@ -91,22 +91,56 @@ export function findMalformedNote(posts: NewsPost[]): string | undefined {
   )?.id;
 }
 
-/** The forum note for a poe2db version page: its title names the version ("Content Update 1.0.0"). */
+const POE2DB_VERSION_URL_RE = /^https:\/\/poe2db\.tw\/us\/(Version_[\w.]+)$/;
+
+/** Canonical poe2db URL for a `Version_<x>` page name. */
+export function poe2dbVersionUrl(page: string): string {
+  return `${POE2DB_BASE}/us/${page}`;
+}
+
+/** `Version_<x>` page names already attached via `source` on stored patch notes. */
+export function attachedPoe2dbVersionPages(notes: NewsPost[]): string[] {
+  const pages: string[] = [];
+  for (const note of notes) {
+    if (note.type !== "patch-note" || !note.source) continue;
+    const match = note.source.match(POE2DB_VERSION_URL_RE);
+    if (match?.[1]) pages.push(match[1]);
+  }
+  return [...new Set(pages)];
+}
+
+/**
+ * The forum note for a poe2db version page: its title names the version ("Content Update 1.0.0").
+ * Matches both unattached pointer posts and notes already sourced from that same poe2db page
+ * so subsequent runs can refresh the body when poe2db adds new lines (#85).
+ */
 export function noteForVersion(notes: NewsPost[], page: string): NewsPost | undefined {
   const version = page.replace(/^Version_/, "").replace(/\./g, "\\.");
   const re = new RegExp(`(^|\\s)${version}(\\s|$)`);
-  return notes.find((n) => n.type === "patch-note" && !n.source && re.test(n.title));
+  const expectedSource = poe2dbVersionUrl(page);
+  return notes.find(
+    (n) =>
+      n.type === "patch-note" &&
+      (!n.source || n.source === expectedSource) &&
+      re.test(n.title)
+  );
 }
 
 /**
  * From 1.0.0 the forum holds only a pointer post per release. For each Version_<x> page the
- * poe2db home page links, the matching pointer post gets the full notes from poe2db as its
- * content, keeping its forum id, title and date. A page with no matching forum post is
- * skipped: its date would not come from a source.
+ * poe2db home page links (as well as any previously attached poe2db Version_<x> pages), the
+ * matching pointer post gets the full notes from poe2db as its content, keeping its forum id,
+ * title and date. Entries whose content and source are unchanged are omitted so callers leave
+ * patch-notes.json untouched. A page with no matching forum post is skipped: its date would
+ * not come from a source.
  */
-export async function attachPoe2dbNotes(notes: NewsPost[]): Promise<NewsPost[]> {
+export async function attachPoe2dbNotes(
+  notes: NewsPost[],
+  fetchHtml: (url: string) => Promise<string> = politeFetch
+): Promise<NewsPost[]> {
   const home = `${POE2DB_BASE}/us/`;
-  const pages = parseVersionPages(toDocument(await politeFetch(home), home));
+  const homePages = parseVersionPages(toDocument(await fetchHtml(home), home));
+  const pages = [...new Set([...homePages, ...attachedPoe2dbVersionPages(notes)])];
   const updated: NewsPost[] = [];
   for (const page of pages) {
     const note = noteForVersion(notes, page);
@@ -114,9 +148,10 @@ export async function attachPoe2dbNotes(notes: NewsPost[]): Promise<NewsPost[]> 
       console.error(`${page}: no forum post names this version; skipped`);
       continue;
     }
-    const url = `${POE2DB_BASE}/us/${page}`;
-    const content = parseVersionNotes(toDocument(await politeFetch(url), url));
+    const url = poe2dbVersionUrl(page);
+    const content = parseVersionNotes(toDocument(await fetchHtml(url), url));
     if (!content) throw new Error(`${url}: no notes body found (markup change?)`);
+    if (note.content === content && note.source === url) continue;
     updated.push({ ...note, content, source: url });
   }
   return updated;
