@@ -3,6 +3,10 @@ import { NextResponse } from "next/server";
 
 import { NewsService } from "~/services/news-service";
 
+// Query params and scraped titles/previews go into application/xml: escape them so they stay text (no injected elements, no CDATA break-out).
+const escapeXml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!);
+
 export async function GET(request: Request) {
   const baseUrl = "https://www.poe2.dev";
   const { searchParams } = new URL(request.url);
@@ -37,10 +41,10 @@ export async function GET(request: Request) {
 
       return `
   <item>
-    <title>${news.title}</title>
+    <title>${escapeXml(news.title)}</title>
     <link>${baseUrl}${path}</link>
     <guid isPermaLink="true">${baseUrl}${path}</guid>
-    <description><![CDATA[${news.processedContent || news.content || news.title}]]></description>
+    <description>${escapeXml(news.processedContent || news.content || news.title)}</description>
     <pubDate>${formatDate(news.date)}</pubDate>
     <category>${news.type === "patch-note" ? "Patch Notes" : "Announcements"}</category>
   </item>`;
@@ -54,7 +58,7 @@ export async function GET(request: Request) {
   xmlns:dc="http://purl.org/dc/elements/1.1/"
 >
 <channel>
-  <title>POE2 Tools - ${type ? `${type.charAt(0).toUpperCase() + type.slice(1)} Feed` : "All Updates"}</title>
+  <title>POE2 Tools - ${type ? escapeXml(`${type.charAt(0).toUpperCase() + type.slice(1)} Feed`) : "All Updates"}</title>
   <link>${baseUrl}</link>
   <description>Latest news, patch notes, and updates for Path of Exile 2 tools including build planner, DPS calculator, and skill tree planner.</description>
   <language>en</language>
