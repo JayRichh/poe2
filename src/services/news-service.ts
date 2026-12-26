@@ -17,6 +17,7 @@ export interface MajorVersionGroup {
  * Sourced from docs/poe2-2026-reference.md section 1.
  */
 const VERSION_CODENAMES: Record<string, string> = {
+  "1.0": "Full Release / Conquerors of Wraeclast",
   "0.5": "Return of the Ancients / Forbidden Rites",
   "0.4": "The Last of the Druids",
   "0.3": "The Third Edict",

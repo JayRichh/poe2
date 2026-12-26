@@ -7,12 +7,12 @@
  * Roster) — the verified 2026 reference. Do NOT invent values here; update
  * only against that doc / official patch notes.
  *
- * Live game: 1.0.0, the full release, free to play from Dec 11 2026 (PST), per
+ * Live game: 1.0.1 (Dec 23 2026). 1.0.0 was the full release, free to play from Dec 11 2026 (PST), per
  * forum threads 3999366 and 4022317 and the grindinggear/poe2-skilltree-export
  * tag 1.0.0. The last Early Access patch was 0.5.5h (Nov 18 2026, thread 4016665).
  */
 
-import { GAME_VERSION } from "~/config/game-version";
+import { FULL_RELEASE_VERSION, GAME_VERSION } from "~/config/game-version";
 import { ascendanciesWithMeta, baseClasses } from "~/lib/ascendancies/data";
 
 export interface Poe2Version {
@@ -90,13 +90,23 @@ export const POE2_VERSIONS: Poe2Version[] = [
     ],
   },
   {
-    version: GAME_VERSION,
+    version: FULL_RELEASE_VERSION,
     date: "Dec 11, 2026",
     codename: "Full Release",
-    current: true,
+    league: "Conquerors of Wraeclast",
     headlines: [
       "Free to play, with a six-act campaign (forum thread 4022317)",
       "Duelist (Master at Arms, Knight) and Shadow (Assassin, Infiltrator) ascendancies (official 1.0.0 tree export)",
+    ],
+  },
+  {
+    version: GAME_VERSION,
+    date: "Dec 23, 2026",
+    codename: "Conquerors of Wraeclast",
+    current: true,
+    headlines: [
+      "Traps, crossbows and Cyclone buffed; new Witch and Sorceress passive clusters",
+      "New Toxic Residue and Scattered Fragments supports; harder, better-rewarded Sevira fight",
     ],
   },
 ];
@@ -106,6 +116,7 @@ export const POE2_CURRENT_VERSION = POE2_VERSIONS.find((v) => v.current) ?? POE2
 /** 1.0 milestone facts (reference §1.0 launch). */
 export const POE2_MILESTONES = {
   gameVersion: GAME_VERSION,
+  fullReleaseVersion: FULL_RELEASE_VERSION,
   fullLaunchTarget: "Dec 11, 2026",
 } as const;
 

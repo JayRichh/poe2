@@ -155,3 +155,16 @@ describe("poe2db keywords (markup saved 2026-12-13)", () => {
     ]);
   });
 });
+
+describe("parseItemCards placeholders", () => {
+  it("skips the game's [DNT] rows", () => {
+    const card = (name: string) =>
+      `<div class="d-flex border-top rounded"><div class="flex-shrink-0"><img src="x.webp"></div>` +
+      `<div class="flex-grow-1"><a href="/us/${name.length}">${name}</a></div></div>`;
+    const doc = toDocument(
+      `<title>Staves - PoE2DB</title>${card("[DNT-UNUSED] Unused Staff")}${card("Ashen Staff")}`,
+      "https://poe2db.tw/us/Staves"
+    );
+    expect(parseItemCards(doc).map((i) => i.name)).toEqual(["Ashen Staff"]);
+  });
+});

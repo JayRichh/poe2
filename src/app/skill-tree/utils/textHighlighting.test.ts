@@ -67,7 +67,7 @@ describe("highlighting from keywords.json and skills.json", () => {
   });
 });
 
-describe("loadTreeData on the shipped 1.0.0 files", () => {
+describe("loadTreeData on the shipped 1.0.1 files", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("leaves no markup in any stat line and types masteries as mastery", async () => {
@@ -78,14 +78,14 @@ describe("loadTreeData on the shipped 1.0.0 files", () => {
 
     const data = await loadTreeData();
     const nodes = Object.values(data.nodes);
-    expect(nodes).toHaveLength(5422);
+    expect(nodes).toHaveLength(5459);
 
     const leftovers = nodes.flatMap((n) => n.description).filter((line) => /[[\]{}<>]/.test(line));
     expect(leftovers).toEqual([]);
 
-    expect(nodes.filter((n) => n.type === "mastery")).toHaveLength(414);
+    expect(nodes.filter((n) => n.type === "mastery")).toHaveLength(416);
     expect(data.nodes["slowed_enemies23_"].type).toBe("notable");
-    expect(nodes.filter((n) => n.description.length === 0)).toHaveLength(541);
+    expect(nodes.filter((n) => n.description.length === 0)).toHaveLength(550);
 
     const timeSnap = nodes.find((n) => n.description.includes("Grants Skill: Time Snap"));
     expect(timeSnap?.skills.map((s) => s.name)).toEqual(["Time Snap"]);

@@ -2,13 +2,18 @@
 
 import { Plus, Trash2 } from "lucide-react";
 
+import { useId, useMemo } from "react";
+
 import { Button } from "~/components/ui/Button";
 import { Input } from "~/components/ui/Input";
 import { Text } from "~/components/ui/Text";
 
+import { useItemsForSlot } from "~/hooks/useItems";
+import { ITEM_INDEX_SLOT, lookupNames } from "~/lib/equipment/slots";
 import { cn } from "~/utils/cn";
 
 import {
+  type EquipmentSlotId,
   type EquippedItem,
   type ItemMod,
   type ItemStatKey,
@@ -20,6 +25,7 @@ import {
 import { RARITY_STYLES } from "./rarity";
 
 interface ItemEditorProps {
+  slot: EquipmentSlotId;
   slotLabel: string;
   item?: EquippedItem;
   onChange: (item: EquippedItem) => void;
@@ -34,7 +40,11 @@ function newId(): string {
 const selectClass =
   "h-9 rounded-md border border-border/50 bg-background px-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50";
 
-export function ItemEditor({ slotLabel, item, onChange, onClear }: ItemEditorProps) {
+export function ItemEditor({ slot, slotLabel, item, onChange, onClear }: ItemEditorProps) {
+  const listId = useId();
+  const { data: indexed } = useItemsForSlot(ITEM_INDEX_SLOT[slot]);
+  const { uniques, bases } = useMemo(() => lookupNames(indexed ?? []), [indexed]);
+
   if (!item) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/50 p-8 text-center">
@@ -91,8 +101,19 @@ export function ItemEditor({ slotLabel, item, onChange, onClear }: ItemEditorPro
           <span className="text-xs font-medium text-foreground-secondary">Item name</span>
           <Input
             value={item.name}
-            placeholder="e.g. Soul Taker"
-            onChange={(e) => patch({ name: e.target.value })}
+            placeholder="Type a name or pick a unique"
+            list={`${listId}-uniques`}
+            onChange={(e) =>
+              patch({
+                name: e.target.value,
+                // Leaving a listed unique's name undoes the rarity that picking it set.
+                ...(uniques.includes(e.target.value)
+                  ? { rarity: "unique" as const }
+                  : uniques.includes(item.name)
+                    ? { rarity: "rare" as const }
+                    : {}),
+              })
+            }
             className={cn("font-medium", rarityStyle.text)}
           />
         </label>
@@ -114,7 +135,8 @@ export function ItemEditor({ slotLabel, item, onChange, onClear }: ItemEditorPro
           <span className="text-xs font-medium text-foreground-secondary">Base type</span>
           <Input
             value={item.baseType ?? ""}
-            placeholder="e.g. Siege Axe"
+            placeholder="Type or pick a base"
+            list={`${listId}-bases`}
             onChange={(e) => patch({ baseType: e.target.value })}
           />
         </label>
@@ -130,6 +152,17 @@ export function ItemEditor({ slotLabel, item, onChange, onClear }: ItemEditorPro
           />
         </label>
       </div>
+
+      <datalist id={`${listId}-uniques`}>
+        {uniques.map((name) => (
+          <option key={name} value={name} />
+        ))}
+      </datalist>
+      <datalist id={`${listId}-bases`}>
+        {bases.map((name) => (
+          <option key={name} value={name} />
+        ))}
+      </datalist>
 
       {/* Mods */}
       <div className="space-y-2">

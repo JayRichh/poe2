@@ -74,23 +74,23 @@ class ItemsService {
   searchItems(query: string): ItemBase[] {
     if (!query.trim()) return [];
 
-
-    const searchRegex = new RegExp(query, "i");
+    const needle = query.trim().toLowerCase();
+    const has = (text: string) => text.toLowerCase().includes(needle);
     const results: ItemBase[] = [];
 
     // Search in all slots
     this.itemsBySlot.forEach((items) => {
       items.forEach((item) => {
         const matches =
-          searchRegex.test(item.name) ||
-          searchRegex.test(item.category) ||
-          (item.modifiers && item.modifiers.some((mod: string) => searchRegex.test(mod))) ||
-          (item.description && searchRegex.test(item.description)) ||
+          has(item.name) ||
+          has(item.category) ||
+          (item.modifiers && item.modifiers.some((mod: string) => has(mod))) ||
+          (item.description && has(item.description)) ||
           (item.grantedSkill &&
-            (searchRegex.test(item.grantedSkill.name) ||
+            (has(item.grantedSkill.name) ||
               (item.grantedSkill.description &&
-                searchRegex.test(item.grantedSkill.description)))) ||
-          (item.tabSource && searchRegex.test(item.tabSource));
+                has(item.grantedSkill.description)))) ||
+          (item.tabSource && has(item.tabSource));
 
         if (matches) {
           results.push(item);

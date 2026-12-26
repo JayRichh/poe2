@@ -39,6 +39,7 @@ const ITEM_GROUPS: ItemGroup[] = [
       "Two_Hand_Maces",
       "Quarterstaves",
       "Crossbows",
+      "Talismans",
       "Traps",
       "Fishing_Rods",
     ],

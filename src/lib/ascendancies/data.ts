@@ -6,7 +6,7 @@
 // (Duelist, Shadow and their ascendancies) use only notable names and class
 // attributes from the export, plus forum thread 4022027 for the Infiltrator.
 
-import { DATA_VERSION, GAME_VERSION } from "~/config/game-version";
+import { DATA_VERSION, FULL_RELEASE_VERSION } from "~/config/game-version";
 
 export const POE2_DATA_VERSION = DATA_VERSION.ascendancies;
 
@@ -15,7 +15,7 @@ export const POE2_DATA_VERSION = DATA_VERSION.ascendancies;
  * were written from the 1.0 export; the older descriptions date from 0.5.x.
  */
 export function descriptionVersion(ascendancy: Pick<Ascendancy, "introduced">): string {
-  return ascendancy.introduced === GAME_VERSION ? GAME_VERSION : DATA_VERSION.ascendancyDescriptions;
+  return ascendancy.introduced === FULL_RELEASE_VERSION ? FULL_RELEASE_VERSION : DATA_VERSION.ascendancyDescriptions;
 }
 
 /** Key features and mechanics that name a damage type, for the card's damage line. */

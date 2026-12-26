@@ -8,7 +8,7 @@ import type {
 
 import { DATA_VERSION } from "~/config/game-version";
 
-// Data verified against PoE2 0.5.x ("Return of the Ancients"). See
+// Written against PoE2 0.5.x, corrected from the 1.0.0 to 1.0.1 patch notes. See
 // docs/poe2-2026-reference.md. Note: the "game mechanics" reference categories
 // (damage-types, status-effects, character-stats, economy) live under /mechanics
 // and are intentionally NOT duplicated here as empty guide stubs.
@@ -31,7 +31,7 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
           "CTRL + click The Hooded One to automatically ID inventory",
           "Hold SHIFT on skill tree nodes to see stat changes before committing",
           "CTRL + ENTER opens whisper to last message sender",
-          "Press P to pause game in solo play while allowing chat",
+          "Press P to pause game in solo play while allowing chat; since 1.0.0 you can check your inventory, character and skills while paused",
         ],
       },
     ],
@@ -104,11 +104,11 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         title: "Defense & Attributes",
         content: [
           "In PoE2 each point of Strength grants +2 Maximum Life (a flat bonus, not a percentage)",
-          "Dexterity grants +5 Accuracy Rating per point and does NOT grant Evasion",
+          "Dexterity grants +6 Accuracy Rating per point and does NOT grant Evasion",
           "Intelligence grants +2 Mana per point and does NOT grant Energy Shield",
           "Spirit is a separate resource that pays reservations for auras, heralds and persistent minions",
           "Travel the passive tree through Strength nodes when you need more life",
-          "Use The Hooded One to respec passives in town",
+          "Use The Hooded One to respec passives in town, or to reshape a skill or support gem into an uncut gem for gold (1.0.0)",
           "Slows apply to action speed and provide a significant defensive layer",
         ],
       },
@@ -155,7 +155,7 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
           "Armour pieces and weapons can have rune sockets for stat runes",
           "Runes provide powerful stats like elemental resistance or maximum life",
           "Skills come from Uncut Skill Gems; supports link into a skill's support sockets",
-          "Use Jeweller's Orbs to add support sockets to a skill (max 5: Lesser=3, Greater=4, Perfect=5)",
+          "Use Jeweller's Orbs to add support sockets to a skill (max 5: Lesser=3, Greater=4, Perfect=5); reshaping a gem takes it back to 2 sockets",
           "Support gems carry tiers gated by your Uncut Support Gem level (1-3); the one-copy-per-character limit was removed in 0.3.0",
           "Salvage quality/socketed gear at the salvage bench for crafting shards",
         ],
@@ -291,7 +291,7 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
           "Waystones are your map keys, ranging Tier I-XVI (T16 only via corrupting a T15)",
           "As of 0.5.0 Waystones must be identified before they can be run",
           "Use Precursor Towers to reveal the Atlas and apply Tablets to nearby maps",
-          "The Atlas Passive Tree has 300+ nodes and can be freely re-allocated",
+          "Since 1.0.0 the core Atlas Passive Tree takes 75 points to fill, earned from fortress maps with icons and from quest objectives",
           "Don't waste currency over-rolling low-tier maps",
           "Run Citadels carefully - they lead toward pinnacle bosses",
         ],
