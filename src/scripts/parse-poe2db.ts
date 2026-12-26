@@ -69,7 +69,8 @@ export function parseItemCards(doc: Document): ItemBase[] {
     if (!name || SKIPPED_TAB.test(name) || ACRONYM_TAB.test(name)) continue;
     for (const card of Array.from(pane.querySelectorAll(".d-flex.border-top.rounded"))) {
       const item = parseCard(card, name);
-      if (!item) continue;
+      // "[DNT]" marks the game's own unused placeholders.
+      if (!item || item.name.startsWith("[DNT")) continue;
       const key = `${item.name}|${item.url}|${item.grantedSkill?.name ?? ""}`;
       if (seen.has(key)) continue;
       seen.add(key);

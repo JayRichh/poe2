@@ -20,6 +20,8 @@ export const CATEGORY_TO_SLOT: Record<string, EquipmentSlot> = {
   Two_Hand_Maces: "mainhand",
   Quarterstaves: "mainhand",
   Crossbows: "mainhand",
+  Talismans: "mainhand",
+  Traps: "mainhand",
 
   // Off-hand
   Shields: "offhand",

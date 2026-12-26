@@ -194,7 +194,7 @@ export function SkillTreeClient() {
         </SidePanel>
 
         {/* Tree Viewer Container */}
-        <div className="flex-1 min-w-0 relative">
+        <div className="flex-1 min-w-0 relative overflow-hidden">
           {/* Data version badge */}
           <div className="absolute top-4 left-4 z-50">
             <span

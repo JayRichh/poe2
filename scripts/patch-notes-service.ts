@@ -116,7 +116,8 @@ export function attachedPoe2dbVersionPages(notes: NewsPost[]): string[] {
  */
 export function noteForVersion(notes: NewsPost[], page: string): NewsPost | undefined {
   const version = page.replace(/^Version_/, "").replace(/\./g, "\\.");
-  const re = new RegExp(`(^|\\s)${version}(\\s|$)`);
+  // poe2db writes 1.0.0C where GGG writes 1.0.0c.
+  const re = new RegExp(`(^|\\s)${version}(\\s|$)`, "i");
   const expectedSource = poe2dbVersionUrl(page);
   return notes.find(
     (n) =>
@@ -132,7 +133,8 @@ export function noteForVersion(notes: NewsPost[], page: string): NewsPost | unde
  * matching pointer post gets the full notes from poe2db as its content, keeping its forum id,
  * title and date. Entries whose content and source are unchanged are omitted so callers leave
  * patch-notes.json untouched. A page with no matching forum post is skipped: its date would
- * not come from a source.
+ * not come from a source. Add such a release to patch-notes.json by hand with its date and
+ * `source`; later runs then refresh its text.
  */
 export async function attachPoe2dbNotes(
   notes: NewsPost[],
@@ -140,7 +142,8 @@ export async function attachPoe2dbNotes(
 ): Promise<NewsPost[]> {
   const home = `${POE2DB_BASE}/us/`;
   const homePages = parseVersionPages(toDocument(await fetchHtml(home), home));
-  const pages = [...new Set([...homePages, ...attachedPoe2dbVersionPages(notes)])];
+  const attached = new Set(attachedPoe2dbVersionPages(notes));
+  const pages = [...new Set([...homePages, ...attached])];
   const updated: NewsPost[] = [];
   for (const page of pages) {
     const note = noteForVersion(notes, page);
@@ -149,8 +152,16 @@ export async function attachPoe2dbNotes(
       continue;
     }
     const url = poe2dbVersionUrl(page);
-    const content = parseVersionNotes(toDocument(await fetchHtml(url), url));
-    if (!content) throw new Error(`${url}: no notes body found (markup change?)`);
+    let content: string;
+    try {
+      content = parseVersionNotes(toDocument(await fetchHtml(url), url));
+      if (!content) throw new Error(`${url}: no notes body found (markup change?)`);
+    } catch (error) {
+      if (!attached.has(page)) throw error;
+      // A dead page must not lose the other notes in the run (#103).
+      console.error(`${page}: refresh failed, stored note kept (${error})`);
+      continue;
+    }
     if (note.content === content && note.source === url) continue;
     updated.push({ ...note, content, source: url });
   }

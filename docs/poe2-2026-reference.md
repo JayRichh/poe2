@@ -37,4 +37,17 @@ Full release: Path of Exile 2 launches as a free-to-play action RPG on December 
 | Infiltrator: thief and covert operative; Poison, Chaos, Shades, dart traps, mechanical Totems, Kalguuran armour magic | forum thread 4022027 |
 | Last Early Access patch: 0.5.5h | forum thread 4016665 (Nov 18 2026) |
 
-Not confirmed from an official source here, so not written on the site: the 1.0.0 patch notes, the 1.0 league name, crit changes, interludes.
+Not confirmed from an official source here, so not written on the site: crit changes.
+
+## 1.0.0 to 1.0.1 facts used on the site (added 2026-12-27)
+
+| Fact | Source |
+|---|---|
+| Exposure applies -30% to Elemental Resistances unless otherwise specified (was -20%) | poe2db.tw/us/Version_1.0.0 |
+| Base durations: Poison 4 s (was 2), Ignite 5 s (was 4), Bleeding 8 s on monsters (was 5) | poe2db.tw/us/Version_1.0.0 |
+| Interludes removed; characters in them moved to Kingsmarch | poe2db.tw/us/Version_1.0.0 |
+| The Hooded One reshapes skill and support gems into uncut gems for gold; its sockets go back to 2 | poe2db.tw/us/Version_1.0.0, Version_1.0.0C |
+| League name: Conquerors of Wraeclast | poe2db.tw/us/Version_1.0.0 |
+| Dexterity grants +6 Accuracy Rating per point | poe2db.tw/us/Accuracy |
+| Passive tree 1.0.1: 5,459 nodes, 6,462 connections | grindinggear/poe2-skilltree-export commit 1a72b08 (2026-12-23) |
+| 1.0.0b, 1.0.0c and 1.0.1 dates: Dec 14, Dec 17 and Dec 23 2026 | poecaddy.com/patch-notes; 1.0.0c and 1.0.1 also match the tree export commits. GGG's own posts load from an API that its robots.txt disallows |

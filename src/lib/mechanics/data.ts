@@ -9,8 +9,8 @@ import { DATA_VERSION } from "~/config/game-version";
 
 import speedKeywords from "../../../public/data/speed-keywords.json";
 
-// Mechanics reference for Path of Exile 2, verified against live 0.5.x
-// (0.5.0 "Return of the Ancients", 0.5.5 "Forbidden Rites"). Source of truth: docs/poe2-2026-reference.md
+// Mechanics reference for Path of Exile 2, written against 0.5.x (0.5.0 "Return of the
+// Ancients", 0.5.5 "Forbidden Rites") and corrected from the 1.0.0 to 1.0.1 patch notes. Source of truth: docs/poe2-2026-reference.md
 // (cross-checked vs maxroll, poe2db, official patch notes, poewiki/poe2wiki).
 // Image fields were intentionally removed: they pointed at /public/mechanics/*
 // assets that do not exist and rendered as 404s.
@@ -49,9 +49,9 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
           {
             title: "Damaging Ailments",
             content: [
-              "Ignite deals fire damage over time and is built up through the Flammability debuff: roughly each 5% of a target's ailment threshold dealt as fire adds about 1% chance to ignite, and at 100% Flammability all fire hits ignite. This replaces the old flat per-hit ignite chance.",
-              "Poison stacks as chaos damage over time. Its base damage is commonly cited as around 20% of the combined physical and chaos damage of the hit per second (this exact coefficient is single-source and should be treated as approximate).",
-              "Bleed deals physical damage over time and remains a static chance-based ailment rather than a threshold-scaled one.",
+              "Ignite deals fire damage over time and is built up through the Flammability debuff: roughly each 5% of a target's ailment threshold dealt as fire adds about 1% chance to ignite, and at 100% Flammability all fire hits ignite. Ignite lasts 5 seconds by default since 1.0.0 (previously 4). This replaces the old flat per-hit ignite chance.",
+              "Poison stacks as chaos damage over time. Its base damage is commonly cited as around 20% of the combined physical and chaos damage of the hit per second (this exact coefficient is single-source and should be treated as approximate). It lasts 4 seconds by default since 1.0.0 (previously 2).",
+              "Bleed deals physical damage over time and remains a static chance-based ailment rather than a threshold-scaled one. By default it lasts 8 seconds on monsters since 1.0.0 (previously 5) and 5 seconds on players.",
             ],
           },
           {
@@ -112,7 +112,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
           {
             title: "Resistance, Exposure & Penetration",
             content: [
-              "Exposure applies a flat reduction to a single elemental resistance (commonly -20% for a few seconds). Multiple Exposures of the same element do not stack - only the strongest applies; different elements stack independently.",
+              "Exposure applies a flat reduction to a single elemental resistance (-30% unless the source says otherwise since 1.0.0, previously -20%). Multiple Exposures of the same element do not stack - only the strongest applies; different elements stack independently.",
               "Exposure and curses such as Elemental Weakness stack additively as resistance reductions and can push a resistance negative. Penetration is applied last, after all other resistance modifiers.",
               "Key PoE2 difference: penetration does nothing once effective resistance is 0 or negative. Use exposure and curses to push resistance toward 0, then penetration to finish the gap.",
             ],
@@ -144,7 +144,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
         title: "Core Attributes",
         content: [
           "PoE2's three core attributes grant only flat bonuses - they do not give the percentage scaling they did in PoE1.",
-          "Strength grants +2 Maximum Life per point (a flat bonus, with no melee or other damage). Dexterity grants +5 Accuracy Rating per point and does NOT grant Evasion. Intelligence grants +2 Mana per point and does NOT grant Energy Shield.",
+          "Strength grants +2 Maximum Life per point (a flat bonus, with no melee or other damage). Dexterity grants +6 Accuracy Rating per point and does NOT grant Evasion. Intelligence grants +2 Mana per point and does NOT grant Energy Shield.",
           "Spirit is a separate resource, not a scaled attribute. It pays reservations for persistent effects such as auras, heralds, permanent minions and persistent buffs. Base Spirit comes from late-campaign quest rewards, gear (sceptres in particular) and passives - it does not scale from Strength, Dexterity or Intelligence.",
         ],
         subsections: [
@@ -181,7 +181,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
           {
             title: "Block & Deflection",
             content: [
-              "Base maximum Block is 50% in 0.5.x (it was 75% at beta). Specific modifiers can raise the cap toward an absolute 90%, but some sources of higher block still let a portion of the hit through.",
+              "Base maximum Block is 50% (it was 75% at beta). Specific modifiers can raise the cap toward an absolute 90%, but some sources of higher block still let a portion of the hit through.",
               "Deflection is a newer layer. Chance to Deflect = 150 x (1 - A / (A + 0.12 x D)), capped at 95%, where A is the attacker's Accuracy Rating and D is your Deflection Rating. A successful deflect reduces that hit's damage by 40%, and unlike Evasion it works against boss attacks.",
             ],
           },
@@ -404,7 +404,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
           {
             title: "Attributes & Spirit",
             content: [
-              "Strength (+2 life each), Dexterity (+5 accuracy each) and Intelligence (+2 mana each) only give flat bonuses, so meet gem and gear requirements without expecting PoE1-style percentage scaling.",
+              "Strength (+2 life each), Dexterity (+6 accuracy each) and Intelligence (+2 mana each) only give flat bonuses, so meet gem and gear requirements without expecting PoE1-style percentage scaling.",
               "Budget Spirit for the auras, heralds and persistent minions you want to run, since it is a limited reservation resource sourced from quests, gear and passives.",
             ],
           },
@@ -473,8 +473,8 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
         title: "Campaign Structure",
         content: [
           "The 1.0 full release has a six-act campaign (official announcement, forum thread 4022317).",
-          "Through 0.5.x the campaign was 4 Acts plus 3 Interludes (Curse of Holten, The Stolen Barya, Doryani's Contingency). The old 'Cruel' second playthrough was removed in 0.3.0 - you no longer replay the campaign on a harder difficulty.",
-          "In 0.5.x, finishing the Acts and Interludes unlocked the Atlas and endgame mapping at roughly character level 65.",
+          "1.0.0 removed the three Interludes that followed Act 4 in Early Access. Characters who were in the Interludes moved back to Kingsmarch, the Act 4 town, to play the new Acts 5 and 6. The old 'Cruel' second playthrough was removed in 0.3.0 - you no longer replay the campaign on a harder difficulty.",
+          "Finishing the campaign unlocks the Atlas and endgame mapping.",
         ],
         subsections: [
           {

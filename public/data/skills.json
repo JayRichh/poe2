@@ -1146,7 +1146,7 @@
   },
   "Tornado Shot": {
     "name": "Tornado Shot",
-    "description": "Fire a skyward shot that whips up a Tornado where it lands, dealing Physical damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Tornado are sucked into it, causing the Tornado to spit out a ring of copied Projectiles. Copied Projectiles cannot be copied again, even by further Tornados.",
+    "description": "Fire a skyward shot that whips up a Tornado where it lands, dealing Physical damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Tornado are sucked into it, causing the Tornado to spit out a ring of copied Projectiles. Copied Projectiles cannot be copied again, even by further Tornados. Returning or Chaining Projectiles cannot be copied.",
     "tags": [
       "Attack",
       "Projectile",
@@ -1706,7 +1706,7 @@
   },
   "Incinerate": {
     "name": "Incinerate",
-    "description": "Gain fuel by spending Mana on any Skill, then use the accumulated fuel to conjure a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to also create Ignited Ground. Cannot gain fuel while using this skill.",
+    "description": "Gain fuel by spending Mana on any Skill, then use the accumulated fuel to conjure a torrent of Fire from your hand, Igniting enemies in front of you. Consumes a Fire Infusion if possible to also create Ignited Ground. Cannot gain fuel while using this skill.",
     "tags": [
       "Spell",
       "AoE",
@@ -1889,7 +1889,7 @@
   },
   "Contagion": {
     "name": "Contagion",
-    "description": "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each PoisonSpread this way is spread to one target in range, other spread [Debuffs] are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.",
+    "description": "Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each Poison Spread this way is Spread to a fixed number of targets in range, whereas other Debuffs are Spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to apply Contagion on [HitDamage|Hit].",
     "tags": [
       "Spell",
       "AoE",
@@ -2512,7 +2512,7 @@
   },
   "Raging Spirits": {
     "name": "Raging Spirits",
-    "description": "While active, Fire Spells you use yourself will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.",
+    "description": "While active, Fire Spells you or your Meta Minions use will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.",
     "tags": [
       "Buff",
       "Minion",
@@ -2888,7 +2888,7 @@
   },
   "Spirits of Solerai": {
     "name": "Spirits of Solerai",
-    "description": "While active, Fire Spells you use yourself will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.",
+    "description": "While active, Fire Spells you or your Meta Minions use will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.",
     "tags": [
       "Spell",
       "Buff",
@@ -5988,7 +5988,7 @@
   },
   "Eviscerate": {
     "name": "Eviscerate",
-    "description": "Consumes your Frenzy Charges to teleport to enemies around you and Strike them. Killing blows Dismember enemies and increase the rest of the Skill use's effectiveness.",
+    "description": "Consumes your Frenzy Charges to teleport to enemies around you and Strike them. Killing blows Dismember enemies and prolong the Skill use, causing you to teleport and Strike even more times in a larger area.",
     "tags": [
       "Attack",
       "Sword",
@@ -6004,7 +6004,7 @@
   },
   "Queen's Procession": {
     "name": "Queen's Procession",
-    "description": "While active, Sprinting turns you into a locust swarm which deals Physical Attack damage, which is not based on your Weapon's damage, in an area around you. You take damage and gain Heavy Stun buildup if this Hits any targets, but damage you take from other sources while sprinting will not apply Heavy Stun or interrupt your sprinting.",
+    "description": "While active, Sprinting turns you into a locust swarm which deals Impaling Attack damage in an area around you. You take damage and gain Heavy Stun buildup if this Hits any targets, but damage you take from other sources while sprinting will not apply Heavy Stun or interrupt your sprinting.",
     "tags": [
       "Buff",
       "Attack",
@@ -6094,7 +6094,7 @@
   },
   "Liberator's Chariot": {
     "name": "Liberator's Chariot",
-    "description": "Build Glory by Attacking enemies. When you have maximum Glory, you may Channel to ride into battle on the Liberator's Chariot, causing significant Stun buildup, pushing through enemies and exploding when crashing into obstacles that cannot be pushed. Provides a Banner Aura while Channelling which is placed when the charge ends. The speed of this Skill is affected by movement speed insteaf of Attack speed.",
+    "description": "Build Glory by Attacking enemies. When you have maximum Glory, you may Channel to ride into battle on the Liberator's Chariot, causing significant Stun buildup and exploding when crashing into obstacles. Provides a Banner Aura while Channelling which is placed when the charge ends. The speed of this Skill is affected by movement speed instead of Attack speed.",
     "tags": [
       "Banner",
       "Attack",
@@ -6223,11 +6223,12 @@
   },
   "Concussive Trap": {
     "name": "Concussive Trap",
-    "description": "Throw a Trap that emits a forceful blast wave when Triggered, causing significant Heavy Stun buildup. Frozen targets Hit have their icy coating shattered into an explosion, Ignited targets release a cone of embers that Spread the Ignite as Ignited Ground, and any gas clouds in the area are expanded.",
+    "description": "Throw a Trap that emits a forceful blast wave when Triggered, causing significant Heavy Stun buildup. Frozen targets Hit have their icy coating shattered into an explosion, Ignited targets release Projectiles that explode and Spread the Ignite as Ignited Ground on impact, and any gas clouds in the area are expanded.",
     "tags": [
       "Attack",
       "Trigger",
       "Trap",
+      "Projectile",
       "AoE",
       "Duration",
       "Payoff",
@@ -6295,8 +6296,9 @@
   },
   "Detonate": {
     "name": "Detonate",
-    "description": "Trigger all of your placed Traps, causing them to detonate in the order in which you placed them. If you use this Skill from Stealth, all of the detonations count as Ambushing, and gain damage from your Darkness.",
+    "description": "Trigger your placed Traps within a large area, causing them to detonate in the order in which you placed them. If you use this Skill from Stealth, all of the detonations count as Ambushing, and this Skill spends your Darkness to grant its damage bonus to the Traps.",
     "tags": [
+      "Spell",
       "Trap",
       "Detonator"
     ],
@@ -6424,7 +6426,7 @@
   },
   "Whispers of the Damned": {
     "name": "Whispers of the Damned",
-    "description": "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers your subsequent Attacks to deal extra Chaos damage. Does not break Stealth.",
+    "description": "Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers subsequent Attacks you use or Trigger to deal extra Chaos damage. Does not break Stealth.",
     "tags": [
       "Warcry",
       "AoE",
@@ -6438,7 +6440,7 @@
   },
   "Contingency Plan": {
     "name": "Contingency Plan",
-    "description": "Dip into your emergency reserves, gaining a temporary Buff that lets you throw more Traps. Each Trap thrown spends a Cooldown use.",
+    "description": "Dip into your emergency reserves, gaining a temporary Buff that lets you throw more Traps.",
     "tags": [
       "Buff",
       "Trap",
@@ -6479,7 +6481,7 @@
   },
   "Cobra Lash": {
     "name": "Cobra Lash",
-    "description": "Throw a serpentine Projectile that Chains when used from Stealth and feeds on Poison. If the Projectile Hits a Poisoned target, it replaces their regular Poison with Necrotic Poison based off Cobra Lash's damage.",
+    "description": "Throw a serpentine Projectile that feeds on Poison. If the Projectile Hits a Poisoned target, it Chains between targets, and Spreads that target's non-Necrotic Poison to each subsequent target Hit.",
     "tags": [
       "Attack",
       "Projectile",
@@ -6587,7 +6589,7 @@
   },
   "Duplicity": {
     "name": "Duplicity",
-    "description": "Prepare yourself to bait an attack and take advantage. The next time a nearby enemy would Hit you, [EngulfInDarkness|Engulf] them and all nearby enemies in Darkness, and teleport behind them in Stealth, leaving a Shade in your position to take the Hit instead and retaliate. Avoiding damage in this way causes you to accumulate Heavy Stun buildup, and none of this Skill's other effects will occur if the Hit Heavy Stuns you.",
+    "description": "Prepare yourself to bait an attack and take advantage. The next time a nearby enemy would Hit you, Engulf them and all nearby enemies in Darkness, and teleport behind them in Stealth, leaving a Shade in your position to take the Hit instead and retaliate. Avoiding damage in this way causes you to accumulate Heavy Stun buildup, and none of this Skill's other effects will occur if the Hit Heavy Stuns you.",
     "tags": [
       "Attack",
       "Trigger",
@@ -6762,5 +6764,750 @@
     ],
     "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/craterskillicon.webp",
     "source": "https://poe2db.tw/us/Crater"
+  },
+  "Guillotine": {
+    "name": "Guillotine",
+    "description": "Manifest the Executioner's guillotine to Slam your target after a short delay, dealing immense Bleeding damage and Culling enemies if their life is low enough. Enemies around you that can be Culled will be highlighted.",
+    "tags": [
+      "Attack",
+      "Melee",
+      "Slam",
+      "AoE",
+      "Physical",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/guillotinedrop.webp",
+    "source": "https://poe2db.tw/us/Guillotine"
+  },
+  "Anchor Drop": {
+    "name": "Anchor Drop",
+    "description": "After Heavy Stunning a Rare or Unique enemy, receive the aid of the Brine King to send a massive Anchor that falls from the sky onto your target, Slamming into the ground after a short delay to deal immense damage and Crush your enemies.",
+    "tags": [
+      "Attack",
+      "Trigger",
+      "Melee",
+      "Slam",
+      "AoE",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/anchordrop.webp",
+    "source": "https://poe2db.tw/us/Anchor_Drop"
+  },
+  "Serpent Bearer": {
+    "name": "Serpent Bearer",
+    "description": "While active, store Venom while you Sprint. When your sprint ends, this skill is Triggered to unleash the stored Venom to damage and apply Necrotic Poison to enemies around you.",
+    "tags": [
+      "Buff",
+      "Persistent",
+      "Trigger",
+      "AoE",
+      "Physical",
+      "Chaos",
+      "Nova"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/serpentbearerskill.webp",
+    "source": "https://poe2db.tw/us/Serpent_Bearer"
+  },
+  "Bonespear Field": {
+    "name": "Bonespear Field",
+    "description": "Stomp the ground causing a field of bone spears to burst out of the ground in front of you. The spears remain for a duration, or explode when enemies touch them, damaging, Maiming and Impaling them.",
+    "tags": [
+      "Attack",
+      "Melee",
+      "AoE",
+      "Sustained",
+      "Physical",
+      "Duration",
+      "Hazard",
+      "Bone"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/theinfinitepursuit.webp",
+    "source": "https://poe2db.tw/us/Bonespear_Field"
+  },
+  "Blazing Vortex": {
+    "name": "Blazing Vortex",
+    "description": "Fire a skyward shot that whips up a fiery Vortex where it lands, dealing Fire damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Vortex are sucked into it, causing the Vortex to spit out a ring of copied Projectiles. Vortices last for a duration, or until they have copied a number of Projectiles. Copied Projectiles can be copied by other Vortices. Returning or Chaining Projectile|Projectiles] cannot be copied.",
+    "tags": [
+      "Attack",
+      "Projectile",
+      "AoE",
+      "Physical",
+      "Duration",
+      "Repeatable",
+      "Wind"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/theflameofhope.webp",
+    "source": "https://poe2db.tw/us/Blazing_Vortex"
+  },
+  "Raise Husk": {
+    "name": "Raise Husk",
+    "description": "Raise an Undead Husk Minion which leaves Poisoned Ground when it dies. Husks lose life every second and decay more rapidly as they persist.",
+    "tags": [
+      "Minion",
+      "Trigger",
+      "Physical",
+      "Duration",
+      "Undead"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/rodofenervation.webp",
+    "source": "https://poe2db.tw/us/Raise_Husk"
+  },
+  "Candlemaker's Incinerate": {
+    "name": "Candlemaker's Incinerate",
+    "description": "Conjure a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to gain massively increased Range and apply Exposure.",
+    "tags": [
+      "Spell",
+      "AoE",
+      "Sustained",
+      "Fire",
+      "Duration",
+      "Channelling"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/candlemakerincinerate.webp",
+    "source": "https://poe2db.tw/us/Candlemakers_Incinerate"
+  },
+  "Fungal Terrain": {
+    "name": "Fungal Terrain",
+    "description": "Rapidly cultivate a field of Hazardous mushrooms around target location. The mushrooms remain for a duration, or explode when enemies touch them. The explosion deals Physical damage and leaves a spore cloud that deals Physical damage over time to enemies that enter the space.",
+    "tags": [
+      "Spell",
+      "AoE",
+      "Physical",
+      "Duration",
+      "Hazard"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/ervigsruinmushrooms.webp",
+    "source": "https://poe2db.tw/us/Fungal_Terrain"
+  },
+  "Geyser": {
+    "name": "Geyser",
+    "description": "Create a geyser of water out of the ground that rapidly hits enemies with freezing Cold damage.",
+    "tags": [
+      "Spell",
+      "Trigger",
+      "AoE",
+      "Sustained",
+      "Cold",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/geyser.webp",
+    "source": "https://poe2db.tw/us/Geyser"
+  },
+  "Warmth": {
+    "name": "Warmth",
+    "description": "Emit an Aura that grants Damage Recouped as Life and Mana to you and Allies in your Presence.",
+    "tags": [
+      "Buff",
+      "Persistent",
+      "Aura"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/igniferis.webp",
+    "source": "https://poe2db.tw/us/Warmth"
+  },
+  "Stormhunt": {
+    "name": "Stormhunt",
+    "description": "Channel to charge yourself with Lightning and release to leap forward. Releasing with Perfect Timing Triggers Stormshroud where you land which creates a Storm that deals damage in an area for a duration. While in the Storm you and Allies cause more Electrocute buildup and a portion of Physical Hit damage is taken as Lightning damage. Failing to Perfectly Time this skill causes it to go on cooldown.",
+    "tags": [
+      "Attack",
+      "Werewolf",
+      "Trigger",
+      "Melee",
+      "Strike",
+      "AoE",
+      "Sustained",
+      "Lightning",
+      "Duration",
+      "Channelling",
+      "Storm"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/atmohuaslie.webp",
+    "source": "https://poe2db.tw/us/Stormhunt"
+  },
+  "Beetle Swarm": {
+    "name": "Beetle Swarm",
+    "description": "Harness Kelari's power to passively summon Beetle Minions to your aid and Consume Corpses in your Presence to cause even more to burst forth. The Beetles rush towards enemies and explode, Breaking their Armour.",
+    "tags": [
+      "Minion",
+      "Persistent",
+      "Command",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/Art/2DArt/BuffIcons/Beetlebite.webp",
+    "source": "https://poe2db.tw/us/Beetle_Swarm"
+  },
+  "Idle Hands": {
+    "name": "Idle Hands",
+    "description": "While active, your hands take on a mind of their own, periodically creating Puppets of yourself to cast one of your Spells from your first valid Weapon Set. For each different Spell your Puppets cast, you gain increased Skill Speed. Puppets can only cast damaging, non-Channelling, non-Buff Spells you could cast that have no cooldown.",
+    "tags": [
+      "Buff",
+      "Persistent"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/idlehands.webp",
+    "source": "https://poe2db.tw/us/Idle_Hands"
+  },
+  "Dancing Mirages": {
+    "name": "Dancing Mirages",
+    "description": "While active, passively leaves sand mirages of your recent past. Cast the Spell to return to the oldest mirage, teleporting to that location and granting Tailwind.",
+    "tags": [
+      "Spell",
+      "Buff",
+      "Persistent"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/4K/DancingMiragesSkill.webp",
+    "source": "https://poe2db.tw/us/Dancing_Mirages"
+  },
+  "Shadow Illusion": {
+    "name": "Shadow Illusion",
+    "description": "While active, creates a short-lived Shade whenever you dodge roll. Shades created this way have 1 Life, and Trigger an explosion if destroyed by an enemy Hit. The similar explosion is also Triggered if you are Hit while Sprinting.",
+    "tags": [
+      "Attack",
+      "Buff",
+      "Persistent",
+      "Trigger",
+      "AoE",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/gloomform.webp",
+    "source": "https://poe2db.tw/us/Shadow_Illusion"
+  },
+  "Blessing of Lunaris": {
+    "name": "Blessing of Lunaris",
+    "description": "Offer your Energy Shield to Lunaris to receive a blessing, gaining bonus Cold damage for yourself. While the Buff is active, your Cold Spells call down Moonbeams on Hit.",
+    "tags": [
+      "Spell",
+      "Buff",
+      "Trigger",
+      "AoE",
+      "Cold",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/everlastinggaze.webp",
+    "source": "https://poe2db.tw/us/Blessing_of_Lunaris"
+  },
+  "Holyflame Link": {
+    "name": "Holyflame Link",
+    "description": "Targets an Ally to apply a buff which Links you to them. While linked, they deal additional Fire damage based on your maximum Life. Linked Minions take significantly less damage.",
+    "tags": [
+      "Link",
+      "Spell",
+      "Buff",
+      "Fire",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/4K/FlameLink.webp",
+    "source": "https://poe2db.tw/us/Holyflame_Link"
+  },
+  "Lightless Stalker": {
+    "name": "Lightless Stalker",
+    "description": "Summons an immortal Lightless Stalker Minion which puts enemies it Hits under the Watcher's Gaze. Killing those enemies, or Hitting them if Rare or Unique, Triggers Foul Eye to summon a temporary Minions.",
+    "tags": [
+      "Spell",
+      "Minion",
+      "Persistent",
+      "Trigger",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/watcherinthedark1.webp",
+    "source": "https://poe2db.tw/us/Lightless_Stalker"
+  },
+  "Storm Caster": {
+    "name": "Storm Caster",
+    "description": "Harness the power of the storms, regularly conjuring a Cold tornado that chases down and Slows enemies.",
+    "tags": [
+      "Buff",
+      "Spell",
+      "Persistent",
+      "Trigger",
+      "AoE",
+      "Sustained",
+      "Cold",
+      "Duration",
+      "Storm"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/stormcastercold.webp",
+    "source": "https://poe2db.tw/us/Storm_Caster"
+  },
+  "Arctic Cyclone": {
+    "name": "Arctic Cyclone",
+    "description": "Channel to spin rapidly, damaging targets around you and moving forward. Overlapping an Elemental Ground Surface takes on that Element, applying the Elemental Ground Surface's Debuff to enemies Hit. Using this Skill from Blood or Sand Stances causes blood waves or sand disks to fly out for the first few seconds of Channelling.",
+    "tags": [
+      "Attack",
+      "Sword",
+      "Melee",
+      "Strike",
+      "AoE",
+      "Sustained",
+      "Duration",
+      "Channelling",
+      "Wind"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/shiversting.webp",
+    "source": "https://poe2db.tw/us/Arctic_Cyclone"
+  },
+  "Fangs of Agnar": {
+    "name": "Fangs of Agnar",
+    "description": "Swing your Sword once to each side, creating two walls of fang-like Ice Crystals before you. Then coat your blade in ice before Slamming it down, dealing damage and destroying Crystals in the area.",
+    "tags": [
+      "Attack",
+      "Sword",
+      "Melee",
+      "Slam",
+      "AoE",
+      "Cold",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/agnarskill.webp",
+    "source": "https://poe2db.tw/us/Fangs_of_Agnar"
+  },
+  "Kinetic Overload": {
+    "name": "Kinetic Overload",
+    "description": "Raise your Crossbow to Block all incoming Blockable hits. While your Crossbow is raised Blocked Hits build up Heavy Stun on you. Releasing shortly after you Block a Hit creates a kinetic blast, dealing Physical damage to enemies in front of you. Deals more damage based on your Heavy Stun Buildup.",
+    "tags": [
+      "Blocking",
+      "Attack",
+      "Melee",
+      "AoE",
+      "Physical",
+      "Channelling"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/hammerhead.webp",
+    "source": "https://poe2db.tw/us/Kinetic_Overload"
+  },
+  "Power Leylines": {
+    "name": "Power Leylines",
+    "description": "While active, the earth offers its lifeforce to you, revealing areas of latent Power. Standing over the area for the full duration causes the energy to dissipate and grants you a Power Charge.",
+    "tags": [
+      "Buff",
+      "Persistent",
+      "AoE"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/powertreadleyline.webp",
+    "source": "https://poe2db.tw/us/Power_Leylines"
+  },
+  "Oaksworn Flame": {
+    "name": "Oaksworn Flame",
+    "description": "While active, paths of volcanic oaksworn roots are revealed to you. Standing over them grants you a powerful Fire damage boost.",
+    "tags": [
+      "Buff",
+      "Persistent",
+      "AoE",
+      "Fire"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/flameoakswornskill.webp",
+    "source": "https://poe2db.tw/us/Oaksworn_Flame"
+  },
+  "Frostflame": {
+    "name": "Frostflame",
+    "description": "While active, ice latches onto enemies you Ignite, rapidly Freezing them but preventing them from being Ignited further until the Ignite expires.",
+    "tags": [
+      "Spell",
+      "Buff",
+      "Persistent",
+      "Trigger",
+      "Cold",
+      "Fire",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/blueflamebracers.webp",
+    "source": "https://poe2db.tw/us/Frostflame"
+  },
+  "Enduring Legacy": {
+    "name": "Enduring Legacy",
+    "description": "Applies the Auras of socketed Banner Skills around you, affecting you and nearby allies constantly without placing the Banners.",
+    "tags": [
+      "Buff",
+      "Persistent",
+      "Meta"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/fallenformation.webp",
+    "source": "https://poe2db.tw/us/Enduring_Legacy"
+  },
+  "Mountain's Wake": {
+    "name": "Mountain's Wake",
+    "description": "",
+    "tags": [
+      "Attack",
+      "Trigger",
+      "Melee",
+      "Slam",
+      "AoE",
+      "Physical"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/kaomsbootsskill.webp",
+    "source": "https://poe2db.tw/us/Mountains_Wake"
+  },
+  "Tasalio's Charge": {
+    "name": "Tasalio's Charge",
+    "description": "Lunge towards an enemy to lance them. Hitting an enemy that is Frozen Consumes the Freeze causing an implosion that pulls nearby enemies followed by a secondary Cold damage explosion. This skill cannot be Ancestrally Boosted.",
+    "tags": [
+      "Attack",
+      "Melee",
+      "Strike",
+      "AoE",
+      "Physical",
+      "Cold",
+      "Payoff"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/depthcharge.webp",
+    "source": "https://poe2db.tw/us/Tasalios_Charge"
+  },
+  "Perfect Squall": {
+    "name": "Perfect Squall",
+    "description": "Channel to charge up your bow before releasing a powerful shot. Releasing with Perfect Timing causes the arrow to transform into a roaring squall Projectile. On impact or reaching the end of its duration the Squall Projectile bursts into a set of smaller erratic squalls. If a smaller squall touches a Whirlwind from your other skills, it Consumes the Whirlwind to create additional squalls that deal more damage. Passing over Elemental Ground Surfaces or Consuming an Elemental Whirlwind will grant squalls extra damage of that element.",
+    "tags": [
+      "Attack",
+      "Projectile",
+      "AoE",
+      "Sustained",
+      "Duration",
+      "Channelling",
+      "Repeatable",
+      "Wind"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/windripper.webp",
+    "source": "https://poe2db.tw/us/Perfect_Squall"
+  },
+  "Thunderous Impact": {
+    "name": "Thunderous Impact",
+    "description": "Slam the ground with thunderous force, dealing attack damage which isn't based on your equipped weapon, and leaving Shocked Ground in the area.",
+    "tags": [
+      "Attack",
+      "Trigger",
+      "Melee",
+      "Slam",
+      "AoE",
+      "Lightning",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/thunderstepskill.webp",
+    "source": "https://poe2db.tw/us/Thunderous_Impact"
+  },
+  "Perfect Draw": {
+    "name": "Perfect Draw",
+    "description": "Channel to sheath your Sword before releasing to dash forward through enemies. Releasing with Perfect Timing causes you to draw and slash at a target enemy at the end of your dash. Hits against you while Channelling are Blocked and inflict enemies with the Parried Debuff. Failing to Perfectly Time this skill causes it to go on cooldown.",
+    "tags": [
+      "Attack",
+      "Sword",
+      "Melee",
+      "AoE",
+      "Chaos",
+      "Channelling",
+      "Travel"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/perfectdraw.webp",
+    "source": "https://poe2db.tw/us/Perfect_Draw"
+  },
+  "Infernal Step": {
+    "name": "Infernal Step",
+    "description": "Take fire damage as you traverse through an infernal realm to teleport and Strike enemies. The more you use this skill, the more you become marked by Sacrificial Flames which increase the damage taken, damage dealt, and number of additional Strikes made when using this skill.",
+    "tags": [
+      "Attack",
+      "Sword",
+      "Melee",
+      "Strike",
+      "AoE",
+      "Fire"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/orossacrifice.webp",
+    "source": "https://poe2db.tw/us/Infernal_Step"
+  },
+  "Tear Through Reality": {
+    "name": "Tear Through Reality",
+    "description": "Dash through an enemy or target location, dealing damage as you travel. Can be used in Ready Stance to slash a tear in reality, causing chaotic flames to wash out over nearby enemies until the tear closes.",
+    "tags": [
+      "Attack",
+      "Sword",
+      "Melee",
+      "AoE",
+      "Fire",
+      "Chaos",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/keepersoblation.webp",
+    "source": "https://poe2db.tw/us/Tear_Through_Reality"
+  },
+  "Stone Ward": {
+    "name": "Stone Ward",
+    "description": "While active, stores a portion of Physical Damage you prevent from Hits you take. Using this skill creates an armour of stone, granting Guard based on the amount of damage prevention stored.",
+    "tags": [
+      "Buff",
+      "Persistent"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/stoneward.webp",
+    "source": "https://poe2db.tw/us/Stone_Ward"
+  },
+  "Siege of Sands": {
+    "name": "Siege of Sands",
+    "description": "Channel to gather ancient sand within your Sword before dashing through an enemy or target location, dealing damage as you travel. After arriving, for each stage reached, a Sand Mirage appears and uses the Sand Dash skill to slash through your target. Wind Blades on enemies Hit activate immediately and deal higher damage.",
+    "tags": [
+      "Attack",
+      "Sword",
+      "Melee",
+      "AoE",
+      "Channelling",
+      "Staged"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/warpedhorizonskill.webp",
+    "source": "https://poe2db.tw/us/Siege_of_Sands"
+  },
+  "Siren's Scales": {
+    "name": "Siren's Scales",
+    "description": "While active, constantly drains your mana to harness the scales of Diamora, reducing the amount of Physical and Cold Hit Damage taken.",
+    "tags": [
+      "Buff",
+      "Persistent",
+      "Physical",
+      "Cold"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/sirensscales.webp",
+    "source": "https://poe2db.tw/us/Sirens_Scales"
+  },
+  "Arctic Tomb": {
+    "name": "Arctic Tomb",
+    "description": "While active, periodically grants stages of an icy barrier that gives you more Armour per stage. Being Hit by an Enemy while you have this buff consumes all stages to Trigger Arctic Force, releasing a burst of Cold Spell damage around you.",
+    "tags": [
+      "Buff",
+      "Spell",
+      "Persistent",
+      "Trigger",
+      "AoE",
+      "Cold",
+      "Staged"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/arctictombskill.webp",
+    "source": "https://poe2db.tw/us/Arctic_Tomb"
+  },
+  "Self Sacrifice": {
+    "name": "Self Sacrifice",
+    "description": "Sacrifice your own life force and harness the power of Ralakesh, as your blood re-enters your body imbued with power, recovering more Life than was lost as Energy Shield.",
+    "tags": [
+      "Buff"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/liguriumtalisman.webp",
+    "source": "https://poe2db.tw/us/Self_Sacrifice"
+  },
+  "Radiance": {
+    "name": "Radiance",
+    "description": "Emit radiant light from your helmet, Igniting enemies in an Area around you based on your Light Radius.",
+    "tags": [
+      "Buff",
+      "Persistent",
+      "AoE",
+      "Fire"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/radiantgrief.webp",
+    "source": "https://poe2db.tw/us/Radiance"
+  },
+  "Bloodmoon Crystals": {
+    "name": "Bloodmoon Crystals",
+    "description": "Fires explosive blood-filled Fragments which deal Physical Damage in an Area based on a percentage of the expected Damage of the Bleeding on the target. Cannot inflict Bleeding.",
+    "tags": [
+      "Spell",
+      "Trigger",
+      "Projectile",
+      "AoE",
+      "Physical",
+      "Fragment"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/bloodmooncrystals.webp",
+    "source": "https://poe2db.tw/us/Bloodmoon_Crystals"
+  },
+  "Chayula's Grasp": {
+    "name": "Chayula's Grasp",
+    "description": "Call forth Hazardous Breach hands which create crushing vacuums when enemies stray too close. Crushing vacuums deal extra Chaos damage for every Curse inflicted on targets.",
+    "tags": [
+      "Spell",
+      "AoE",
+      "Physical",
+      "Chaos",
+      "Duration",
+      "Hazard",
+      "Repeatable"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/handofthelords.webp",
+    "source": "https://poe2db.tw/us/Chayulas_Grasp"
+  },
+  "Eternal Screams": {
+    "name": "Eternal Screams",
+    "description": "Targets you Pin become assailed by horrific screams taking Physical Hit damage on an interval until they are no longer Pinned.",
+    "tags": [
+      "Spell",
+      "Trigger",
+      "Physical",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/screamcatcher.webp",
+    "source": "https://poe2db.tw/us/Eternal_Screams"
+  },
+  "Blazing Glare": {
+    "name": "Blazing Glare",
+    "description": "When Hit, release a Nova of fiery vengeance, dealing Spell Fire Damage and Blinding enemies Hit.",
+    "tags": [
+      "Spell",
+      "Trigger",
+      "AoE",
+      "Fire",
+      "Nova"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/soleraisradiance.webp",
+    "source": "https://poe2db.tw/us/Blazing_Glare"
+  },
+  "Spirit of Ngamahu": {
+    "name": "Spirit of Ngamahu",
+    "description": "While active, manifest a Spirit of Ngamahu when you or your Meta Minions Hit enemies with Ancestrally Boosted Fire Spells. Spirits of Ngamahu seek out enemies and cast your Ancestral Flame spell.",
+    "tags": [
+      "Spell",
+      "Buff",
+      "Persistent",
+      "AoE",
+      "Fire",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/ashcallerancestralspirits.webp",
+    "source": "https://poe2db.tw/us/Spirit_of_Ngamahu"
+  },
+  "Werewolf Pack": {
+    "name": "Werewolf Pack",
+    "description": "Activate to summon a Pack of Werewolf Companions. Werewolves explode dealing Cold Damage on death. Werewolves can be Buffed by Lunar Blessing.",
+    "tags": [
+      "Minion",
+      "Companion",
+      "Persistent",
+      "Physical",
+      "Pack"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/alphashowlskill.webp",
+    "source": "https://poe2db.tw/us/Werewolf_Pack"
+  },
+  "Feasting Blade": {
+    "name": "Feasting Blade",
+    "description": "While active, Leech cannot restore your life but instead accumulates Blood Tithe. Once you have Tithed enough, you lose all Blood Tithe to gain Blood Harvest for a duration.",
+    "tags": [
+      "Buff",
+      "Persistent",
+      "Physical",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/reachofnight.webp",
+    "source": "https://poe2db.tw/us/Feasting_Blade"
+  },
+  "Batwing Brume": {
+    "name": "Batwing Brume",
+    "description": "Dissolve into a swarm of bats, reappearing at target location and setting loose a Storm of bats. The Storm rapidly deals Attack damage to Enemies in it, and grants more Evasion to Allies.",
+    "tags": [
+      "Attack",
+      "Melee",
+      "AoE",
+      "Sustained",
+      "Physical",
+      "Duration",
+      "Storm"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/Art/2DArt/BuffIcons/BelmundsBane.webp",
+    "source": "https://poe2db.tw/us/Batwing_Brume"
+  },
+  "Empower Medallion": {
+    "name": "Empower Medallion",
+    "description": "Draw out latent power from your amulet for a short time, granting you a Buff that increases the bonuses gained from your equipped Amulet. Channelling gains stages, making the Buff more powerful and refreshing its duration.",
+    "tags": [
+      "Buff",
+      "Spell",
+      "Duration",
+      "Channelling",
+      "Staged"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/empoweredmedallion.webp",
+    "source": "https://poe2db.tw/us/Empower_Medallion"
+  },
+  "Flamewalker": {
+    "name": "Flamewalker",
+    "description": "While active, stride forth with the glorious aid of Ngamahu leaving a trail of Ignited Ground with every step. Ignites inflicted by this skill are able to Spread.",
+    "tags": [
+      "Buff",
+      "Persistent",
+      "AoE",
+      "Fire"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/birthoffury.webp",
+    "source": "https://poe2db.tw/us/Flamewalker"
+  },
+  "Shadowstep": {
+    "name": "Shadowstep",
+    "description": "While active, replaces your dodge roll with a short-cooldown Spell that allows you to warp through the shadows, instantly reappearing a medium distance away, and leaving a Shade in the space you left.",
+    "tags": [
+      "Buff",
+      "Spell",
+      "Duration",
+      "Travel"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/shadowstepskill.webp",
+    "source": "https://poe2db.tw/us/Shadowstep"
+  },
+  "Bunkerbuster": {
+    "name": "Bunkerbuster",
+    "description": "Target a location to send the closest reviving Minion moving towards it, removing Freeze and Pin from that Minion if affected, then consume that minion to create a powerful explosion dealing spell damage.",
+    "tags": [
+      "Spell",
+      "AoE",
+      "Physical",
+      "Fire"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/siegebreaker.webp",
+    "source": "https://poe2db.tw/us/Bunkerbuster"
+  },
+  "Suspend in Time": {
+    "name": "Suspend in Time",
+    "description": "Creates a Sand Mimic of yourself, suspended in time at the point of casting the Triggering Spell. If you reach the Limit of Sand Mimics, they will all finish casting their Spells and disappear.",
+    "tags": [
+      "Trigger",
+      "AoE",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/thesandsoftime.webp",
+    "source": "https://poe2db.tw/us/Suspend_in_Time"
+  },
+  "Bastion of Light": {
+    "name": "Bastion of Light",
+    "description": "While stationary a Bastion of Light starts to charge. When fully charged, Consecrated Ground is placed at your feet and grants the Bastion of Light Buff which provides Life Regeneration, Movement Speed, Elemental Ailment Immunity and Light Stun Immunity.",
+    "tags": [
+      "Buff",
+      "Persistent",
+      "AoE",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/timeofneedskill.webp",
+    "source": "https://poe2db.tw/us/Bastion_of_Light"
+  },
+  "Blood Sacrifice": {
+    "name": "Blood Sacrifice",
+    "description": "Sacrifice a portion of your Life to gain Blood Sacrament, causing your Attack Hits to always inflict Bleeding and enemies in your Presence to gain Corrupted Blood. Duration is extended based on Life sacrificed.",
+    "tags": [
+      "Buff",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/theriver.webp",
+    "source": "https://poe2db.tw/us/Blood_Sacrifice"
+  },
+  "Curtain Call": {
+    "name": "Curtain Call",
+    "description": "Triggers when your Marks activate to create a burst of smoke which Blinds nearby audience members, grants you Stealth, and leaves a Shade where you stood.",
+    "tags": [
+      "Spell",
+      "Trigger",
+      "AoE",
+      "Duration"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/fidelioskill.webp",
+    "source": "https://poe2db.tw/us/Curtain_Call"
+  },
+  "Reflection": {
+    "name": "Reflection",
+    "description": "Slice through the fabric of reality itself. The fractured shards of existence reform into an invulnerable Reflection of you from a different reality. The Reflection acts on its own, using your Socketed Sword Skills and paying their costs with your resources.",
+    "tags": [
+      "Spell",
+      "Sword"
+    ],
+    "iconUrl": "https://cdn.poe2db.tw/image/art/2dart/skillicons/4k/iterexsilium.webp",
+    "source": "https://poe2db.tw/us/Reflection"
   }
 }

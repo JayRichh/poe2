@@ -772,7 +772,7 @@
   "ground8": {
     "name": "Cold Damage",
     "stats": [
-      "10% increased [Cold] Damage"
+      "12% increased [Cold] Damage"
     ]
   },
   "shadow_traps17": {
@@ -2029,7 +2029,7 @@
   "ranged34_": {
     "name": "Piercing Shot",
     "stats": [
-      "50% chance to [Pierce|Pierce] an Enemy"
+      "+50% [Surpassing] chance to [Pierce|Pierce] a target"
     ]
   },
   "quarterstaff7": {
@@ -2179,8 +2179,9 @@
     ]
   },
   "lightning_penetration8": {
-    "name": "Lightning Penetration",
+    "name": "Lightning Penetration and Lightning Damage",
     "stats": [
+      "8% increased [Lightning] Damage",
       "Damage [Penetration|Penetrates] 6% [Resistances|Lightning Resistance]"
     ]
   },
@@ -2349,8 +2350,9 @@
     ]
   },
   "ignite16": {
-    "name": "Flammability Magnitude",
+    "name": "Flammability Magnitude and Fire Damage",
     "stats": [
+      "8% increased [Fire] Damage",
       "30% increased [Flammability] [BuffMagnitude|Magnitude]"
     ]
   },
@@ -2423,7 +2425,7 @@
   "physical34": {
     "name": "Shredding Force",
     "stats": [
-      "10% increased [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds"
+      "10% increased [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds, up to 50%"
     ]
   },
   "lightning26_": {
@@ -2900,7 +2902,7 @@
   "ranged47_": {
     "name": "Pierce Chance",
     "stats": [
-      "15% chance to [Pierce|Pierce] an Enemy"
+      "+15% [Surpassing] chance to [Pierce|Pierce] a target"
     ]
   },
   "warcries11": {
@@ -3468,6 +3470,12 @@
       "+5 to any [Attributes|Attribute]"
     ]
   },
+  "QuestFlagRewardPassiveLogbookQuestRune3Used": {
+    "name": "Uhtred's Boon",
+    "stats": [
+      "+10 to [Spirit|Spirit]"
+    ]
+  },
   "elemental37_": {
     "name": "Breaking Point",
     "stats": [
@@ -3496,6 +3504,10 @@
       "+10 to [Dexterity]",
       "Skills have 10% chance to not remove [Charges|Charges] but still count as consuming them"
     ]
+  },
+  "QuestFlagRewardPassiveTattoo3": {
+    "name": "Tattoo of Ngamahu",
+    "stats": []
   },
   "shield17": {
     "name": "Shield Block",
@@ -3787,6 +3799,12 @@
     "name": "Attribute",
     "stats": [
       "+5 to any [Attributes|Attribute]"
+    ]
+  },
+  "elemental62_": {
+    "name": "Elemental Damage",
+    "stats": [
+      "10% increased [ElementalDamage|Elemental Damage]"
     ]
   },
   "mastery_attack20": {
@@ -4345,6 +4363,12 @@
       "8% increased amount of Life [LifeLeech|Leeched]"
     ]
   },
+  "shadow_traps3": {
+    "name": "Prospero's Pact",
+    "stats": [
+      "[Trap|Traps] [Trigger|Triggered] by breaking [Stealth] grant bonuses to the skills they [Trigger] based on order [Trigger|Triggered]:\n•First [Trap]: 11% chance for Damage with [Hit|Hits] to be [Lucky]\n•Second [Trap]: 33% chance for Damage with [Hit|Hits] to be [Lucky]\n•Third [Trap]: 66% chance for Damage with [Hit|Hits] to be [Lucky]"
+    ]
+  },
   "spells20": {
     "name": "Intelligence",
     "stats": [
@@ -4370,6 +4394,12 @@
     "stats": [
       "20% [FasterESRechargeStart|faster start of Energy Shield Recharge] when not on Full Life",
       "20% of Damage taken from [Deflect|Deflected] [Hit|Hits] [Recoup|Recouped] as Life"
+    ]
+  },
+  "QuestFlagRewardPassiveNavaliCorpseActivated": {
+    "name": "Eye of Hinekora",
+    "stats": [
+      "5% increased maximum Mana"
     ]
   },
   "monkchaos5": {
@@ -5187,7 +5217,7 @@
   "fire37": {
     "name": "Volcanic Skin",
     "stats": [
-      "[Gain] 8% of Damage as Extra [Fire] Damage",
+      "[Gain] 10% of Damage as Extra [Fire] Damage",
       "+20% to [Resistances|Fire Resistance]"
     ]
   },
@@ -6027,7 +6057,7 @@
   "ground6": {
     "name": "Cold Damage",
     "stats": [
-      "10% increased [Cold] Damage"
+      "12% increased [Cold] Damage"
     ]
   },
   "frenzy_charges10": {
@@ -6145,6 +6175,7 @@
     "name": "Stormwalker",
     "stats": [
       "[Gain] 15% of Damage as Extra [Lightning] Damage while on [ShockedGround|Shocked Ground]",
+      "5% reduced Movement Speed Penalty from using Lightning Skills while moving",
       "40% reduced [BuffEffect|effect] of [Shock|Shock] on you"
     ]
   },
@@ -6569,6 +6600,12 @@
       "20% increased [BuffMagnitude|Magnitude] of [DamagingAilments|Damaging Ailments] you inflict"
     ]
   },
+  "QuestFlagRewardPassiveSpiritDraught2Used": {
+    "name": "Gemrot Skull",
+    "stats": [
+      "+30 to [Spirit|Spirit]"
+    ]
+  },
   "area_spells13_": {
     "name": "Spell Area Damage",
     "stats": [
@@ -6576,8 +6613,9 @@
     ]
   },
   "lightning_penetration10": {
-    "name": "Lightning Penetration",
+    "name": "Lightning Penetration and Lightning Damage",
     "stats": [
+      "8% increased [Lightning] Damage",
       "Damage [Penetration|Penetrates] 6% [Resistances|Lightning Resistance]"
     ]
   },
@@ -7450,6 +7488,13 @@
       "+5 to any [Attributes|Attribute]"
     ]
   },
+  "elemental38": {
+    "name": "Harmony of Elements",
+    "stats": [
+      "+1% to all [MaximumResistances|Maximum Elemental Resistances]",
+      "25% increased [Exposure] Effect"
+    ]
+  },
   "lightning47": {
     "name": "Lightning Damage and Electrocute Buildup",
     "stats": [
@@ -7704,7 +7749,7 @@
   "ground13": {
     "name": "Lightning Damage",
     "stats": [
-      "10% increased [Lightning] Damage"
+      "12% increased [Lightning] Damage"
     ]
   },
   "grenades25": {
@@ -7723,14 +7768,14 @@
   "elemental47": {
     "name": "Cold and Lightning Damage",
     "stats": [
-      "8% increased [Cold] Damage",
-      "8% increased [Lightning] Damage"
+      "10% increased [Cold] Damage",
+      "10% increased [Lightning] Damage"
     ]
   },
   "ground11": {
     "name": "Lightning Damage",
     "stats": [
-      "10% increased [Lightning] Damage"
+      "12% increased [Lightning] Damage"
     ]
   },
   "oracle_channelling3_": {
@@ -7940,6 +7985,12 @@
   "mastery_cold58": {
     "name": "Cold Mastery",
     "stats": []
+  },
+  "QuestFlagRewardPassiveManorGargoyleUsed": {
+    "name": "Candlemass' Essence",
+    "stats": [
+      "+20 to maximum Life"
+    ]
   },
   "minion_offence23": {
     "name": "Minion Stun Buildup",
@@ -8303,6 +8354,7 @@
   "cold_penetration25": {
     "name": "Breath of Ice",
     "stats": [
+      "15% increased [Cold] Damage",
       "Damage [Penetration|Penetrates] 15% [Resistances|Cold Resistance]",
       "+10 to [Intelligence]"
     ]
@@ -8791,8 +8843,8 @@
   "spells33": {
     "name": "Potent Incantation",
     "stats": [
-      "30% increased [Spell] Damage",
-      "5% reduced Cast Speed"
+      "25% increased [Spell] Damage",
+      "25% increased Mana Cost [Efficiency] while on [LowMana|Low Mana]"
     ]
   },
   "bleed47": {
@@ -9833,6 +9885,12 @@
       "8% increased amount of Life [LifeLeech|Leeched]"
     ]
   },
+  "shadow_traps21": {
+    "name": "Trap Damage",
+    "stats": [
+      "12% increased [Trap] Damage"
+    ]
+  },
   "elemental_attacks12": {
     "name": "Elemental Attack Damage",
     "stats": [
@@ -9872,8 +9930,8 @@
   "lightning62": {
     "name": "Cold and Lightning Damage",
     "stats": [
-      "8% increased [Cold] Damage",
-      "8% increased [Lightning] Damage"
+      "10% increased [Cold] Damage",
+      "10% increased [Lightning] Damage"
     ]
   },
   "shapeshifting16": {
@@ -10000,6 +10058,10 @@
       "35% increased [Lightning] Damage while at least 5 [BuriedBlade|Buried Blades] are in your [Presence]"
     ]
   },
+  "mastery_elemental_6473": {
+    "name": "Elemental Mastery",
+    "stats": []
+  },
   "auras12": {
     "name": "Presence Area",
     "stats": [
@@ -10045,6 +10107,12 @@
     "name": "Skill Effect Duration",
     "stats": [
       "10% increased Skill Effect Duration"
+    ]
+  },
+  "shadow_traps19": {
+    "name": "Trap Cooldown Recovery Rate",
+    "stats": [
+      "10% increased [CooldownRecovery|Cooldown Recovery Rate] for throwing [Trap|Traps]"
     ]
   },
   "life_regeneration10": {
@@ -10337,6 +10405,10 @@
     "stats": [
       "[Bleeding] you inflict deals damage 12% faster"
     ]
+  },
+  "QuestFlagRewardPassiveMedallion": {
+    "name": "Clan Relics",
+    "stats": []
   },
   "cold2": {
     "name": "Elemental Damage",
@@ -11128,6 +11200,7 @@
   "fire_penetration23_": {
     "name": "Breath of Fire",
     "stats": [
+      "15% increased [Fire] Damage",
       "Damage [Penetration|Penetrates] 15% [Resistances|Fire Resistance]",
       "+10 to [Strength]"
     ]
@@ -11604,7 +11677,7 @@
   "ground2": {
     "name": "Fire Damage",
     "stats": [
-      "10% increased [Fire] Damage"
+      "12% increased [Fire] Damage"
     ]
   },
   "mastery_daze3": {
@@ -12093,6 +12166,12 @@
       "15% increased Damage if you have Consumed a [Corpse] [Recently]"
     ]
   },
+  "cast_speed5": {
+    "name": "Cast Speed",
+    "stats": [
+      "3% increased Cast Speed"
+    ]
+  },
   "armour_break22": {
     "name": "Armour Break Effect",
     "stats": [
@@ -12312,9 +12391,10 @@
     ]
   },
   "trap18": {
-    "name": "Prospero's Pact",
+    "name": "Explosives Expert",
     "stats": [
-      "[Trap|Traps] [Trigger|Triggered] by breaking [Stealth] grant bonuses to the skills they [Trigger] based on order [Trigger|Triggered]:\n•First [Trap]: 11% chance for Damage with [Hit|Hits] to be [Lucky]\n•Second [Trap]: 33% chance for Damage with [Hit|Hits] to be [Lucky]\n•Third [Trap]: 66% chance for Damage with [Hit|Hits] to be [Lucky]"
+      "15% reduced [Trap] [DetonationTime|Detonation Time]",
+      "40% increased [CriticalDamageBonus|Critical Damage Bonus] with [Trap|Traps]"
     ]
   },
   "mana_flasks1": {
@@ -13787,6 +13867,10 @@
       "Gain [Deflect|Deflection Rating] equal to 8% of [Evasion|Evasion Rating]"
     ]
   },
+  "QuestFlagRewardPassiveTattoo1_": {
+    "name": "Tattoo of Tawhoa",
+    "stats": []
+  },
   "melee60": {
     "name": "Ancestral Boosted Area and Damage",
     "stats": [
@@ -14309,7 +14393,7 @@
   "ranged9": {
     "name": "Pierce Chance",
     "stats": [
-      "15% chance to [Pierce|Pierce] an Enemy"
+      "+15% [Surpassing] chance to [Pierce|Pierce] a target"
     ]
   },
   "focus5": {
@@ -14592,8 +14676,9 @@
     ]
   },
   "cold_penetration5": {
-    "name": "Cold Penetration",
+    "name": "Cold Penetration and Cold Damage",
     "stats": [
+      "8% increased [Cold] Damage",
       "Damage [Penetration|Penetrates] 6% [Resistances|Cold Resistance]"
     ]
   },
@@ -15430,9 +15515,9 @@
     ]
   },
   "trap10": {
-    "name": "Trap Cooldown Recovery Rate",
+    "name": "Trap Detonation Time",
     "stats": [
-      "10% increased [CooldownRecovery|Cooldown Recovery Rate] for throwing [Trap|Traps]"
+      "10% reduced [Trap] [DetonationTime|Detonation Time]"
     ]
   },
   "attack32_": {
@@ -15798,6 +15883,12 @@
       "[Minion|Minions] deal 30% increased Damage if you've [Hit] [Recently]"
     ]
   },
+  "QuestFlagRewardPassiveCroneDropUsed": {
+    "name": "Head of the Winter Wolf",
+    "stats": [
+      "+10% to [Resistances|Cold Resistance]"
+    ]
+  },
   "bow11": {
     "name": "Bow Damage",
     "stats": [
@@ -16118,6 +16209,7 @@
   "ignite17": {
     "name": "Burnout",
     "stats": [
+      "+1 to Level of all [Fire] Skills",
       "[Ignite|Ignites] you inflict deal Damage 15% faster"
     ]
   },
@@ -16712,6 +16804,12 @@
   "mastery_grenade_6806": {
     "name": "Grenade Mastery",
     "stats": []
+  },
+  "shadow_traps20": {
+    "name": "Trap Damage",
+    "stats": [
+      "12% increased [Trap] Damage"
+    ]
   },
   "chill_and_freeze20": {
     "name": "Freeze Buildup",
@@ -17521,9 +17619,10 @@
     "stats": []
   },
   "ignite9": {
-    "name": "Flammability Magnitude",
+    "name": "Flammability Magnitude and Ignite Magnitude",
     "stats": [
-      "30% increased [Flammability] [BuffMagnitude|Magnitude]"
+      "30% increased [Flammability] [BuffMagnitude|Magnitude]",
+      "10% increased [Ignite|Ignite] [BuffMagnitude|Magnitude]"
     ]
   },
   "projectiles40": {
@@ -18018,9 +18117,16 @@
       "15% increased [Melee] Damage with [Hit|Hits] on targets within 2 metres"
     ]
   },
-  "fire_penetration10": {
-    "name": "Fire Penetration",
+  "shadow_traps22__": {
+    "name": "Trap Damage",
     "stats": [
+      "12% increased [Trap] Damage"
+    ]
+  },
+  "fire_penetration10": {
+    "name": "Fire Penetration and Fire Damage",
+    "stats": [
+      "8% increased [Fire] Damage",
       "Damage [Penetration|Penetrates] 6% [Resistances|Fire Resistance]"
     ]
   },
@@ -18182,6 +18288,12 @@
       "5% increased [Block] chance"
     ]
   },
+  "elemental63": {
+    "name": "Elemental Damage",
+    "stats": [
+      "10% increased [ElementalDamage|Elemental Damage]"
+    ]
+  },
   "attributes54_": {
     "name": "Attribute",
     "stats": [
@@ -18189,9 +18301,10 @@
     ]
   },
   "ignite7_": {
-    "name": "Flammability Magnitude",
+    "name": "Flammability Magnitude and Ignite Magnitude",
     "stats": [
-      "30% increased [Flammability] [BuffMagnitude|Magnitude]"
+      "30% increased [Flammability] [BuffMagnitude|Magnitude]",
+      "10% increased [Ignite|Ignite] [BuffMagnitude|Magnitude]"
     ]
   },
   "accuracy49": {
@@ -18912,8 +19025,9 @@
     ]
   },
   "fire_penetration8": {
-    "name": "Fire Penetration",
+    "name": "Fire Penetration and Fire Damage",
     "stats": [
+      "8% increased [Fire] Damage",
       "Damage [Penetration|Penetrates] 6% [Resistances|Fire Resistance]"
     ]
   },
@@ -19204,8 +19318,9 @@
     ]
   },
   "fire_penetration6": {
-    "name": "Fire Penetration",
+    "name": "Fire Penetration and Fire Damage",
     "stats": [
+      "8% increased [Fire] Damage",
       "Damage [Penetration|Penetrates] 6% [Resistances|Fire Resistance]"
     ]
   },
@@ -19434,7 +19549,7 @@
   "projectiles23": {
     "name": "Clean Shot",
     "stats": [
-      "15% chance to [Pierce|Pierce] an Enemy",
+      "+15% [Surpassing] chance to [Pierce|Pierce] a target",
       "15% increased [Projectile] Damage"
     ]
   },
@@ -19650,7 +19765,7 @@
   "shaman12": {
     "name": "Adaptive Skin",
     "stats": [
-      "+1% to [MaximumResistances|Maximum Resistances] of each [ElementalDamage|Elemental] Damage Type you have been [Hit] with [Recently]"
+      "+2% to [MaximumResistances|Maximum Resistances] of each [ElementalDamage|Elemental] Damage Type you have been [Hit] with [Recently]"
     ]
   },
   "deflect21": {
@@ -20467,6 +20582,12 @@
       "+5 to any [Attributes|Attribute]"
     ]
   },
+  "QuestFlagRewardPassiveLogbookQuestRune2Used_": {
+    "name": "Vorana's Boon",
+    "stats": [
+      "+5% to all [ElementalDamage|Elemental] [Resistances]"
+    ]
+  },
   "ignite_mitigation6": {
     "name": "One With Flame",
     "stats": [
@@ -21198,6 +21319,12 @@
       "15% increased [Totem|Totem] Damage"
     ]
   },
+  "QuestFlagRewardPassiveSpiritDraught1Used": {
+    "name": "Gembloom Skull",
+    "stats": [
+      "+30 to [Spirit|Spirit]"
+    ]
+  },
   "mana_flasks12": {
     "name": "Arcane Alchemy",
     "stats": [
@@ -21226,8 +21353,9 @@
     ]
   },
   "ignite1": {
-    "name": "Flammability Magnitude",
+    "name": "Flammability Magnitude and Fire Damage",
     "stats": [
+      "8% increased [Fire] Damage",
       "30% increased [Flammability] [BuffMagnitude|Magnitude]"
     ]
   },
@@ -22047,6 +22175,12 @@
       "3% increased [SkillSpeed|Skill Speed] while [Shapeshift|Shapeshifted]"
     ]
   },
+  "QuestFlagRewardPassiveWaterWheelVial-TitansHeadUsed": {
+    "name": "Mysterious Vial",
+    "stats": [
+      "5% increased maximum Life"
+    ]
+  },
   "physical53": {
     "name": "Physical Damage",
     "stats": [
@@ -22244,7 +22378,8 @@
     "name": "Frostwalker",
     "stats": [
       "[Gain] 15% of Damage as Extra [Cold] Damage while on [ChilledGround|Chilled Ground]",
-      "40% reduced Effect of [Chill|Chill] on you"
+      "40% reduced Effect of [Chill|Chill] on you",
+      "5% reduced Movement Speed Penalty from using Cold Skills while moving"
     ]
   },
   "melee6": {
@@ -22416,6 +22551,12 @@
     "name": "Attack Mastery",
     "stats": []
   },
+  "QuestFlagRewardPassiveSoulCoreConsumableUsed": {
+    "name": "The Flame Core",
+    "stats": [
+      "+10% to [Resistances|Fire Resistance]"
+    ]
+  },
   "quivers10": {
     "name": "Reduced Projectile Speed",
     "stats": [
@@ -22509,6 +22650,12 @@
     "name": "Life Flask Recovery",
     "stats": [
       "20% increased Life Recovery from [Flask|Flasks]"
+    ]
+  },
+  "QuestFlagRewardPassiveKinarhaShrineActivated": {
+    "name": "Sisters of Garukhan",
+    "stats": [
+      "+10% to [Resistances|Lightning Resistance]"
     ]
   },
   "dagger10_": {
@@ -22745,6 +22892,12 @@
     "name": "Shattered Crystal",
     "stats": [
       "60% reduced [IceCrystals|Ice Crystal] Life"
+    ]
+  },
+  "elemental48": {
+    "name": "Exposure Effect",
+    "stats": [
+      "15% increased [Exposure] Effect"
     ]
   },
   "oracle_beast_corruption15_": {
@@ -23584,7 +23737,7 @@
   "ranged45": {
     "name": "Pierce Chance",
     "stats": [
-      "15% chance to [Pierce|Pierce] an Enemy"
+      "+15% [Surpassing] chance to [Pierce|Pierce] a target"
     ]
   },
   "duration_spells8": {
@@ -24032,6 +24185,12 @@
       "10% increased [BuffMagnitude|Magnitude] of [Chill] you inflict"
     ]
   },
+  "cast_speed7": {
+    "name": "Echoed Spell Area of Effect",
+    "stats": [
+      "Echoed [Spell|Spells] have 8% increased Area of Effect"
+    ]
+  },
   "rage3": {
     "name": "Maximum Rage",
     "stats": [
@@ -24086,6 +24245,10 @@
     "stats": [
       "10% increased Life Regeneration rate"
     ]
+  },
+  "QuestFlagRewardPassiveSnakeLadyPotion_": {
+    "name": "Venom Draught",
+    "stats": []
   },
   "fire75": {
     "name": "Flamekeeper",
@@ -24144,8 +24307,9 @@
     ]
   },
   "ignite12": {
-    "name": "Flammability Magnitude",
+    "name": "Flammability Magnitude and Fire Damage",
     "stats": [
+      "8% increased [Fire] Damage",
       "30% increased [Flammability] [BuffMagnitude|Magnitude]"
     ]
   },
@@ -24372,7 +24536,7 @@
   "shadow_traps5": {
     "name": "Engineering Enigma",
     "stats": [
-      "Skills which Throw [Trap|Traps] have +1 Cooldown Use"
+      "Skills which Throw [Trap|Traps] have +1 Cooldown use"
     ]
   },
   "fire33": {
@@ -24986,6 +25150,12 @@
       "Your [MoltenFissure|Molten Fissures] [Aftershock] every 4 seconds"
     ]
   },
+  "cast_speed6": {
+    "name": "Cast Speed",
+    "stats": [
+      "3% increased Cast Speed"
+    ]
+  },
   "quivers8": {
     "name": "Quiver Effect",
     "stats": [
@@ -25117,7 +25287,7 @@
     "name": "Firestarter",
     "stats": [
       "80% increased [Flammability] [BuffMagnitude|Magnitude]",
-      "Enemies [Ignite|Ignited] by you have -5% to Fire [Resistances|Resistance]"
+      "Enemies [Ignite|Ignited] by you have -15% to Fire [Resistances|Resistance]"
     ]
   },
   "glory4": {
@@ -25230,7 +25400,7 @@
   "ranged39": {
     "name": "Shrapnel",
     "stats": [
-      "30% chance to [Pierce|Pierce] an Enemy",
+      "+30% [Surpassing] chance to [Pierce|Pierce] a target",
       "[Projectile|Projectiles] have 10% chance to [Chain] an additional time from terrain"
     ]
   },
@@ -25516,6 +25686,12 @@
       "10% increased [ElementalDamage|Elemental Damage]"
     ]
   },
+  "shadow_traps18": {
+    "name": "Trap Cooldown Recovery Rate",
+    "stats": [
+      "10% increased [CooldownRecovery|Cooldown Recovery Rate] for throwing [Trap|Traps]"
+    ]
+  },
   "lightning18": {
     "name": "Shock Chance",
     "stats": [
@@ -25565,6 +25741,12 @@
     "stats": [
       "20% increased [Armour|Armour] while [Surrounded|Surrounded]",
       "20% increased [Evasion|Evasion Rating] while [Surrounded|Surrounded]"
+    ]
+  },
+  "QuestFlagRewardPassiveGemcrustSkullUsed": {
+    "name": "Gemcrust Skull",
+    "stats": [
+      "+40 to [Spirit|Spirit]"
     ]
   },
   "companions22": {
@@ -26373,9 +26555,10 @@
     "stats": []
   },
   "ignite11": {
-    "name": "Flammability Magnitude",
+    "name": "Flammability Magnitude and Ignite Magnitude",
     "stats": [
-      "30% increased [Flammability] [BuffMagnitude|Magnitude]"
+      "30% increased [Flammability] [BuffMagnitude|Magnitude]",
+      "10% increased [Ignite|Ignite] [BuffMagnitude|Magnitude]"
     ]
   },
   "duelist29": {
@@ -26615,6 +26798,13 @@
     "name": "Axe Damage",
     "stats": [
       "12% increased Damage with [Axe|Axes]"
+    ]
+  },
+  "QuestFlagRewardPassiveLogbookQuestRune4Used__": {
+    "name": "Medved's Boon",
+    "stats": [
+      "5% increased maximum Life",
+      "5% increased maximum Mana"
     ]
   },
   "physical_witch24": {
@@ -27116,6 +27306,12 @@
     "stats": [
       "12% increased [Spell] Damage",
       "8% increased [BuffMagnitude|Magnitude] of [Poison] you inflict"
+    ]
+  },
+  "elemental64": {
+    "name": "Elemental Damage",
+    "stats": [
+      "10% increased [ElementalDamage|Elemental Damage]"
     ]
   },
   "being_surrounded24": {
@@ -27949,7 +28145,7 @@
   "ground1": {
     "name": "Fire Damage",
     "stats": [
-      "10% increased [Fire] Damage"
+      "12% increased [Fire] Damage"
     ]
   },
   "physical18": {
@@ -28024,6 +28220,7 @@
   "lightning_penetration25": {
     "name": "Breath of Lightning",
     "stats": [
+      "15% increased [Lightning] Damage",
       "Damage [Penetration|Penetrates] 15% [Resistances|Lightning Resistance]",
       "+10 to [Dexterity]"
     ]
@@ -28170,11 +28367,19 @@
     "name": "TEMPLAR",
     "stats": []
   },
+  "mastery_trap241": {
+    "name": "Trap Mastery",
+    "stats": []
+  },
   "life_regeneration20": {
     "name": "Life Regeneration",
     "stats": [
       "Regenerate 0.2% of maximum Life per second"
     ]
+  },
+  "QuestFlagRewardPassiveTattoo2": {
+    "name": "Tattoo of Tasalio",
+    "stats": []
   },
   "criticals28": {
     "name": "Finish the Job",
@@ -28342,6 +28547,10 @@
     "stats": [
       "You can equip a non-[ItemRarity|Unique] [Sceptre] while wielding a [Talisman]\n50% less [Spirit]\nNon-[Minion] Skills have 50% less [Reservation] [Efficiency]"
     ]
+  },
+  "QuestFlagRewardPassiveAct4Totem": {
+    "name": "Karui Lesson",
+    "stats": []
   },
   "oracle_energy_gain_mastery1": {
     "name": "Invocation Mastery",
@@ -28636,8 +28845,9 @@
     "stats": []
   },
   "fire_penetration11_": {
-    "name": "Fire Penetration",
+    "name": "Fire Penetration and Fire Damage",
     "stats": [
+      "8% increased [Fire] Damage",
       "Damage [Penetration|Penetrates] 6% [Resistances|Fire Resistance]"
     ]
   },
@@ -28732,8 +28942,9 @@
     ]
   },
   "cold_penetration9": {
-    "name": "Cold Penetration",
+    "name": "Cold Penetration and Cold Damage",
     "stats": [
+      "8% increased [Cold] Damage",
       "Damage [Penetration|Penetrates] 6% [Resistances|Cold Resistance]"
     ]
   },
@@ -28764,7 +28975,8 @@
     "name": "Flamewalker",
     "stats": [
       "[Gain] 15% of Damage as Extra [Fire] Damage while on [IgnitedGround|Ignited Ground]",
-      "40% reduced [BuffMagnitude|Magnitude] of [Ignite|Ignite] on you"
+      "40% reduced [BuffMagnitude|Magnitude] of [Ignite|Ignite] on you",
+      "5% reduced Movement Speed Penalty from using Fire Skills while moving"
     ]
   },
   "warcries28": {
@@ -29184,6 +29396,12 @@
     "name": "Thorns Mastery",
     "stats": []
   },
+  "cast_speed39": {
+    "name": "Infinite Incantation",
+    "stats": [
+      "6% increased Cast Speed per [Spell|Spell] Echoed [Recently], up to 30%"
+    ]
+  },
   "lightning34": {
     "name": "Principal Infusion",
     "stats": [
@@ -29266,9 +29484,9 @@
     ]
   },
   "trap11": {
-    "name": "Trap Cooldown Recovery Rate",
+    "name": "Trap Detonation Time",
     "stats": [
-      "10% increased [CooldownRecovery|Cooldown Recovery Rate] for throwing [Trap|Traps]"
+      "10% reduced [Trap] [DetonationTime|Detonation Time]"
     ]
   },
   "auras18": {
@@ -29558,6 +29776,10 @@
     "stats": [
       "20% increased Life Recovery from [Flask|Flasks]"
     ]
+  },
+  "QuestFlagRewardPassiveJusticeScaleActive": {
+    "name": "Goddess of Justice",
+    "stats": []
   },
   "energy_shield_and_armour24": {
     "name": "Morgana, the Storm Seer",
@@ -30202,7 +30424,7 @@
   "AscendancyDuelist1Style2Choice3Notable2": {
     "name": "Lightning Strikes",
     "stats": [
-      "Conduit of the Stormy Seas also [Trigger|Triggers] Brinerot Arc when you use a [Strike] within the its radius"
+      "Conduit of the Stormy Seas also [Trigger|Triggers] Brinerot Arc when you use a [Strike] within its radius"
     ]
   },
   "AscendancyWarrior3Small1": {
@@ -30516,6 +30738,13 @@
       "[Remnant|Remnants] can be collected from 25% further away"
     ]
   },
+  "AscendancyRanger3Notable8_1": {
+    "name": "Path of the Sorceress",
+    "stats": [
+      "Can Allocate Passive Skills from the Sorceress's starting point",
+      "Grants 4 Passive Skill Points"
+    ]
+  },
   "AscendancyShadow1Notable1": {
     "name": "Reaper's Touch",
     "stats": [
@@ -30653,7 +30882,7 @@
       "You infiltrated the forges of Kalguur, and returned with the secrets of Runeforging:",
       "• +1 to maximum [Ward|Runic Ward] per 5 [ItemArmour|Armour] and [ItemEvasion|Evasion] on [Equipped] Body Armour",
       "• +2 to maximum [Ward|Runic Ward] per 5 [ItemEnergyShield|Energy Shield] on [Equipped] Body Armour",
-      "• Chosen Skill has 100% increased [Ward|Runic Ward] Cost [Efficiency] and no Reservation"
+      "• Chosen Skill has 100% increased [Ward|Runic Ward] Cost [Efficiency] and no base Reservation"
     ]
   },
   "AscendancyMonk2Small2": {
@@ -30784,12 +31013,6 @@
     "name": "Order of the Keepers",
     "stats": [
       "Grants Skill: <underline>{Keeper of the Flame}"
-    ]
-  },
-  "AscendancySorceress1Notable8": {
-    "name": "Shaper of Winter",
-    "stats": [
-      "[DamageTypes|All Damage] from [Hit|Hits] [Contributes|Contributes] to [Chill] Magnitude"
     ]
   },
   "AscendancyDuelist2Small2": {
@@ -31425,7 +31648,7 @@
   "AscendancyDruid1Notable1": {
     "name": "Entwined Realities",
     "stats": [
-      "Non-Keystone Passive Skills in Medium Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
+      "Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
     ]
   },
   "AscendancyWitch3Small6_": {
@@ -31848,6 +32071,7 @@
   "AscendancySorceress1Notable6": {
     "name": "Shaper of Storms",
     "stats": [
+      "[DamageTypes|All Damage] from [Hit|Hits] [Contributes|Contributes] to [Chill] Magnitude",
       "[DamageTypes|All Damage] from [Hit|Hits] [Contributes|Contributes] to [Shock] Chance"
     ]
   },
@@ -32580,6 +32804,13 @@
       "20% increased [CriticalDamageBonus|Critical Damage Bonus]"
     ]
   },
+  "AscendancyRanger3Notable8_3": {
+    "name": "Path of the Warrior",
+    "stats": [
+      "Can Allocate Passive Skills from the Warrior's starting point",
+      "Grants 4 Passive Skill Points"
+    ]
+  },
   "AscendancyMonk1Small5": {
     "name": "Area of Effect",
     "stats": [
@@ -32609,7 +32840,7 @@
   "AscendancyShadow2Notable6": {
     "name": "Expert Planning",
     "stats": [
-      "Non-Instant Skills with Cooldowns have +1 Cooldown Use",
+      "Non-Instant Skills with Cooldowns have +1 Cooldown use",
       "30% increased [CooldownRecovery|Cooldown Recovery Rate]"
     ]
   },

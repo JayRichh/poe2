@@ -38,3 +38,47 @@ export function parseSkills(raw: unknown): SkillEntry[] {
     return [{ name: s.name, type, stats, icon: s.icon }];
   });
 }
+
+/** Support sockets on one skill gem, with a Perfect Jeweller's Orb. */
+export const SUPPORT_SOCKETS = 5;
+export const MAX_SKILL_GROUPS = 30;
+
+/** One skill gem and the support gems in its sockets. */
+export interface SkillGroup {
+  skill: string | null;
+  supports: (string | null)[];
+}
+
+export const emptySkillGroup = (skill: string | null = null): SkillGroup => ({
+  skill,
+  supports: Array<string | null>(SUPPORT_SOCKETS).fill(null),
+});
+
+const gemName = (value: unknown) => (typeof value === "string" && value ? value.slice(0, 100) : null);
+
+/**
+ * Read a saved or shared skills section. Builds saved before 1.0 hold a grid keyed by armour
+ * piece whose cells were all skill gems, so each filled cell becomes its own skill (#59).
+ */
+export function readSkillGroups(stored: unknown): SkillGroup[] {
+  if (typeof stored !== "object" || stored === null) return [];
+  const { groups } = stored as { groups?: unknown };
+  if (Array.isArray(groups)) {
+    return groups.slice(0, MAX_SKILL_GROUPS).flatMap((group) => {
+      if (typeof group !== "object" || group === null) return [];
+      const supports: unknown[] = Array.isArray(group.supports) ? group.supports : [];
+      return [
+        {
+          skill: gemName(group.skill),
+          supports: emptySkillGroup().supports.map((_, i) => gemName(supports[i])),
+        },
+      ];
+    });
+  }
+  return Object.values(stored)
+    .flatMap((slots) => (Array.isArray(slots) ? slots : []))
+    .map((slot) => gemName(slot?.name))
+    .filter((name) => name !== null)
+    .slice(0, MAX_SKILL_GROUPS)
+    .map((name) => emptySkillGroup(name));
+}

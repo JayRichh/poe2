@@ -1245,6 +1245,12 @@
       "kind": "notable"
     },
     {
+      "id": "shadow_traps3",
+      "x": 0.8704876032708339,
+      "y": 0.3659242472684162,
+      "kind": "notable"
+    },
+    {
       "id": "energy_shield37",
       "x": 0.5090385042595128,
       "y": 0.3664258394272829,
@@ -1872,6 +1878,12 @@
       "id": "duelist55",
       "x": 0.3481358431009171,
       "y": 0.9070016386644005,
+      "kind": "notable"
+    },
+    {
+      "id": "elemental38",
+      "x": 0.35273670453521366,
+      "y": 0.12033428557711334,
       "kind": "notable"
     },
     {
@@ -2926,8 +2938,8 @@
     },
     {
       "id": "DeliriumAnoint_LordOfTheSquall",
-      "x": 0.5065218268016581,
-      "y": 0.1394086598862742,
+      "x": 0.5077724857032677,
+      "y": 0.138441251428489,
       "kind": "notable"
     },
     {
@@ -6465,6 +6477,12 @@
       "kind": "notable"
     },
     {
+      "id": "cast_speed39",
+      "x": 0.516146428711358,
+      "y": 0.31727163315731965,
+      "kind": "notable"
+    },
+    {
       "id": "lightning34",
       "x": 0.48539378156422464,
       "y": 0.3664258394272829,
@@ -9209,6 +9227,18 @@
       "kind": "small"
     },
     {
+      "id": "QuestFlagRewardPassiveLogbookQuestRune3Used",
+      "x": 0.46537514893870036,
+      "y": 0.4585826293550819,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo3",
+      "x": 0.45124915206047267,
+      "y": 0.5507737349036477,
+      "kind": "small"
+    },
+    {
       "id": "shield17",
       "x": 0.3184448099457971,
       "y": 0.4878642580732627,
@@ -9464,6 +9494,12 @@
       "id": "intelligence6",
       "x": 0.4971762781593799,
       "y": 0.29245742368523175,
+      "kind": "small"
+    },
+    {
+      "id": "elemental62_",
+      "x": 0.3638382564415331,
+      "y": 0.12033428557711334,
       "kind": "small"
     },
     {
@@ -9866,6 +9902,12 @@
       "id": "attack_speed54",
       "x": 0.32757813740570835,
       "y": 0.5406409526928874,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveNavaliCorpseActivated",
+      "x": 0.4691849686177288,
+      "y": 0.5628243587494927,
       "kind": "small"
     },
     {
@@ -11567,6 +11609,12 @@
       "kind": "small"
     },
     {
+      "id": "QuestFlagRewardPassiveSpiritDraught2Used",
+      "x": 0.5201043733040457,
+      "y": 0.5647102576524806,
+      "kind": "small"
+    },
+    {
       "id": "area_spells13_",
       "x": 0.5490033876266308,
       "y": 0.260869894769466,
@@ -12602,6 +12650,12 @@
       "id": "mastery_cold58",
       "x": 0.49719308361478864,
       "y": 0.09476549750795299,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveManorGargoyleUsed",
+      "x": 0.5371279905249403,
+      "y": 0.4635865039705014,
       "kind": "small"
     },
     {
@@ -14069,6 +14123,12 @@
       "kind": "small"
     },
     {
+      "id": "shadow_traps21",
+      "x": 0.878337832863875,
+      "y": 0.35859165621819983,
+      "kind": "small"
+    },
+    {
       "id": "elemental_attacks12",
       "x": 0.7582225977987498,
       "y": 0.6956816652653939,
@@ -14207,6 +14267,12 @@
       "kind": "small"
     },
     {
+      "id": "mastery_elemental_6473",
+      "x": 0.35828767590382676,
+      "y": 0.12332777589931654,
+      "kind": "small"
+    },
+    {
       "id": "auras12",
       "x": 0.24097665259465434,
       "y": 0.49860285701447377,
@@ -14246,6 +14312,12 @@
       "id": "chill_and_freeze30",
       "x": 0.26488534248436346,
       "y": 0.15812272017738455,
+      "kind": "small"
+    },
+    {
+      "id": "shadow_traps19",
+      "x": 0.8659551372452192,
+      "y": 0.361690648821271,
       "kind": "small"
     },
     {
@@ -14498,6 +14570,12 @@
       "id": "projectiles16",
       "x": 0.6117911544583167,
       "y": 0.5522102451985098,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveMedallion",
+      "x": 0.5599931618936189,
+      "y": 0.5043945306683463,
       "kind": "small"
     },
     {
@@ -15851,6 +15929,12 @@
       "kind": "small"
     },
     {
+      "id": "cast_speed5",
+      "x": 0.5074496593742898,
+      "y": 0.3129672131098686,
+      "kind": "small"
+    },
+    {
       "id": "armour_break22",
       "x": 0.5936022748889379,
       "y": 0.9117620183962944,
@@ -17174,6 +17258,12 @@
       "id": "deflect57_",
       "x": 0.9234436278122409,
       "y": 0.6319710647140243,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo1_",
+      "x": 0.4627671342979375,
+      "y": 0.559408129184227,
       "kind": "small"
     },
     {
@@ -18731,6 +18821,12 @@
       "kind": "small"
     },
     {
+      "id": "QuestFlagRewardPassiveCroneDropUsed",
+      "x": 0.5199843882156726,
+      "y": 0.45463925344527223,
+      "kind": "small"
+    },
+    {
       "id": "bow11",
       "x": 0.9399601419316234,
       "y": 0.671740313764085,
@@ -19430,6 +19526,12 @@
       "id": "mastery_grenade_6806",
       "x": 0.5608127343050799,
       "y": 0.7965666698411877,
+      "kind": "small"
+    },
+    {
+      "id": "shadow_traps20",
+      "x": 0.8766787556647084,
+      "y": 0.3643745684369829,
       "kind": "small"
     },
     {
@@ -20483,6 +20585,12 @@
       "kind": "small"
     },
     {
+      "id": "shadow_traps22__",
+      "x": 0.8738053668382602,
+      "y": 0.35435805777105456,
+      "kind": "small"
+    },
+    {
       "id": "fire_penetration10",
       "x": 0.4364839512342504,
       "y": 0.08901945632850439,
@@ -20624,6 +20732,12 @@
       "id": "deflect6",
       "x": 0.6711329651851612,
       "y": 0.5726178178804373,
+      "kind": "small"
+    },
+    {
+      "id": "elemental63",
+      "x": 0.35828767590382676,
+      "y": 0.11734079525491009,
       "kind": "small"
     },
     {
@@ -22361,6 +22475,12 @@
       "kind": "small"
     },
     {
+      "id": "QuestFlagRewardPassiveLogbookQuestRune2Used_",
+      "x": 0.45737620818563973,
+      "y": 0.4641746153008757,
+      "kind": "small"
+    },
+    {
       "id": "evasion24_",
       "x": 0.9027686728450062,
       "y": 0.5519557985211225,
@@ -22892,6 +23012,12 @@
       "id": "totems2",
       "x": 0.2788798247624688,
       "y": 0.4786275151302888,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSpiritDraught1Used",
+      "x": 0.5291216239846513,
+      "y": 0.45826393215370587,
       "kind": "small"
     },
     {
@@ -23549,6 +23675,12 @@
       "kind": "small"
     },
     {
+      "id": "QuestFlagRewardPassiveWaterWheelVial-TitansHeadUsed",
+      "x": 0.434077605341372,
+      "y": 0.513922591328042,
+      "kind": "small"
+    },
+    {
       "id": "physical53",
       "x": 0.2742887341008411,
       "y": 0.33255559161093945,
@@ -23831,6 +23963,12 @@
       "kind": "small"
     },
     {
+      "id": "QuestFlagRewardPassiveSoulCoreConsumableUsed",
+      "x": 0.5290024205580917,
+      "y": 0.5606756167938233,
+      "kind": "small"
+    },
+    {
       "id": "quivers10",
       "x": 0.7905325888600216,
       "y": 0.5624487122200357,
@@ -23900,6 +24038,12 @@
       "id": "life_flasks8",
       "x": 0.7650066406781686,
       "y": 0.49972457624777056,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveKinarhaShrineActivated",
+      "x": 0.5601905315015292,
+      "y": 0.5141595151352505,
       "kind": "small"
     },
     {
@@ -24080,6 +24224,12 @@
       "id": "attributes55",
       "x": 0.1862110809549809,
       "y": 0.4382352915393939,
+      "kind": "small"
+    },
+    {
+      "id": "elemental48",
+      "x": 0.355082862468452,
+      "y": 0.12851162499386365,
       "kind": "small"
     },
     {
@@ -25049,6 +25199,12 @@
       "kind": "small"
     },
     {
+      "id": "cast_speed7",
+      "x": 0.5161780860148049,
+      "y": 0.32558367963856905,
+      "kind": "small"
+    },
+    {
       "id": "rage3",
       "x": 0.2867519408862881,
       "y": 0.8341196408734319,
@@ -25088,6 +25244,12 @@
       "id": "life_regeneration2",
       "x": 0.12332990553658107,
       "y": 0.6650969556075662,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveSnakeLadyPotion_",
+      "x": 0.5374207228740984,
+      "y": 0.5557611818282745,
       "kind": "small"
     },
     {
@@ -25781,6 +25943,12 @@
       "kind": "small"
     },
     {
+      "id": "cast_speed6",
+      "x": 0.523659762062778,
+      "y": 0.3129799902027073,
+      "kind": "small"
+    },
+    {
       "id": "quivers8",
       "x": 0.7967237412538963,
       "y": 0.5639980259916735,
@@ -26183,6 +26351,12 @@
       "kind": "small"
     },
     {
+      "id": "shadow_traps18",
+      "x": 0.8676142144443857,
+      "y": 0.35590773660248787,
+      "kind": "small"
+    },
+    {
       "id": "lightning18",
       "x": 0.5417202536792883,
       "y": 0.08422987181297914,
@@ -26222,6 +26396,12 @@
       "id": "being_surrounded18",
       "x": 0.3261297180652817,
       "y": 0.8382411659633922,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveGemcrustSkullUsed",
+      "x": 0.43399005921825934,
+      "y": 0.5043945306683463,
       "kind": "small"
     },
     {
@@ -26987,6 +27167,12 @@
       "kind": "small"
     },
     {
+      "id": "QuestFlagRewardPassiveLogbookQuestRune4Used__",
+      "x": 0.4741067022264695,
+      "y": 0.4545607655892633,
+      "kind": "small"
+    },
+    {
       "id": "physical_witch24",
       "x": 0.5639686938771106,
       "y": 0.14504956384465034,
@@ -27392,6 +27578,12 @@
       "id": "oracle_spell_poison2",
       "x": 0.3846777512205108,
       "y": 0.3473952722935689,
+      "kind": "small"
+    },
+    {
+      "id": "elemental64",
+      "x": 0.3638382564415331,
+      "y": 0.1263212662215198,
       "kind": "small"
     },
     {
@@ -28199,9 +28391,21 @@
       "kind": "small"
     },
     {
+      "id": "mastery_trap241",
+      "x": 0.8721462896390937,
+      "y": 0.3601413350496331,
+      "kind": "small"
+    },
+    {
       "id": "life_regeneration20",
       "x": 0.405612999571643,
       "y": 0.5666122191864659,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveTattoo2",
+      "x": 0.45673680882219175,
+      "y": 0.5554235015175382,
       "kind": "small"
     },
     {
@@ -28334,6 +28538,12 @@
       "id": "jagged_ground3",
       "x": 0.226619870065989,
       "y": 0.7671326286584312,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveAct4Totem",
+      "x": 0.47599793298424736,
+      "y": 0.565490025375435,
       "kind": "small"
     },
     {
@@ -29246,6 +29456,12 @@
       "id": "duelist68",
       "x": 0.33133167743416436,
       "y": 0.8959476280599721,
+      "kind": "small"
+    },
+    {
+      "id": "QuestFlagRewardPassiveJusticeScaleActive",
+      "x": 0.4830645466092487,
+      "y": 0.5674993144892652,
       "kind": "small"
     },
     {
@@ -30224,6 +30440,13 @@
       "class": "Stormweaver"
     },
     {
+      "id": "AscendancyRanger3Notable8_1",
+      "x": 0.5683338582677164,
+      "y": 0.4685075277748936,
+      "kind": "small",
+      "class": "Pathfinder"
+    },
+    {
       "id": "AscendancyShadow1Notable1",
       "x": 0.47181063223616404,
       "y": 0.449867178066624,
@@ -30523,13 +30746,6 @@
       "y": 0.5339636138797904,
       "kind": "notable",
       "class": "Acolyte of Chayula"
-    },
-    {
-      "id": "AscendancySorceress1Notable8",
-      "x": 0.5084817843866171,
-      "y": 0.47795479009687836,
-      "kind": "notable",
-      "class": "Stormweaver"
     },
     {
       "id": "AscendancyDuelist2Small2",
@@ -31723,8 +31939,8 @@
     },
     {
       "id": "AscendancySorceress1Notable6",
-      "x": 0.49151747211895913,
-      "y": 0.47795479009687836,
+      "x": 0.5,
+      "y": 0.47709364908503765,
       "kind": "notable",
       "class": "Stormweaver"
     },
@@ -32560,6 +32776,13 @@
       "y": 0.5540410641644768,
       "kind": "small",
       "class": "Invoker"
+    },
+    {
+      "id": "AscendancyRanger3Notable8_3",
+      "x": 0.559748031496063,
+      "y": 0.4684402450420517,
+      "kind": "small",
+      "class": "Pathfinder"
     },
     {
       "id": "AscendancyMonk1Small5",
@@ -36263,6 +36486,10 @@
       "mana22"
     ],
     [
+      "elemental62_",
+      "elemental63"
+    ],
+    [
       "criticals5_",
       "criticals4"
     ],
@@ -37979,6 +38206,14 @@
       "auras18"
     ],
     [
+      "AscendancyRanger3Notable8_1",
+      "spells18"
+    ],
+    [
+      "AscendancyRanger3Notable8_1",
+      "energy_shield15"
+    ],
+    [
       "AscendancyShadow1Notable1",
       "AscendancyShadow1Small2_"
     ],
@@ -38213,6 +38448,10 @@
     [
       "jewel_slot2010_",
       "infusion3"
+    ],
+    [
+      "jewel_slot2010_",
+      "infusion4"
     ],
     [
       "ground15",
@@ -39291,6 +39530,14 @@
       "dexterity44"
     ],
     [
+      "elemental38",
+      "elemental48"
+    ],
+    [
+      "elemental38",
+      "mastery_elemental_6473"
+    ],
+    [
       "lightning47",
       "lightning49"
     ],
@@ -39301,6 +39548,14 @@
     [
       "AscendancyRanger3Notable8_Choice_",
       "AscendancyRanger3Small9"
+    ],
+    [
+      "AscendancyRanger3Notable8_Choice_",
+      "AscendancyRanger3Notable8_3"
+    ],
+    [
+      "AscendancyRanger3Notable8_Choice_",
+      "AscendancyRanger3Notable8_1"
     ],
     [
       "vampire4",
@@ -41315,6 +41570,14 @@
       "strength80"
     ],
     [
+      "shadow_traps21",
+      "shadow_traps20"
+    ],
+    [
+      "shadow_traps21",
+      "shadow_traps22__"
+    ],
+    [
       "AscendancyHuntress2Small4",
       "AscendancyHuntress2Notable4"
     ],
@@ -41513,6 +41776,10 @@
     [
       "chill_and_freeze30",
       "chill_and_freeze31_"
+    ],
+    [
+      "shadow_traps19",
+      "shadow_traps3"
     ],
     [
       "life_regeneration10",
@@ -43447,6 +43714,10 @@
       "corpses7"
     ],
     [
+      "cast_speed5",
+      "cast_speed7"
+    ],
+    [
       "power_charges14",
       "power_charges13"
     ],
@@ -44473,10 +44744,6 @@
     [
       "infusion19_",
       "infusion25"
-    ],
-    [
-      "AscendancySorceress1Small8",
-      "AscendancySorceress1Notable8"
     ],
     [
       "armour_and_evasion22",
@@ -47495,6 +47762,10 @@
       "lightning43"
     ],
     [
+      "shadow_traps20",
+      "shadow_traps3"
+    ],
+    [
       "chill_and_freeze20",
       "chill_and_freeze19_"
     ],
@@ -47665,10 +47936,6 @@
     [
       "physical49",
       "physical40"
-    ],
-    [
-      "duelist76",
-      "duelist105"
     ],
     [
       "duelist76",
@@ -48571,6 +48838,14 @@
       "melee11"
     ],
     [
+      "shadow_traps22__",
+      "shadow_traps18"
+    ],
+    [
+      "shadow_traps22__",
+      "dexterity46"
+    ],
+    [
       "AscendancyDuelist2Notable7",
       "AscendancyDuelist2Small8"
     ],
@@ -48739,6 +49014,10 @@
       "attributes32"
     ],
     [
+      "AscendancySorceress1Notable6",
+      "AscendancySorceress1Small8"
+    ],
+    [
       "deflect6",
       "deflect7"
     ],
@@ -48749,6 +49028,10 @@
     [
       "AscendancyDruid1Small5",
       "AscendancyDruid1Notable5"
+    ],
+    [
+      "elemental63",
+      "elemental38"
     ],
     [
       "attributes54_",
@@ -52675,6 +52958,10 @@
       "mastery_cold_6395"
     ],
     [
+      "elemental48",
+      "elemental64"
+    ],
+    [
       "AscendancySorceress1Small5",
       "AscendancySorceress1Notable5"
     ],
@@ -53851,6 +54138,10 @@
       "dexterity41"
     ],
     [
+      "cast_speed7",
+      "cast_speed39"
+    ],
+    [
       "rage3",
       "rage2"
     ],
@@ -54695,6 +54986,14 @@
       "fissure7"
     ],
     [
+      "cast_speed6",
+      "cast_speed39"
+    ],
+    [
+      "cast_speed6",
+      "cast_speed5"
+    ],
+    [
       "quivers8",
       "quivers9"
     ],
@@ -55117,6 +55416,10 @@
     [
       "AscendancyMercenary3Start",
       "AscendancyMercenary3Small7_"
+    ],
+    [
+      "shadow_traps18",
+      "shadow_traps19"
     ],
     [
       "lightning18",
@@ -55775,6 +56078,14 @@
       "oracle_glory_elemental1"
     ],
     [
+      "AscendancyRanger3Notable8_3",
+      "armour6"
+    ],
+    [
+      "AscendancyRanger3Notable8_3",
+      "melee17"
+    ],
+    [
       "wyvern18",
       "wyvern1"
     ],
@@ -55945,6 +56256,10 @@
     [
       "intelligence16",
       "life_recoup1"
+    ],
+    [
+      "intelligence16",
+      "cast_speed5"
     ],
     [
       "chaos20_",
@@ -56457,6 +56772,14 @@
     [
       "oracle_spell_poison2",
       "oracle_spell_poison3"
+    ],
+    [
+      "elemental64",
+      "elemental62_"
+    ],
+    [
+      "elemental64",
+      "intelligence52"
     ],
     [
       "being_surrounded24",
@@ -57393,6 +57716,10 @@
     [
       "templar598",
       "AscendancyDruid1Start"
+    ],
+    [
+      "mastery_trap241",
+      "shadow_traps3"
     ],
     [
       "life_regeneration20",

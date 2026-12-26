@@ -87,6 +87,7 @@ export default function EquipmentPage() {
           <div className="space-y-6">
             <EquipmentDoll items={items} selected={selected} onSelect={setSelected} />
             <ItemEditor
+              slot={selectedDef.id}
               slotLabel={selectedDef.label}
               item={items[selected]}
               onChange={(item) => setItem(selected, item)}

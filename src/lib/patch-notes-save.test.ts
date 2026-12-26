@@ -179,4 +179,23 @@ describe("attachPoe2dbNotes (#85)", () => {
 
     warnSpy.mockRestore();
   });
+
+  it("keeps a stored note when its page is dead and still returns the others (#103)", async () => {
+    const stored = (id: string, version: string): NewsPost => ({
+      ...post(id, "Dec 17, 2026", "<p>Old</p>"),
+      title: `${version.toLowerCase()} Patch Notes`,
+      source: poe2dbVersionUrl(`Version_${version}`),
+    });
+    const warnSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const updated = await attachPoe2dbNotes(
+      [stored("a", "1.0.0B"), stored("b", "1.0.0C")],
+      async (url) => {
+        if (url === "https://poe2db.tw/us/") return "<html></html>";
+        if (url.endsWith("1.0.0B")) throw new Error("HTTP 404");
+        return poe2dbPage("<p>New</p>");
+      }
+    );
+    expect(updated.map((n) => [n.id, n.content])).toEqual([["b", "<p>New</p>"]]);
+    warnSpy.mockRestore();
+  });
 });

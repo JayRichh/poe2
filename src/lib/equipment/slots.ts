@@ -1,4 +1,6 @@
 import type { EquipmentSlotId } from "~/types/equipment";
+import type { EquipmentSlot } from "~/types/items";
+import type { ItemBase } from "~/types/itemTypes";
 
 export interface SlotDef {
   id: EquipmentSlotId;
@@ -33,3 +35,25 @@ export const EQUIPMENT_GRID_AREAS = [
   '"gloves belt   ring1"',
   '"boots  .      ring2"',
 ].join(" ");
+
+/** Which slot of the item index (items.json) holds the items for a planner slot. */
+export const ITEM_INDEX_SLOT: Record<EquipmentSlotId, EquipmentSlot> = {
+  helmet: "helm",
+  amulet: "amulet",
+  weapon: "mainhand",
+  body: "body",
+  offhand: "offhand",
+  gloves: "gloves",
+  belt: "belt",
+  ring1: "ring1",
+  ring2: "ring1",
+  boots: "boots",
+};
+
+/** Unique and base-type names from an item index slot; other tabs list gems and mods. */
+export function lookupNames(items: ItemBase[]): { uniques: string[]; bases: string[] } {
+  const names = (tab: RegExp) => [
+    ...new Set(items.filter((i) => tab.test(i.tabSource ?? "")).map((i) => i.name)),
+  ];
+  return { uniques: names(/ Unique \//), bases: names(/ Item \//) };
+}

@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 
-import { filterSkills, parseSkills, skillTypeCounts } from "~/lib/build-planner/skills";
+import {
+  filterSkills,
+  parseSkills,
+  readSkillGroups,
+  skillTypeCounts,
+} from "~/lib/build-planner/skills";
 
 const raw = {
   Meditate: { name: "Meditate", type: "Spell", stats: ["Channels to Recharge Energy Shield."] },
@@ -35,13 +40,40 @@ describe("build-planner skills", () => {
   });
 });
 
+describe("readSkillGroups (#59)", () => {
+  const empty = [null, null, null, null, null];
+
+  it("turns each gem of a pre-1.0 per-item grid into its own skill", () => {
+    const old = {
+      Weapon: [{ itemId: "Spark", name: "Spark" }, { itemId: null, name: null }],
+      Helmet: [{ itemId: "Leap Slam", name: "Leap Slam" }],
+    };
+    expect(readSkillGroups(old)).toEqual([
+      { skill: "Spark", supports: empty },
+      { skill: "Leap Slam", supports: empty },
+    ]);
+  });
+
+  it("round-trips the current shape and always returns five supports", () => {
+    const groups = [{ skill: "Spark", supports: ["Pierce I", null, null, null, null] }];
+    expect(readSkillGroups(JSON.parse(JSON.stringify({ groups })))).toEqual(groups);
+    expect(readSkillGroups({ groups: [{ skill: "Spark", supports: Array(9).fill("x") }] })[0].supports).toHaveLength(5);
+  });
+
+  it("survives malformed shared data", () => {
+    for (const bad of [null, 3, "x", [], {}, { Weapon: [null, 4] }, { groups: [null, 1] }])
+      expect(readSkillGroups(bad)).toEqual([]);
+    expect(readSkillGroups({ groups: [{ skill: 4 }] })).toEqual([{ skill: null, supports: empty }]);
+  });
+});
+
 describe("the shipped skills.json (#63)", () => {
-  it("parses all 482 gems with a named type and keeps search and counts working", async () => {
+  it("parses all 538 gems with a named type and keeps search and counts working", async () => {
     const data = (await import("../../../public/data/skills.json")).default;
     const skills = parseSkills(data);
-    expect(skills).toHaveLength(482);
+    expect(skills).toHaveLength(538);
     expect(skills.every((s) => s.type && s.type !== "undefined")).toBe(true);
-    expect(skillTypeCounts(skills).reduce((sum, t) => sum + t.count, 0)).toBe(482);
+    expect(skillTypeCounts(skills).reduce((sum, t) => sum + t.count, 0)).toBe(538);
     expect(filterSkills(skills, null, skills[0].name).length).toBeGreaterThan(0);
   });
 });
