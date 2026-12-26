@@ -7,7 +7,7 @@ pre[class*="language-"],
 code[class*="language-"] {
   text-shadow: none !important;
   background: none !important;
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+  font-family: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace !important;
   font-size: 0.875rem !important;
   line-height: 1.5 !important;
