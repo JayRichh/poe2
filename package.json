@@ -92,6 +92,9 @@
       "postcss": "^8.5.23"
     },
     "parse5": "^8.1.1",
-    "postcss-selector-parser": "^6.1.6"
+    "postcss-selector-parser": "^6.1.6",
+    "jsdom": {
+      "parse5": "^7.2.1"
+    }
   }
 }
