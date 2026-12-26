@@ -145,6 +145,7 @@ export async function attachPoe2dbNotes(
   const attached = new Set(attachedPoe2dbVersionPages(notes));
   const pages = [...new Set([...homePages, ...attached])];
   const updated: NewsPost[] = [];
+  let failed = 0;
   for (const page of pages) {
     const note = noteForVersion(notes, page);
     if (!note) {
@@ -160,11 +161,14 @@ export async function attachPoe2dbNotes(
       if (!attached.has(page)) throw error;
       // A dead page must not lose the other notes in the run (#103).
       console.error(`${page}: refresh failed, stored note kept (${error})`);
+      failed++;
       continue;
     }
     if (note.content === content && note.source === url) continue;
     updated.push({ ...note, content, source: url });
   }
+  if (failed > 1 && failed === attached.size)
+    throw new Error(`all ${failed} stored poe2db pages failed to refresh (markup change?)`);
   return updated;
 }
 

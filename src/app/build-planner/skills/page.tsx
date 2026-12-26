@@ -2,7 +2,7 @@
 
 import { Plus, Search, Trash2 } from "lucide-react";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import Link from "next/link";
 
@@ -12,15 +12,15 @@ import { Input } from "~/components/ui/Input";
 import { Text } from "~/components/ui/Text";
 
 import {
-  emptySkillGroup,
-  filterSkills,
   MAX_SKILL_GROUPS,
-  parseSkills,
-  readSkillGroups,
+  SUPPORT_SOCKETS,
   type SkillEntry,
   type SkillGroup,
+  emptySkillGroup,
+  filterSkills,
+  parseSkills,
+  readSkillGroups,
   skillTypeCounts,
-  SUPPORT_SOCKETS,
 } from "~/lib/build-planner/skills";
 import { useBuildSection } from "~/lib/build-planner/useBuildSection";
 import type { AllItemData } from "~/types/itemTypes";
@@ -46,6 +46,8 @@ export default function SkillsPage() {
   const [query, setQuery] = useState("");
   const [groups, setGroups] = useState<SkillGroup[]>(() => [emptySkillGroup()]);
   const [target, setTarget] = useState<Target>({ group: 0, support: null });
+
+  const pickerRef = useRef<HTMLDivElement>(null);
 
   const pickingSupport = target.support !== null;
 
@@ -94,13 +96,21 @@ export default function SkillsPage() {
   );
 
   const current = groups[target.group];
-  const currentName =
-    target.support === null ? current?.skill : current?.supports[target.support];
+  const currentName = target.support === null ? current?.skill : current?.supports[target.support];
   const currentSkill = pickingSupport ? null : skills?.find((skill) => skill.name === currentName);
 
   const select = (next: Target) => {
     if ((next.support === null) !== (target.support === null)) setQuery("");
     setTarget(next);
+  };
+
+  /** Below lg the picker sits under every skill card, so bring it to the user. */
+  const openPicker = (next: Target) => {
+    select(next);
+    if (window.matchMedia("(min-width: 1024px)").matches) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pickerRef.current?.focus({ preventScroll: true });
+    pickerRef.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
   };
 
   const assign = (name: string | null) =>
@@ -176,7 +186,7 @@ export default function SkillsPage() {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => select({ group: g, support: null })}
+                    onClick={() => openPicker({ group: g, support: null })}
                     aria-pressed={skillSelected}
                     aria-label={`Skill ${g + 1}: ${group.skill ?? "empty"}`}
                     className={`min-h-11 min-w-0 flex-1 px-3 py-2 text-left font-medium ${socketClass(skillSelected, group.skill !== null)}`}
@@ -200,7 +210,7 @@ export default function SkillsPage() {
                       <button
                         key={s}
                         type="button"
-                        onClick={() => select({ group: g, support: s })}
+                        onClick={() => openPicker({ group: g, support: s })}
                         aria-pressed={selected}
                         aria-label={`Skill ${g + 1} support socket ${s + 1}: ${gem ?? "empty"}`}
                         className={`min-h-14 break-words px-2 py-1 text-center ${socketClass(selected, gem !== null)}`}
@@ -222,7 +232,13 @@ export default function SkillsPage() {
         </div>
 
         <div className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-lg border border-primary/50 bg-primary/5 p-4">
+          <div
+            ref={pickerRef}
+            tabIndex={-1}
+            role="group"
+            aria-label={targetLabel}
+            className={`scroll-mt-44 rounded-lg border border-primary/50 bg-primary/5 p-4 ${focusRing}`}
+          >
             <Text className="font-medium">{targetLabel}</Text>
             <Text className="mt-2 text-sm text-foreground/70">
               {currentName ??
@@ -236,7 +252,15 @@ export default function SkillsPage() {
               </ul>
             )}
             {currentName && (
-              <Button variant="ghost" size="sm" className="mt-2" onClick={() => assign(null)}>
+              <Button
+                variant="ghost"
+                size="sm"
+                className="mt-2"
+                onClick={() => {
+                  assign(null);
+                  pickerRef.current?.focus({ preventScroll: true });
+                }}
+              >
                 Remove gem
               </Button>
             )}
@@ -245,23 +269,22 @@ export default function SkillsPage() {
           <div className="space-y-4 rounded-lg border border-border/50 p-4">
             {!pickingSupport && (
               <div className="flex flex-wrap gap-2" role="group" aria-label="Skill type">
-                {[
-                  { type: null as string | null, count: skills?.length ?? 0 },
-                  ...typeCounts,
-                ].map(({ type, count }) => (
-                  <button
-                    key={type ?? "all"}
-                    type="button"
-                    onClick={() => setSelectedType(type)}
-                    aria-pressed={selectedType === type}
-                    className={`min-h-9 rounded-lg px-3 py-1.5 text-sm transition-colors ${focusRing} ${
-                      selectedType === type ? "bg-primary/10 text-primary" : "hover:bg-muted/50"
-                    }`}
-                  >
-                    {type ?? "All"}{" "}
-                    <span className="tabular-nums text-foreground/60">{count}</span>
-                  </button>
-                ))}
+                {[{ type: null as string | null, count: skills?.length ?? 0 }, ...typeCounts].map(
+                  ({ type, count }) => (
+                    <button
+                      key={type ?? "all"}
+                      type="button"
+                      onClick={() => setSelectedType(type)}
+                      aria-pressed={selectedType === type}
+                      className={`min-h-9 rounded-lg px-3 py-1.5 text-sm transition-colors ${focusRing} ${
+                        selectedType === type ? "bg-primary/10 text-primary" : "hover:bg-muted/50"
+                      }`}
+                    >
+                      {type ?? "All"}{" "}
+                      <span className="tabular-nums text-foreground/60">{count}</span>
+                    </button>
+                  )
+                )}
               </div>
             )}
 

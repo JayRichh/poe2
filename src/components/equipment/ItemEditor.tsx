@@ -106,7 +106,12 @@ export function ItemEditor({ slot, slotLabel, item, onChange, onClear }: ItemEdi
             onChange={(e) =>
               patch({
                 name: e.target.value,
-                ...(uniques.includes(e.target.value) ? { rarity: "unique" as const } : {}),
+                // Leaving a listed unique's name undoes the rarity that picking it set.
+                ...(uniques.includes(e.target.value)
+                  ? { rarity: "unique" as const }
+                  : uniques.includes(item.name)
+                    ? { rarity: "rare" as const }
+                    : {}),
               })
             }
             className={cn("font-medium", rarityStyle.text)}

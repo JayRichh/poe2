@@ -48,6 +48,7 @@ Not confirmed from an official source here, so not written on the site: crit cha
 | Interludes removed; characters in them moved to Kingsmarch | poe2db.tw/us/Version_1.0.0 |
 | The Hooded One reshapes skill and support gems into uncut gems for gold; its sockets go back to 2 | poe2db.tw/us/Version_1.0.0, Version_1.0.0C |
 | League name: Conquerors of Wraeclast | poe2db.tw/us/Version_1.0.0 |
+| Core Atlas tree rebuilt: 75 points, from fortress maps with icons and quest objectives; league pinnacle bosses give 3 points (was 6) | poe2db.tw/us/Version_1.0.0 |
 | Dexterity grants +6 Accuracy Rating per point | poe2db.tw/us/Accuracy |
 | Passive tree 1.0.1: 5,459 nodes, 6,462 connections | grindinggear/poe2-skilltree-export commit 1a72b08 (2026-12-23) |
 | 1.0.0b, 1.0.0c and 1.0.1 dates: Dec 14, Dec 17 and Dec 23 2026 | poecaddy.com/patch-notes; 1.0.0c and 1.0.1 also match the tree export commits. GGG's own posts load from an API that its robots.txt disallows |
