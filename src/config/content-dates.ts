@@ -18,7 +18,7 @@ export const PAGE_LAST_MODIFIED = {
   "/build-planner/stats": "2026-12-27",
   "/build-planner/notes": "2026-06-26",
   "/build-planner/import-export": "2026-06-26",
-  "/calculators": "2026-10-30",
+  "/calculators": "2026-12-27",
   "/calculators/dps": "2026-12-27",
   "/calculators/speed": "2026-12-27",
   "/calculators/currency": "2026-12-27",
