@@ -9,7 +9,8 @@ import { type GroupedCurrency, groupCurrencies } from "~/lib/currencies/utils";
 import type { CurrencyInputs, CurrencyResults } from "~/types/currency";
 
 // Persisted via the shared useLocalStorage hook (SSR-safe, try/catch, cross-tab sync).
-const HISTORY_KEY = "poe2:currency-history";
+// v2: rows saved before the poe.ninja snapshot used made-up rates.
+const HISTORY_KEY = "poe2:currency-history-v2";
 
 export function useCurrencyCalculator() {
   const [inputs, setInputs] = useState<CurrencyInputs>({

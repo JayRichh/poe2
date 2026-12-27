@@ -61,7 +61,7 @@ export function CurrencyCalculator() {
               Recent currency conversions and their rates
             </p>
           </div>
-          <HistoryPanel history={history} rates={rates} />
+          <HistoryPanel history={history} />
         </div>
       </div>
     </div>

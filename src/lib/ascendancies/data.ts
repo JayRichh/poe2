@@ -350,7 +350,7 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "sorceress",
     introduced: "0.1.0",
     description:
-      "A Sorceress who bends time. Notables grant Time Snap, Temporal Rift, Inevitable Agony and Time Freeze, give Spells a chance to Echo or Repeat, Slow nearby enemies and reduce damage taken with Phased Form.",
+      "A Sorceress who bends time. Notables grant Time Snap, Temporal Rift, Inevitable Agony and Time Freeze, give Spells a chance to Echo or Repeat, Slow nearby enemies and delay part of the damage you take with Phased Form.",
     playstyle: "Time-manipulation control caster",
     keyFeatures: ["Time Snap", "Time Freeze", "Temporal Rift", "Phased Form"],
     mechanics: ["Sands of Time", "Echo and Repeat", "Slows"],
@@ -420,7 +420,7 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "druid",
     introduced: "0.4.0",
     description:
-      "A Druid ascendancy about fate and the Paths Not Taken. Converging Paths grants Moment of Vulnerability, Fateful Vision grants Align Fate, Forced Outcome makes Critical Hits inevitable and Entwined Realities lets passives near allocated Keystones be allocated unconnected. Harmony Within draws Hit damage from Mana before Life.",
+      "A Druid ascendancy about fate and the Paths Not Taken. Converging Paths grants Moment of Vulnerability, Fateful Vision grants Align Fate, Forced Outcome makes Critical Hits inevitable and Entwined Realities lets passives near allocated Keystones be allocated unconnected. Harmony Within draws Hit damage from Mana before Life while your Mana is the higher of the two.",
     playstyle: "Fate-bending Druid",
     keyFeatures: ["The Unseen Path", "Align Fate", "Forced Outcome", "Entwined Realities"],
     mechanics: ["Paths Not Taken", "Inevitable Critical Hits", "Totems"],
