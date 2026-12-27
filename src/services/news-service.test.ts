@@ -26,6 +26,13 @@ describe("toListPost", () => {
     expect(listed.processedContent).toBe("First line");
   });
 
+  it("sanitizes both cut and whole bodies", () => {
+    const attack = '<img src="x" onerror="alert(1)"><script>alert(1)</script>';
+    for (const body of [attack, attack + "<p>more</p>".repeat(5000)]) {
+      expect(toListPost(post(body)).content).not.toMatch(/onerror|<script/);
+    }
+  });
+
   it("keeps a short body whole", () => {
     const listed = toListPost(post("<p>short</p>"));
     expect(listed.content).toBe("<p>short</p>");

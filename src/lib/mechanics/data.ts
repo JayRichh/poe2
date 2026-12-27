@@ -520,7 +520,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
               "1.0.0 rebuilt the core Atlas Passive Tree with far fewer nodes: 75 points fill it, and some difficulty nodes became optional choices. Points come only from fortress maps with icons and from quest objectives, and more are available than you need.",
               "Each league mechanic (Breach, Delirium, Abyss, Expedition, Ritual) has its own sub-tree, questline and pinnacle boss. Since 1.0.0 a league pinnacle boss awards 3 points for its sub-tree (previously 6; Expedition is unchanged).",
               "Masters of the Atlas (Doryani, Hilda, Jado) each have 12 passives; once their quest is done you can select up to 4 (poe2wiki, added in 0.5.0).",
-              "There are three Citadel maps: the Copper, Iron and Stone Citadels (poe2wiki).",
+              "Citadels are boss maps on the Atlas. They include the Copper, Iron and Stone Citadels (poe2wiki), and 0.5.0 added two more.",
               "0.5.5 made Expeditions a core Atlas mechanic, including in Standard (you can find them from Act 4 onwards in the campaign, and the Verisium Anvil unlocks with The Runeseeker quest in Act 4, outside the Runes of Aldur league). In the Forbidden Rites league, which has ended, Sacred Blooms from Rituals could add the Viridian Wildwood to a cluster of Atlas Maps. Per the 0.5.5 notes, a Grand Mirror's Delirium Fog spreads to 10 Maps (previously 8-14 on lower-Tier Maps and 10-16 on high-Tier Maps); no 1.0.x note changes this.",
             ],
           },

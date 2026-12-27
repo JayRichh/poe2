@@ -3,6 +3,8 @@ import path from "path";
 
 import { generateSlug } from "~/utils/slug";
 
+import { listPostHtml } from "~/utils/sanitizeHtml";
+
 import type { NewsPost, NewsQueryParams, PaginatedResponse } from "~/types/news";
 
 export interface MajorVersionGroup {
@@ -131,12 +133,17 @@ function findBreakpoint(text: string, limit: number): number {
 /**
  * List pages hand posts to client components, which serialise every prop into the page.
  * Send only the opening of the body and no fullContent; the detail page has the rest (#80).
+ * The body is sanitized here, so no list page can hand raw scraped HTML to a client component.
  */
 export function toListPost(post: NewsPost, limit = 1000): NewsPost {
   const listPost = { ...post, fullContent: undefined };
   const cutoff = findBreakpoint(post.content, limit);
-  if (post.content.length <= cutoff) return listPost;
-  return { ...listPost, content: post.content.slice(0, cutoff) + "...", contentCut: true };
+  if (post.content.length <= cutoff) return { ...listPost, content: listPostHtml(post.content) };
+  return {
+    ...listPost,
+    content: listPostHtml(post.content.slice(0, cutoff) + "..."),
+    contentCut: true,
+  };
 }
 
 export class NewsService {

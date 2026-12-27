@@ -36,7 +36,7 @@ function formatDate(date: string) {
   return `${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
 }
 
-/** The page passes bodies cut by toListPost and cleaned by listPostHtml; a cut body links to the full notes (#80). */
+/** Pass bodies from toListPost, which cuts and sanitizes them; a cut body links to the full notes (#80). */
 function PatchNoteContent({ note }: { note: NewsPost }) {
   return (
     <div className="space-y-3">

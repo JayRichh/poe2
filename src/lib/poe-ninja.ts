@@ -1,7 +1,8 @@
 // Shared poe.ninja access for the currency calculator and /builds. Server-side only.
 // Relative imports only: scripts/refresh-ninja-data.ts runs this under ts-node without the "~" alias.
 export const NINJA_API = "https://poe.ninja/poe2/api";
-const TIMEOUT_MS = 8000;
+// The page waits for this when the cache is cold, then falls back to the stored copy.
+const TIMEOUT_MS = 4000;
 /** Six hours, in seconds. */
 export const REVALIDATE_SECONDS = 21600;
 

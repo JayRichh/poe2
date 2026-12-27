@@ -44,6 +44,8 @@ function preprocessText(text: string): string {
 function calculateRelevance(text: string, query: string, context?: string): number {
   const normalizedText = preprocessText(text);
   const normalizedQuery = preprocessText(query);
+  // Every text starts with "", so a symbol-only query would match everything.
+  if (!normalizedQuery.trim()) return 0;
   const queryWords = normalizedQuery.split(" ");
 
   let score = 0;

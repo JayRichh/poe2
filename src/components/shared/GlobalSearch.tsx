@@ -88,6 +88,9 @@ export function GlobalSearch() {
     const doSearch = async () => {
       if (!query) {
         setSearchResults([]);
+        // Clearing the box aborts a running request, which leaves these set.
+        setIsSearching(false);
+        setContextIsSearching(false);
         return;
       }
       setIsSearching(true);

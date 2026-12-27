@@ -7,9 +7,6 @@ import { Text } from "~/components/ui/Text";
 import { DATA_VERSION } from "~/config/game-version";
 import { formatUpdated, loadPrices } from "~/lib/currencies/load-prices";
 
-// Matches the six-hour fetch cache in src/lib/poe-ninja.ts.
-export const revalidate = 21600;
-
 const faq = (league: string, updated: string) => [
   {
     question: "Are these live market prices?",

@@ -18,6 +18,7 @@ describe("GET /api/search", () => {
 
   it("ignores an unknown section and an empty query", async () => {
     expect(await search("q=")).toEqual([]);
+    expect(await search("q=!!!")).toEqual([]);
     expect((await search("q=titan&section=constructor")).length).toBeGreaterThan(0);
   });
 

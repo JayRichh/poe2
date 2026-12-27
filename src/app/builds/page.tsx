@@ -5,9 +5,6 @@ import { Text } from "~/components/ui/Text";
 
 import { loadBuilds } from "~/lib/builds/load-builds";
 
-// Matches the six-hour fetch cache in src/lib/poe-ninja.ts.
-export const revalidate = 21600;
-
 const faq = [
   {
     question: "Where does the build data come from?",
