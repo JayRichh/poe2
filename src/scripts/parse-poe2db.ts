@@ -16,9 +16,6 @@ const SKIPPED_TAB =
 /** "<Category> Acronym" tabs list loosely related things, not the category's items (#84). */
 const ACRONYM_TAB = /\bAcronym\b/;
 
-/** Lower-case CDN paths: the form the old file and item-image-mapping.json keys use (the CDN serves both). */
-const lowerUrl = (src: string | null | undefined) => (src ?? "").toLowerCase();
-
 const tabName = (doc: Document, paneId: string) =>
   clean(doc.querySelector(`.nav-link[href="#${paneId}"]`)?.textContent);
 
@@ -39,14 +36,15 @@ function parseCard(card: Element, category: string): ItemBase | null {
 
   return {
     name,
-    icon: lowerUrl(card.querySelector(".flex-shrink-0 img")?.getAttribute("src")),
+    // Keep the source case: the CDN returns 404 for lower-cased paths of newer images.
+    icon: card.querySelector(".flex-shrink-0 img")?.getAttribute("src") ?? "",
     url: toUsPath(href),
     category,
     requirements: level ? { level: parseInt(level, 10) } : undefined,
     grantedSkill: skillLink
       ? {
           name: clean(skillLink.textContent),
-          icon: lowerUrl(body.querySelector(".implicitMod img")?.getAttribute("src")),
+          icon: body.querySelector(".implicitMod img")?.getAttribute("src") ?? "",
           url: toUsPath(skillLink.getAttribute("href") ?? ""),
         }
       : undefined,

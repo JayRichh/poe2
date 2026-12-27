@@ -223,7 +223,7 @@ describe("DPSCalc — engine integration", () => {
 });
 
 /**
- * VERIFIED PoE2 0.5.x EXTENSIONS — ailment DoT channel, resistance ordering,
+ * VERIFIED PoE2 1.0.x EXTENSIONS — ailment DoT channel, resistance ordering,
  * and armour DR. Separate from the hit pipeline above (those 20 tests are the
  * frozen contract; these only exercise the new pure functions).
  */

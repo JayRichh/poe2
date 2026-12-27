@@ -1,11 +1,2946 @@
 [
   {
-    "name": "Albino Rhoa Feather",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/albino_rhoa_feather_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Albino+Rhoa+Feather",
+    "name": "Diluted Liquid Ire",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/diluteddistilledire.webp",
+    "currency_url": "https://poe2db.tw/us/Diluted_Liquid_Ire",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Prefix: (12—18)% increased Armour; Sapphire Prefix: (12—18)% increased maximum Energy Shield; Emerald Prefix: (12—18)% increased Evasion Rating",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Diluted Liquid Guilt",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/diluteddistilledguilt.webp",
+    "currency_url": "https://poe2db.tw/us/Diluted_Liquid_Guilt",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Prefix: (8—12)% increased Fire Damage; Sapphire Prefix: (8—12)% increased Cold Damage; Emerald Prefix: (8—12)% increased Lightning Damage",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Diluted Liquid Greed",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/diluteddistilledgreed.webp",
+    "currency_url": "https://poe2db.tw/us/Diluted_Liquid_Greed",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Prefix: (8—12)% increased Global Physical Damage; Sapphire Prefix: (8—12)% increased Chaos Damage; Emerald Prefix: (8—12)% increased Elemental Damage",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Liquid Paranoia",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/distilledparanoia.webp",
+    "currency_url": "https://poe2db.tw/us/Liquid_Paranoia",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Prefix: (8—12)% increased Attack Damage; Sapphire Suffix: (2—4)% increased Cast Speed; Emerald Suffix: (2—4)% increased Attack Speed",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Liquid Envy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/distilledenvy.webp",
+    "currency_url": "https://poe2db.tw/us/Liquid_Envy",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Suffix: (4—6)% of Skill Mana Costs Converted to Life Costs; Sapphire Prefix: (8—12)% increased Spell Damage; Emerald Suffix: (3—5)% increased Cooldown Recovery Rate",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Liquid Disgust",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/distilleddisgust.webp",
+    "currency_url": "https://poe2db.tw/us/Liquid_Disgust",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Suffix: (6—9)% increased Life Regeneration rate; Sapphire Suffix: Recover (1—2)% of maximum Mana on Kill; Emerald Suffix: Recover (1—2)% of maximum Life on Kill",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Liquid Despair",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/distilleddespair.webp",
+    "currency_url": "https://poe2db.tw/us/Liquid_Despair",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Suffix: Gain 1 Rage on Melee Hit; Sapphire Suffix: (6—9)% increased Skill Effect Duration; Emerald Prefix: (8—12)% increased Magnitude of Ailments you inflict",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Concentrated Liquid Fear",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/concentrateddistilledfear.webp",
+    "currency_url": "https://poe2db.tw/us/Concentrated_Liquid_Fear",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Suffix: (12—18)% increased Critical Damage Bonus; Sapphire Suffix: (12—18)% increased Critical Damage Bonus; Emerald Suffix: (12—18)% increased Critical Damage Bonus",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Concentrated Liquid Suffering",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/concentrateddistilledsuffering.webp",
+    "currency_url": "https://poe2db.tw/us/Concentrated_Liquid_Suffering",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Prefix: +(1—2) to Maximum Rage; Sapphire Prefix: (4—6)% increased Area of Effect; Emerald Suffix: (1—2)% increased Movement Speed",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Concentrated Liquid Isolation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/concentrateddistilledisolation.webp",
+    "currency_url": "https://poe2db.tw/us/Concentrated_Liquid_Isolation",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Suffix: +1% to Maximum Fire Resistance; Sapphire Suffix: +1% to Maximum Cold Resistance; Emerald Suffix: +1% to Maximum Lightning Resistance; Diamond Suffix: +1% to Maximum Chaos Resistance",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Diluted Liquid Ire",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelostdiluteddistilledire.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Diluted_Liquid_Ire",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Prefix: Small Passive Skills in Radius also grant (2—3)% increased Armour; Sapphire Prefix: Small Passive Skills in Radius also grant (2—3)% increased maximum Energy Shield; Emerald Prefix: Small Passive Skills in Radius also grant (2—3)% increased Evasion Rating",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Diluted Liquid Guilt",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelostdiluteddistilledguilt.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Diluted_Liquid_Guilt",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Fire Damage; Sapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Cold Damage; Emerald Prefix: Small Passive Skills in Radius also grant (1—2)% increased Lightning Damage",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Diluted Liquid Greed",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelostdiluteddistilledgreed.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Diluted_Liquid_Greed",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Global Physical Damage; Sapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Chaos Damage; Emerald Prefix: Small Passive Skills in Radius also grant (1—2)% increased Elemental Damage",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Liquid Paranoia",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelostdistilledparanoia.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Liquid_Paranoia",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Prefix: Small Passive Skills in Radius also grant (1—2)% increased Attack Damage; Sapphire Suffix: Notable Passive Skills in Radius also grant (1—2)% increased Cast Speed; Emerald Suffix: Notable Passive Skills in Radius also grant (1—2)% increased Attack Speed",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Liquid Envy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelostdistilledenvy.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Liquid_Envy",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Suffix: Notable Passive Skills in Radius also grant (2—3)% of Skill Mana Costs Converted to Life Costs; Sapphire Prefix: Small Passive Skills in Radius also grant (1—2)% increased Spell Damage; Emerald Suffix: Notable Passive Skills in Radius also grant (1—3)% increased Cooldown Recovery Rate",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Liquid Disgust",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelostdistilleddisgust.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Liquid_Disgust",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Suffix: Notable Passive Skills in Radius also grant (3—5)% increased Life Regeneration rate; Sapphire Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Mana on Kill; Emerald Suffix: Notable Passive Skills in Radius also grant Recover 1% of maximum Life on Kill",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Liquid Despair",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelostdistilleddespair.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Liquid_Despair",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Suffix: Notable Passive Skills in Radius also grant Gain 1 Rage on Melee Hit; Sapphire Suffix: Notable Passive Skills in Radius also grant (3—5)% increased Skill Effect Duration; Emerald Prefix: Notable Passive Skills in Radius also grant (4—6)% increased Magnitude of Ailments you inflict",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Concentrated Liquid Fear",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelostconcentrateddistilledfear.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Concentrated_Liquid_Fear",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Suffix: Notable Passive Skills in Radius also grant (6—9)% increased Critical Damage Bonus; Sapphire Suffix: Notable Passive Skills in Radius also grant (6—9)% increased Critical Damage Bonus; Emerald Suffix: Notable Passive Skills in Radius also grant (6—9)% increased Critical Damage Bonus",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Concentrated Liquid Suffering",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelostconcentrateddistilledsuffering.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Concentrated_Liquid_Suffering",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Prefix: Notable Passive Skills in Radius also grant +1 to Maximum Rage; Sapphire Prefix: Notable Passive Skills in Radius also grant (2—3)% increased Area of Effect; Emerald Suffix: Notable Passive Skills in Radius also grant 1% increased Movement Speed",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Concentrated Liquid Isolation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelostconcentrateddistilledisolation.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Concentrated_Liquid_Isolation",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Prefix: Increases and Reductions to Cold and Lightning Damage in Radius are transformed to apply to Fire Damage; Sapphire Prefix: Increases and Reductions to Fire and Lightning Damage in Radius are transformed to apply to Cold Damage; Emerald Prefix: Increases and Reductions to Cold and Fire Damage in Radius are transformed to apply to Lightning Damage",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Potent Liquid Melancholy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/uniquehumansemotion.webp",
+    "currency_url": "https://poe2db.tw/us/Potent_Liquid_Melancholy",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Suffix: Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree; Sapphire Suffix: Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree; Emerald Suffix: Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Potent Liquid Ferocity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/uniqueconstructsemotion.webp",
+    "currency_url": "https://poe2db.tw/us/Potent_Liquid_Ferocity",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted modifier; Ruby Prefix: (40—60)% increased Effect of Suffixes; Ruby Suffix: (40—60)% increased Effect of Prefixes; Sapphire Prefix: (40—60)% increased Effect of Suffixes; Sapphire Suffix: (40—60)% increased Effect of Prefixes; Emerald Prefix: (40—60)% increased Effect of Suffixes; Emerald Suffix: (40—60)% increased Effect of Prefixes; Diamond Prefix: (40—60)% increased Effect of Suffixes; Diamond Suffix: (40—60)% increased Effect of Prefixes",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Potent Liquid Contempt",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/uniquebeastemotion.webp",
+    "currency_url": "https://poe2db.tw/us/Potent_Liquid_Contempt",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Basic Jewel with a new guaranteed Crafted Fractured modifier; Ruby Prefix: +1 Suffix Modifier allowed; Ruby Suffix: +1 Prefix Modifier allowed; Sapphire Prefix: +1 Suffix Modifier allowed; Sapphire Suffix: +1 Prefix Modifier allowed; Emerald Prefix: +1 Suffix Modifier allowed; Emerald Suffix: +1 Prefix Modifier allowed; Diamond Prefix: +1 Suffix Modifier allowed; Diamond Suffix: +1 Prefix Modifier allowed",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Potent Liquid Melancholy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelessuniquehumansemotion.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Potent_Liquid_Melancholy",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Prefix: Upgrades Radius to Large25% reduced Effect of Small Passive Skills in Radiuslocal jewel effect base radius [300]; Sapphire Prefix: Upgrades Radius to Large25% reduced Effect of Small Passive Skills in Radiuslocal jewel effect base radius [300]; Emerald Prefix: Upgrades Radius to Large25% reduced Effect of Small Passive Skills in Radiuslocal jewel effect base radius [300]; Diamond Prefix: Upgrades Radius to Large25% reduced Effect of Small Passive Skills in Radiuslocal jewel effect base radius [300]",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Potent Liquid Ferocity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timlessuniqueconstructsemotion.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Potent_Liquid_Ferocity",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted modifier; Ruby Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Fire Resistance; Sapphire Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Cold Resistance; Emerald Suffix: Notable Passive Skills in Radius also grant +(5—7)% to Lightning Resistance; Diamond Suffix: Notable Passive Skills in Radius also grant +(4—5)% to Chaos Resistance",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Ancient Potent Liquid Contempt",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/distilledemotions/timelessuniquebeastemotion.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Potent_Liquid_Contempt",
+    "stack_size": "",
+    "description": "Removes a random modifer and Augments a Rare Time-Lost Jewel with a new guaranteed Crafted Fractured modifier; Ruby Prefix: +1 Suffix Modifier allowed; Ruby Suffix: +1 Prefix Modifier allowed; Sapphire Prefix: +1 Suffix Modifier allowed; Sapphire Suffix: +1 Prefix Modifier allowed; Emerald Prefix: +1 Suffix Modifier allowed; Emerald Suffix: +1 Prefix Modifier allowed; Diamond Prefix: +1 Suffix Modifier allowed; Diamond Suffix: +1 Prefix Modifier allowed",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Liquid Verisium",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/liquidmetalverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Liquid_Verisium",
+    "stack_size": "",
+    "description": "Immediately start a Runic Remnant Encounter with a random Runic Inscription",
+    "uses": "",
+    "group": "distilled"
+  },
+  {
+    "name": "Lesser Essence of the Body",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/lifeessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_the_Body",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour or Belt: +(30—39) to maximum Life; Jewellery: +(20—29) to maximum Life",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of the Mind",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/manaessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_the_Mind",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Belt, Boots, Gloves, Helmet or Jewellery: +(25—34) to maximum Mana",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Enhancement",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/defencesessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Enhancement",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour: (27—42)% increased Armour, Evasion and Energy Shield",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Abrasion",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/physicalessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Abrasion",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (4—6) to (7—11) Physical Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (5—8) to (9—14) Physical Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Flames",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/fireessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Flames",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (4—6) to (7—10) Fire Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (5—9) to (9—15) Fire Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Ice",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/coldessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Ice",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (3—5) to (6—9) Cold Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (5—8) to (8—13) Cold Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Electricity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/lightningessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Electricity",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds 1 to (13—19) Lightning Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (1—2) to (17—25) Lightning Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Ruin",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/chaosessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Ruin",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(4—7)% to Chaos Resistance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Battle",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/attackessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Battle",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Martial Weapon: +(61—84) to Accuracy Rating",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Sorcery",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/casteressencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Sorcery",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Wand: (24—26)% more Spell Damage; Focus: (13—15)% more Spell Damage; Staff: (38—43)% more Spell Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Haste",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/speedessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Haste",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Melee Weapon: (11—13)% increased Attack Speed; Ranged Weapon: (8—10)% increased Attack Speed",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of the Infinite",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/attributeessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_the_Infinite",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Equipment: +(9—12) to Strength, Dexterity or Intelligence",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of the Body",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/lifeessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_the_Body",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Belt, Body Armour, Helmet or Shield: +(100—119) to maximum Life; Amulet, Boots, Gloves or Ring: +(80—99) to maximum Life",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of the Mind",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/manaessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_the_Mind",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Belt, Boots, Gloves or Helmet: +(65—79) to maximum Mana; Jewellery: +(80—89) to maximum Mana",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Enhancement",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/defencesessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Enhancement",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour: (56—67)% increased Armour, Evasion and Energy Shield",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Abrasion",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/physicalessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Abrasion",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (10—15) to (18—26) Physical Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (13—20) to (23—34) Physical Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Flames",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/fireessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Flames",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (20—24) to (32—37) Fire Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (27—34) to (41—52) Fire Damage",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Ice",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/coldessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Ice",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (17—20) to (26—32) Cold Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (23—28) to (35—43) Cold Damage",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Electricity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/lightningessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Electricity",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (1—3) to (55—60) Lightning Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (1—4) to (73—81) Lightning Damage",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Ruin",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/chaosessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Ruin",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(8—11)% to Chaos Resistance",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Battle",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/attackessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Battle",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Martial Weapon: +(124—167) to Accuracy Rating",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Sorcery",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/casteressence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Sorcery",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Wand: (32—36)% more Spell Damage; Focus: (16—17)% more Spell Damage; Staff: (51—57)% more Spell Damage",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Haste",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/speedessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Haste",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Melee Weapon: (17—19)% increased Attack Speed; Ranged Weapon: (11—13)% increased Attack Speed",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of the Infinite",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/attributeessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_the_Infinite",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Equipment: +(17—20) to Strength, Dexterity or Intelligence",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of the Body",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterlifeessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_the_Body",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Belt, Body Armour, Helmet or Shield: +(120—139) to maximum Life; Amulet, Boots or Gloves: +(100—119) to maximum Life",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of the Mind",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greatermanaessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_the_Mind",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Belt, Boots, Gloves or Helmet: +(80—89) to maximum Mana; Jewellery: +(90—104) to maximum Mana",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Enhancement",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterdefencesessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Enhancement",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour: (68—79)% increased Armour, Evasion and Energy Shield",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Abrasion",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterphysicalessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Abrasion",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (16—24) to (28—42) Physical Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (21—32) to (36—54) Physical Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Flames",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterfireessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Flames",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (35—44) to (56—71) Fire Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (51—64) to (77—98) Fire Damage",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Ice",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greatercoldessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Ice",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (31—38) to (47—59) Cold Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (42—53) to (64—81) Cold Damage",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Electricity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterlightningessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Electricity",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; One Handed Melee Weapon or Bow: Adds (1—6) to (85—107) Lightning Damage; Two Handed Melee Weapon, Trap or Crossbow: Adds (1—8) to (117—149) Lightning Damage",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Ruin",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterchaosessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Ruin",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(16—19)% to Chaos Resistance",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Battle",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterattackessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Battle",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Martial Weapon, Gloves or Quiver: +(237—346) to Accuracy Rating",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Sorcery",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greatercasteressence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Sorcery",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Wand: (42—46)% more Spell Damage; Focus: (18—19)% more Spell Damage; Staff: (67—76)% more Spell Damage",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Haste",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterspeedessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Haste",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Melee Weapon: (23—25)% increased Attack Speed; Ranged Weapon: (14—16)% increased Attack Speed",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of the Infinite",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterattributeessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_the_Infinite",
+    "stack_size": "1/10",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Equipment: +(25—27) to Strength, Dexterity or Intelligence",
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of the Body",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/lifeessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_the_Body",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Body Armour: (8—10)% increased maximum Life",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of the Mind",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/manaessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_the_Mind",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Ring: (4—6)% increased maximum Mana",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Enhancement",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/defencesessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Enhancement",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Amulet: (20—30)% increased Global Armour, Evasion and Energy Shield",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Abrasion",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/physicalessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Abrasion",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; One Handed Melee Weapon or Bow: Gain (15—20)% of Damage as Extra Physical Damage; Two Handed Melee Weapon, Trap or Crossbow: Gain (25—33)% of Damage as Extra Physical Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Flames",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/fireessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Flames",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; One Handed Melee Weapon or Bow: Gain (15—20)% of Damage as Extra Fire Damage; Two Handed Melee Weapon, Trap or Crossbow: Gain (25—33)% of Damage as Extra Fire Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Ice",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/coldessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Ice",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; One Handed Melee Weapon or Bow: Gain (15—20)% of Damage as Extra Cold Damage; Two Handed Melee Weapon, Trap or Crossbow: Gain (25—33)% of Damage as Extra Cold Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Electricity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/lightningessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Electricity",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; One Handed Melee Weapon or Bow: Gain (15—20)% of Damage as Extra Lightning Damage; Two Handed Melee Weapon, Trap or Crossbow: Gain (25—33)% of Damage as Extra Lightning Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Ruin",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/chaosessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Ruin",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Body Armour: (10—15)% of Physical Damage from Hits taken as Chaos Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Battle",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/attackessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Battle",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; One Handed Melee Weapon or Bow: +2 to Level of all Attack Skills; Two Handed Melee Weapon, Trap or Crossbow: +3 to Level of all Attack Skills",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Sorcery",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/casteressenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Sorcery",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Wand: +2 to Level of all Spell Skills; Staff: +3 to Level of all Spell Skills",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Haste",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/speedessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Haste",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Martial Weapon: (20—25)% chance to gain Onslaught on Killing Hits with this Weapon",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of the Infinite",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/attributeessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_the_Infinite",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Amulet: (7—10)% increased Strength, Dexterity or Intelligence",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Seeking",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/criticalessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Seeking",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Martial Weapon: (17—26)% increased Critical Hit Chance; Focus or Wand: (34—39)% increased Critical Hit Chance for Spells; Staff: (50—59)% increased Critical Hit Chance for Spells",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Seeking",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/criticalessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Seeking",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Martial Weapon: (27—36)% increased Critical Hit Chance; Focus or Wand: (40—46)% increased Critical Hit Chance for Spells; Staff: (60—69)% increased Critical Hit Chance for Spells",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Seeking",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greatercriticalessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Seeking",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Martial Weapon: (37—46)% increased Critical Hit Chance; Focus or Wand: (47—53)% increased Critical Hit Chance for Spells; Staff: (70—79)% increased Critical Hit Chance for Spells",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Seeking",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/criticalessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Seeking",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Body Armour: Hits against you have (40—50)% reduced Critical Damage Bonus",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Hysteria",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/corruptedessencehysteria.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Hysteria",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Helmet: +1 to Level of all Minion Skills; Body Armour: (64—97) to (98—145) Physical Thorns damage; Gloves: (25—29)% increased Critical Damage Bonus; Boots: 30% increased Movement Speed; Ring: (50—59)% increased Mana Regeneration Rate; Amulet: (19—21)% of Damage taken Recouped as Life; Belt: +(254—304) to Stun Threshold; Shield: (20—24)% increased Block chance; Quiver: (36—40)% increased Damage with Bow Skills; Focus: (20—23)% increased Energy Shield Recharge Rate",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Delirium",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/corruptedessencedelirium.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Delirium",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Body Armour: Allocates a random Notable Passive Skill",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Horror",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/corruptedessencehorror.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Horror",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Gloves or Boots: 60% increased effect of Socketed Augment Items",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Insanity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/corruptedessenceinsanity.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Insanity",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Belt: On Corruption, Item gains two Enchantments",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of the Abyss",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/abyssalessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_the_Abyss",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Equipment: Mark of the Abyssal Lord",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of the Breach",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/breachessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_the_Breach",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed Fractured Crafted modifier; Jewellery: +20% to Maximum Quality",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of the Sanguar",
+    "image_url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SanguarEssence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_the_Sanguar",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare Caster Weapon with a new guaranteed modifier; Staff or Wand: Empowered Spells inflict Corrupted Blood onHit equal to (20—30)% of Damage Dealt",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Bloodbound Essence",
+    "image_url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/BloodboundEssence.webp",
+    "currency_url": "https://poe2db.tw/us/Bloodbound_Essence",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare Martial Weapon with a new guaranteed modifier; Martial Weapon: Critical Hits with this weapon inflicts Corrupted Blood onHit equal to (21—27)% of Damage Dealt",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Insulation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/fireresistanceessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Insulation",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(11—15)% to Fire Resistance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Insulation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/fireresistanceessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Insulation",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(21—25)% to Fire Resistance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Insulation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterfireresistanceessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Insulation",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(31—35)% to Fire Resistance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Insulation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/fireresistanceessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Insulation",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Belt: (26—30)% of Fire Damage taken Recouped as Life",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Thawing",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/coldresistanceessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Thawing",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(11—15)% to Cold Resistance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Thawing",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/coldresistanceessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Thawing",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(21—25)% to Cold Resistance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Thawing",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greatercoldresistanceessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Thawing",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(31—35)% to Cold Resistance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Thawing",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/coldresistanceessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Thawing",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Helmet: (26—30)% of Cold Damage taken Recouped as Life",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Grounding",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/lightningresistanceessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Grounding",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(11—15)% to Lightning Resistance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Grounding",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/lightningresistanceessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Grounding",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(21—25)% to Lightning Resistance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Grounding",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterlightningresistanceessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Grounding",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Armour, Belt or Jewellery: +(31—35)% to Lightning Resistance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Grounding",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/lightningresistanceessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Grounding",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Gloves: (26—30)% of Lightning Damage taken Recouped as Life",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Alacrity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/speedcasteressencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Alacrity",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Focus or Wand: (13—15)% increased Cast Speed; Staff: (19—23)% increased Cast Speed",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Alacrity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/speedcasteressence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Alacrity",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Focus or Wand: (16—18)% increased Cast Speed; Staff: (24—28)% increased Cast Speed",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Alacrity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterspeedcasteressence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Alacrity",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Focus or Wand: (22—24)% increased Cast Speed; Staff: (34—37)% increased Cast Speed",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Alacrity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/speedcasteressenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Alacrity",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Focus or Wand: (18—20)% increased Mana Cost Efficiency; Staff: (28—32)% increased Mana Cost Efficiency",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Opulence",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/rarityresistanceessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Opulence",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Boots, Gloves, Helmet or Jewellery: (6—10)% increased Rarity of Items found",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Opulence",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/rarityresistanceessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Opulence",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Boots, Gloves, Helmet or Jewellery: (11—14)% increased Rarity of Items found",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Opulence",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterrarityresistanceessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Opulence",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Boots, Gloves, Helmet or Jewellery: (15—18)% increased Rarity of Items found",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Opulence",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/rarityresistanceessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Opulence",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Gloves: (10—15)% increased Quantity of Gold Dropped by Slain Enemies",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Lesser Essence of Command",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/allyessencelesser.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Essence_of_Command",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Sceptre: Allies in your Presence deal (35—44)% increased Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Essence of Command",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/allyessence.webp",
+    "currency_url": "https://poe2db.tw/us/Essence_of_Command",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Sceptre: Allies in your Presence deal (55—64)% increased Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Greater Essence of Command",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/greaterallyessence.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Essence_of_Command",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding a guaranteed modifier; Sceptre: Allies in your Presence deal (75—89)% increased Damage",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Perfect Essence of Command",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/allyessenceperfect.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Essence_of_Command",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Sceptre: Aura Skills have (15—20)% increased Magnitudes",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Runic Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/scrapverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Runic_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Ring: +(37—49) to maximum Runic Ward; Amulet: (6—10)% increased maximum Runic Ward; Belt: (15—20)% increased Runic Ward Regeneration Rate",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Adaptive Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/chippedverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Adaptive_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Staff: Gain (42—52)% of Damage as Extra Fire Damage while you are missing Runic Ward; Wand: Gain (21—26)% of Damage as Extra Fire Damage while you are missing Runic Ward; Sceptre: (30—50)% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill; Gloves: (10—15)% increased Attack Speed while missing Runic Ward",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Protective Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/impureverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Protective_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Belt: Recover (32—45) Runic Ward when a Charm is used; Weapons: +(51—74) to maximum Runic Ward; Shield: Recover (10—15) Runic Ward when you Block",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Expansive Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/standardverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Expansive_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Gloves: Remnants can be collected from (35—50)% further away; Body Armour: (35—50)% increased Presence Area of Effect; Helmet: (18—29)% increased Mana Cost Efficiency; Boots: Temporary Minion Skills have +(1—2) to Limit of Minions summoned",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Swift Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/pureverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Swift_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Gloves: (9—12)% increased Cast Speed; Ring: (7—9)% increased Attack Speed; Shield or Focus: (30—49)% increased Totem Placement speed",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Cyclonic Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/imbuedverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Cyclonic_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Body Armour: (30—15)% reduced Slowing Potency of Debuffs on You; Boots: (15—19)% increased Skill Effect Duration; Gloves: (20—25)% increased Duration of Damaging Ailments on Enemies; Helmet: (35—42)% increased Archon Buff duration",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Prismatic Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/sovereignverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Prismatic_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Gloves: Damage Penetrates (9—15)% Elemental Resistances; Martial Weapon: (20—30)% increased Magnitude of Ailments you inflict; Focus, Staff or Wand: (40—50)% increased Exposure Effect; Sceptre: Minions have (40—49)% increased Magnitude of Damaging Ailments",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Mystic Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/celestialverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Mystic_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Helmet: Spell Skills have (10—15)% increased Area of Effect; Gloves: (10—15)% increased Area of Effect for Attacks; Boots: +(10—15) to Spirit; Quiver: Projectile Attacks have (25—35)% chance to Chain; Caster Weapon: +1 to maximum number of Elemental Infusions",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Sovereign Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/alloy1.webp",
+    "currency_url": "https://poe2db.tw/us/Sovereign_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Weapons: (20—30)% increased effect of Socketed Augment Items; Armour: (24—30)% increased Runic Ward; Jewellery or Belt: (20—30)% increased Explicit Resistance Modifier magnitudes",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Celestial Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/alloy4.webp",
+    "currency_url": "https://poe2db.tw/us/Celestial_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Staff or Wand: +(142—188) to maximum Mana+1 to Level of all Spell Skills; Martial Weapon: +(327—427) to Accuracy Rating(5—8)% increased Critical Hit Chance",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Transcendent Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/alloy5.webp",
+    "currency_url": "https://poe2db.tw/us/Transcendent_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Staff: Gain (11—16)% of Elemental Damage as Extra Cold Damage(39—47)% increased Cast Speed; Focus or Wand: Gain (7—11)% of Elemental Damage as Extra Cold Damage(26—31)% increased Cast Speed; Martial Weapon: (15—20)% increased Physical Damage+(7—10) to all Attributes",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "The Runebinder's Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/alloy2.webp",
+    "currency_url": "https://poe2db.tw/us/The_Runebinders_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Staff: (25—50)% chance to gain Nature's Archon when your Plants Overgrow; Wand: +1 to Limit for Elemental Skills; Sceptre: +(3—4) maximum stacks of Puppet Master; Crossbow: +2 to Ballista Totem Limit; Bow: (40—50)% increased Effect of your Mark Skills",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "The Runefather's Alloy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/alloy3.webp",
+    "currency_url": "https://poe2db.tw/us/The_Runefathers_Alloy",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new guaranteed modifier; Mace: (60—75)% chance for Skills to retain 40% of Glory on use; Quarterstaff: Tempest Bells are destroyed after an additional (4—5) Hits; Spear: +(8—10) to Weapon Range; Talisman: Lightning Damage from Hits also Contributes to Flammability and Ignite Magnitudes",
+    "uses": "",
+    "group": "essences"
+  },
+  {
+    "name": "Flesh Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystlife.webp",
+    "currency_url": "https://poe2db.tw/us/Flesh_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Life modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Neural Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystmana.webp",
+    "currency_url": "https://poe2db.tw/us/Neural_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Mana modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Carapace Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystdefences.webp",
+    "currency_url": "https://poe2db.tw/us/Carapace_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Armour, Evasion and Energy Shield modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Uul-Netol's Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystphysical.webp",
+    "currency_url": "https://poe2db.tw/us/Uul-Netols_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Physical modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Xoph's Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystfire.webp",
+    "currency_url": "https://poe2db.tw/us/Xophs_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Fire modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Tul's Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystcold.webp",
+    "currency_url": "https://poe2db.tw/us/Tuls_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Cold modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Esh's Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystlightning.webp",
+    "currency_url": "https://poe2db.tw/us/Eshs_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Lightning modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Chayula's Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystchaos.webp",
+    "currency_url": "https://poe2db.tw/us/Chayulas_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Chaos modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Reaver Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystattack.webp",
+    "currency_url": "https://poe2db.tw/us/Reaver_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Attack modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Sibilant Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystcaster.webp",
+    "currency_url": "https://poe2db.tw/us/Sibilant_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Caster modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Skittering Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystspeed.webp",
+    "currency_url": "https://poe2db.tw/us/Skittering_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Speed modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Adaptive Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystattribute.webp",
+    "currency_url": "https://poe2db.tw/us/Adaptive_Catalyst",
+    "stack_size": "1/10",
+    "description": "Adds quality that enhances Attribute modifiers on a ring or amulet Replaces other quality types",
+    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "catalysts"
+  },
+  {
+    "name": "Necrotic Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachcatalystnecrotic.webp",
+    "currency_url": "https://poe2db.tw/us/Necrotic_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Minion modifiers on a ring or amulet Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Flesh Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystlife.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Flesh_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Life modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Neural Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystmana.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Neural_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Mana modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Carapace Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystdefences.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Carapace_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Armour, Evasion and Energy Shield modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Uul-Netol's Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystphysical.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Uul-Netols_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Physical modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Xoph's Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystfire.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Xophs_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Fire modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Tul's Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystcold.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Tuls_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Cold modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Esh's Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystlightning.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Eshs_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Lightning modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Chayula's Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystchaos.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Chayulas_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Chaos modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Reaver Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystattack.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Reaver_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Attack modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Sibilant Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystcaster.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Sibilant_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Caster modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Skittering Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystspeed.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Skittering_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Speed modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Adaptive Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystattribute.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Adaptive_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Attribute modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Refined Necrotic Catalyst",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/jewelcatalystnecrotic.webp",
+    "currency_url": "https://poe2db.tw/us/Refined_Necrotic_Catalyst",
+    "stack_size": "",
+    "description": "Adds quality that enhances Minion modifiers on a jewel Replaces other quality types",
+    "uses": "",
+    "group": "catalysts"
+  },
+  {
+    "name": "Aldur's Saga",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/specialexpeditionpage5.webp",
+    "currency_url": "https://poe2db.tw/us/Aldurs_Saga",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Logbook adds special modifiers to revealed Grand Expedition areas",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Medved's Saga",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/specialexpeditionpage3.webp",
+    "currency_url": "https://poe2db.tw/us/Medveds_Saga",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Logbook guarantees a Medved encounter in the revealed Biome",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Vorana's Saga",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/specialexpeditionpage2.webp",
+    "currency_url": "https://poe2db.tw/us/Voranas_Saga",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Logbook guarantees a Vorana encounter in the revealed Biome",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Uhtred's Saga",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/specialexpeditionpage4.webp",
+    "currency_url": "https://poe2db.tw/us/Uhtreds_Saga",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Logbook guarantees an Uhtred encounter in the revealed Biome",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Olroth's Saga",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/specialexpeditionpage1.webp",
+    "currency_url": "https://poe2db.tw/us/Olroths_Saga",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Logbook guarantees an Olroth encounter in the revealed Biome",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Refreshment",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens1blue.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Refreshment",
+    "stack_size": "",
+    "description": "While this item is active in your inventory fully recover your flask and charm charges when you reach Low Life",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered. Only one Omen can be triggered from combat in each instance.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Resurgence",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens2blue.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Resurgence",
+    "stack_size": "",
+    "description": "While this item is active in your inventory fully recover your Life, Mana and Energy Shield when you reach Low Life",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered. Only one Omen can be triggered from combat in each instance.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Amelioration",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens3blue.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Amelioration",
+    "stack_size": "",
+    "description": "While this item is active in your inventory prevent 75% of Experience loss when you die",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered. Only one Omen can be triggered from combat in each instance.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Whittling",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens1dark.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Whittling",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Chaos Orb will remove the lowest level modifier",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Sinistral Erasure",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens2dark.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Sinistral_Erasure",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Chaos Orb will remove only prefix modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Dextral Erasure",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens3dark.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Dextral_Erasure",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Chaos Orb will remove only suffix modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Sinistral Alchemy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens1green.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Sinistral_Alchemy",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Orb of Alchemy will result in the maximum number of prefix modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Dextral Alchemy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens2green.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Dextral_Alchemy",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Orb of Alchemy will result in the maximum number of suffix modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Sinistral Coronation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens1red.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Sinistral_Coronation",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Regal Orb will add only prefix modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Dextral Coronation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens2red.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Dextral_Coronation",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Regal Orb will add only suffix modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Corruption",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens3red.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Corruption",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Vaal Orb will always result in change",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Greater Exaltation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens1yellow.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Greater_Exaltation",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Exalted Orb will add two random modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Sinistral Exaltation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens2yellow.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Sinistral_Exaltation",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Exalted Orb will add only prefix modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Dextral Exaltation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens3yellow.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Dextral_Exaltation",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Exalted Orb will add only suffix modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Greater Annulment",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens1purple.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Greater_Annulment",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Orb of Annulment will remove two modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Sinistral Annulment",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens2purple.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Sinistral_Annulment",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Orb of Annulment will remove only prefix modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Dextral Annulment",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens3purple.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Dextral_Annulment",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Orb of Annulment will remove only suffix modifiers",
+    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered.",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Answered Prayers",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens4blue.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Answered_Prayers",
+    "stack_size": "",
+    "description": "While this item is active in your inventory the next Shrine you click on will grant an additional Effect",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Secret Compartments",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens4dark.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Secret_Compartments",
+    "stack_size": "",
+    "description": "While this item is active in your inventory the next Strongbox you click on will be reopenable",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of the Hunt",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens4green.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_the_Hunt",
+    "stack_size": "",
+    "description": "While this item is active in your inventory the next Possessed monster you kill will Release and manifest all Azmeri Spirits",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Reinforcements",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/voodooomens4purple.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Reinforcements",
+    "stack_size": "",
+    "description": "While this item is active in your inventory the next Rogue Exile you encounter will summon an ally",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Homogenising Exaltation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonexaltaddexistingmodtype.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Homogenising_Exaltation",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Exalted Orb will add a Modifier of the same type as an existing Modifier on the Item",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Homogenising Coronation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonregaladdexistingmodtype.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Homogenising_Coronation",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Regal Orb will add a Modifier of the same type as an existing Modifier on the Item",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Gambling",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omengamblenogoldcost.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Gambling",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Gamble purchase will have a 50% chance of costing no Gold and not consuming this Omen",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Bartering",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omensellvendorrandomise.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Bartering",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next sold item's Gold value will be incorrectly assessed by the Vendor",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Recombination",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omensellvendorrandomise.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Recombination",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of the Blessed",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenondivinererollimplicits.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_the_Blessed",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Divine Orb will only reroll Implicit Modifiers",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Chaotic Rarity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonchaosmapitemrarity.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Chaotic_Rarity",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Item Rarity",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Chaotic Quantity",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonchaosmappacksize.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Chaotic_Quantity",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Pack Size",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Chaotic Monsters",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonchaosmapitemquantity.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Chaotic_Monsters",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Monster Rarity",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Chaotic Effectiveness",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonchaosmapmonstereffectiveness.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Chaotic_Effectiveness",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Chaos Orb will replace all Modifiers on a Waystone with Modifiers that do not grant Monster Effectiveness",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Chance",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonchancenotdestroy.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Chance",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Orb of Chance will not destroy the Item",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of the Ancients",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonchanceancientorb.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_the_Ancients",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Orb of Chance will upgrade the Item to a random Unique of the same Item Class",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Sanctification",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenondivinesanctify.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Sanctification",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Divine Orb used on a Rare item will Sanctify it",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Dextral Crystallisation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonperfectessencesuffix.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Dextral_Crystallisation",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Alloy, Perfect or Corrupted Essence will remove only Suffix modifiers",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Sinistral Crystallisation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonperfectessenceprefix.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Sinistral_Crystallisation",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Alloy, Perfect or Corrupted Essence will remove only Prefix modifiers",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Catalysing Exaltation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonexaltconsumequality.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Catalysing_Exaltation",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Exalted Orb will consume all Catalyst Quality to increase the chance of the corresponding type of Modifier",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Abyssal Echoes",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonabyssrerolloptions.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Abyssal_Echoes",
+    "stack_size": "",
+    "description": "While this item is active in your inventory the next time you reveal Desecrated modifiers you can reroll the options once",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of the Sovereign",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonabyssguarenteedlichtypemod1.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_the_Sovereign",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Ulaman modifier",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of the Liege",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonabyssguarenteedlichtypemod2.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_the_Liege",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Amanamu modifier",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of the Blackblooded",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonabyssguarenteedlichtypemod3.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_the_Blackblooded",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Weapon or Jewellery Desecration attempt will guarantee a random Kurgal modifier",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Putrefaction",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonabyssveilallandcorrupt.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Putrefaction",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Desecration attempt will replace all modifiers on the item creating an item with up to 6 Unrevealed modifiers and Corrupting the item",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Light",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonannulremoveabyssmod.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Light",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Orb of Annulment will remove only Desecrated modifiers",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Sinistral Necromancy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonabyssaddprefixes.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Sinistral_Necromancy",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Desecration attempt will add only prefix modifiers",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Omen of Dextral Necromancy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/omens/omenonabyssaddsuffixes.webp",
+    "currency_url": "https://poe2db.tw/us/Omen_of_Dextral_Necromancy",
+    "stack_size": "",
+    "description": "While this item is active in your inventory your next Desecration attempt will add only suffix modifiers",
+    "uses": "",
+    "group": "omens"
+  },
+  {
+    "name": "Breach Splinter",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachstonesplinter.webp",
+    "currency_url": "https://poe2db.tw/us/Breach_Splinter",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Simulacrum Splinter",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/maps/deliriumsplinter.webp",
+    "currency_url": "https://poe2db.tw/us/Simulacrum_Splinter",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Petition Splinter",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/ritual/newritualsplinter.webp",
+    "currency_url": "https://poe2db.tw/us/Petition_Splinter",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Runic Splinter",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition/expeditionsplinter.webp",
+    "currency_url": "https://poe2db.tw/us/Runic_Splinter",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Blacksmith's Whetstone",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyweaponquality.webp",
+    "currency_url": "https://poe2db.tw/us/Blacksmiths_Whetstone",
+    "stack_size": "1/20",
+    "description": "Improves the quality of a martial weapon",
+    "uses": "Right click this item then left click a martial weapon to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Arcanist's Etcher",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyweaponmagicquality.webp",
+    "currency_url": "https://poe2db.tw/us/Arcanists_Etcher",
+    "stack_size": "1/20",
+    "description": "Improves the quality of a wand, staff or sceptre",
+    "uses": "Right click this item then left click a wand, staff or sceptre to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Scroll of Wisdom",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyidentification.webp",
+    "currency_url": "https://poe2db.tw/us/Scroll_of_Wisdom",
+    "stack_size": "1/40",
+    "description": "Identifies an item",
+    "uses": "Right click this item then left click an unidentified item to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Chaos Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyrerollrare.webp",
+    "currency_url": "https://poe2db.tw/us/Chaos_Orb",
+    "stack_size": "1/20",
+    "description": "Removes a random modifier and augments a Rare item with a new random modifier",
+    "uses": "Right click this item then left click a rare item to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Greater Chaos Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyrerollrare.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Chaos_Orb",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new random modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Perfect Chaos Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyrerollrare.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Chaos_Orb",
+    "stack_size": "",
+    "description": "Removes a random modifier and augments a Rare item with a new random modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Armourer's Scrap",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyarmourquality.webp",
+    "currency_url": "https://poe2db.tw/us/Armourers_Scrap",
+    "stack_size": "1/20",
+    "description": "Improves the quality of an armour",
+    "uses": "Right click this item then left click an armour to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Mirror of Kalandra",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyduplicate.webp",
+    "currency_url": "https://poe2db.tw/us/Mirror_of_Kalandra",
+    "stack_size": "1/10",
+    "description": "Creates a Mirrored copy of an item",
+    "uses": "Right click this item then left click an equipable non-unique item to apply it. Mirrored copies cannot be modified.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Hinekora's Lock",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/hinekoraslock.webp",
+    "currency_url": "https://poe2db.tw/us/Hinekoras_Lock",
+    "stack_size": "",
+    "description": "Allows an item to foresee the result of the next Currency item used on it Modifying the item in any way removes the ability to foresee",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Orb of Alchemy",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgradetorare.webp",
+    "currency_url": "https://poe2db.tw/us/Orb_of_Alchemy",
+    "stack_size": "1/20",
+    "description": "Upgrades a Normal or Magic item to a Rare item with 4 random modifiers",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Orb of Chance",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgradetounique.webp",
+    "currency_url": "https://poe2db.tw/us/Orb_of_Chance",
+    "stack_size": "1/10",
+    "description": "Unpredictably either upgrades a Normal item to Unique rarity or destroys it",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Orb of Transmutation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgradetomagic.webp",
+    "currency_url": "https://poe2db.tw/us/Orb_of_Transmutation",
+    "stack_size": "1/40",
+    "description": "Upgrades a Normal item to a Magic item with 1 modifier",
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Greater Orb of Transmutation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgradetomagic.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Orb_of_Transmutation",
+    "stack_size": "",
+    "description": "Upgrades a Normal item to a Magic item with 1 modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Perfect Orb of Transmutation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgradetomagic.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Orb_of_Transmutation",
+    "stack_size": "",
+    "description": "Upgrades a Normal item to a Magic item with 1 modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Exalted Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyaddmodtorare.webp",
+    "currency_url": "https://poe2db.tw/us/Exalted_Orb",
+    "stack_size": "1/20",
+    "description": "Augments a Rare item with a new random modifier",
+    "uses": "Right click this item then left click a rare item to apply it. Rare items can have up to six random modifiers.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Greater Exalted Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyaddmodtorare.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Exalted_Orb",
+    "stack_size": "",
+    "description": "Augments a Rare item with a new random modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Perfect Exalted Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyaddmodtorare.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Exalted_Orb",
+    "stack_size": "",
+    "description": "Augments a Rare item with a new random modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Regal Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgrademagictorare.webp",
+    "currency_url": "https://poe2db.tw/us/Regal_Orb",
+    "stack_size": "1/20",
+    "description": "Upgrades a Magic item to a Rare item, adding 1 modifier",
+    "uses": "Right click this item then left click a magic item to apply it. Current modifiers are retained and a new one is added.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Greater Regal Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgrademagictorare.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Regal_Orb",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding 1 modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Perfect Regal Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgrademagictorare.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Regal_Orb",
+    "stack_size": "",
+    "description": "Upgrades a Magic item to a Rare item, adding 1 modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Orb of Augmentation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyaddmodtomagic.webp",
+    "currency_url": "https://poe2db.tw/us/Orb_of_Augmentation",
+    "stack_size": "1/30",
+    "description": "Augments a Magic item with a new random modifier",
+    "uses": "Right click this item then left click a magic item to apply it. Magic items can have up to two random modifiers.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Greater Orb of Augmentation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyaddmodtomagic.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Orb_of_Augmentation",
+    "stack_size": "",
+    "description": "Augments a Magic item with a new random modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Perfect Orb of Augmentation",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyaddmodtomagic.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Orb_of_Augmentation",
+    "stack_size": "",
+    "description": "Augments a Magic item with a new random modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Glassblower's Bauble",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyflaskquality.webp",
+    "currency_url": "https://poe2db.tw/us/Glassblowers_Bauble",
+    "stack_size": "1/20",
+    "description": "Improves the quality of a flask",
+    "uses": "Right click this item then left click a flask to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Gemcutter's Prism",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencygemquality.webp",
+    "currency_url": "https://poe2db.tw/us/Gemcutters_Prism",
+    "stack_size": "1/20",
+    "description": "Improves the quality of a Skill Gem",
+    "uses": "Right click this item then left click a skill gem to apply it. The maximum quality is 20%.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Lesser Jeweller's Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyrerollsocketnumbers01.webp",
+    "currency_url": "https://poe2db.tw/us/Lesser_Jewellers_Orb",
+    "stack_size": "1/20",
+    "description": "Sets a Skill Gem to have 3 Support Gem Sockets",
+    "uses": "Right click this item then left click a Skill Gem to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Greater Jeweller's Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyrerollsocketnumbers02.webp",
+    "currency_url": "https://poe2db.tw/us/Greater_Jewellers_Orb",
+    "stack_size": "1/20",
+    "description": "Sets a Skill Gem to have 4 Support Gem Sockets",
+    "uses": "Right click this item then left click a Skill Gem to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Perfect Jeweller's Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyrerollsocketnumbers03.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Jewellers_Orb",
+    "stack_size": "1/20",
+    "description": "Sets a Skill Gem to have 5 Support Gem Sockets",
+    "uses": "Right click this item then left click a Skill Gem to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Artificer's Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyaddequipmentsocket.webp",
+    "currency_url": "https://poe2db.tw/us/Artificers_Orb",
+    "stack_size": "1/20",
+    "description": "Adds an Augment Socket to a Martial Weapon, wand, staff or Armour",
+    "uses": "Right click this item then left click a Martial Weapon or Armour to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Divine Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencymodvalues.webp",
+    "currency_url": "https://poe2db.tw/us/Divine_Orb",
+    "stack_size": "1/10",
+    "description": "Randomises the numeric values of modifiers on an item",
+    "uses": "Right click this item then left click an item to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Transmutation Shard",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgradetomagicshard.webp",
+    "currency_url": "https://poe2db.tw/us/Transmutation_Shard",
     "stack_size": "1/10",
     "description": "",
-    "uses": "Shift click to unstack."
+    "uses": "A stack of 10 shards becomes an Orb of Transmutation  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Chance Shard",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgradetouniqueshard.webp",
+    "currency_url": "https://poe2db.tw/us/Chance_Shard",
+    "stack_size": "1/10",
+    "description": "",
+    "uses": "A stack of 10 shards becomes an Orb of Chance.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Albino Rhoa Feather",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyrhoafeather.webp",
+    "currency_url": "https://poe2db.tw/us/Albino_Rhoa_Feather",
+    "stack_size": "1/10",
+    "description": "",
+    "uses": "Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Vaal Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyvaal.webp",
+    "currency_url": "https://poe2db.tw/us/Vaal_Orb",
+    "stack_size": "1/20",
+    "description": "Modifies an item unpredictably and Corrupts it",
+    "uses": "Right click this item then left click an item to corrupt it. Corrupted items cannot be modified again.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Architect's Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/incursiongreatervaalorb.webp",
+    "currency_url": "https://poe2db.tw/us/Architects_Orb",
+    "stack_size": "",
+    "description": "Modifies a Corrupted Equipment or Jewel item unpredictably or destroys it",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Crystallised Corruption",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/incursioncrystallisedcorruption.webp",
+    "currency_url": "https://poe2db.tw/us/Crystallised_Corruption",
+    "stack_size": "",
+    "description": "Modifies a Corrupted Skill Gem unpredictably or destroys it",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Core Destabiliser",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/incursioncoredestabliser.webp",
+    "currency_url": "https://poe2db.tw/us/Core_Destabiliser",
+    "stack_size": "",
+    "description": "Modifies a Soul Core unpredictably, with a chance to destroy it",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Ancient Infuser",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/incursionancientinfusion.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Infuser",
+    "stack_size": "",
+    "description": "Modifies a Tablet unpredictably and Corrupts it",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Vaal Cultivation Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/incursionhistoricvaalorb.webp",
+    "currency_url": "https://poe2db.tw/us/Vaal_Cultivation_Orb",
+    "stack_size": "",
+    "description": "Replaces up to 2 modifiers on a Corrupted Vaal Unique Replaces other Uniques with a Corrupted Unique of the same Item Class",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Yaomac's Orb of Sacrifice",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/incursioncorruptionorb1.webp",
+    "currency_url": "https://poe2db.tw/us/Yaomacs_Orb_of_Sacrifice",
+    "stack_size": "",
+    "description": "Upgrades a Corruption Enchantment on a Rare Weapon or Quiver and removes a random Modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Kopec's Orb of Sacrifice",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/incursioncorruptionorb2.webp",
+    "currency_url": "https://poe2db.tw/us/Kopecs_Orb_of_Sacrifice",
+    "stack_size": "",
+    "description": "Upgrades a Corruption Enchantment on a Rare Armour and removes a random Modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Kamasa's Orb of Sacrifice",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/incursioncorruptionorb3.webp",
+    "currency_url": "https://poe2db.tw/us/Kamasas_Orb_of_Sacrifice",
+    "stack_size": "",
+    "description": "Upgrades a Corruption Enchantment on a Rare Amulet, Ring or Belt and removes a random Modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Yugul's Orb of Sacrifice",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/incursioncorruptionorb4.webp",
+    "currency_url": "https://poe2db.tw/us/Yuguls_Orb_of_Sacrifice",
+    "stack_size": "",
+    "description": "Upgrades a Corruption Enchantment on a Rare Jewel and removes a random Modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Vaal Armourer's Infuser",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/vaakarmourersscrap.webp",
+    "currency_url": "https://poe2db.tw/us/Vaal_Armourers_Infuser",
+    "stack_size": "",
+    "description": "Improves the quality of an Armour, exceeding maximum quality by up to 10% with a chance of Corrupting it",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Vaal Blacksmith's Infuser",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/vaalblacksmithswhetstone.webp",
+    "currency_url": "https://poe2db.tw/us/Vaal_Blacksmiths_Infuser",
+    "stack_size": "",
+    "description": "Improves the quality of a Martial Weapon, exceeding maximum quality by up to 10% with a chance of Corrupting it",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Vaal Arcanist's Infuser",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/vaalarcanistsetcher.webp",
+    "currency_url": "https://poe2db.tw/us/Vaal_Arcanists_Infuser",
+    "stack_size": "",
+    "description": "Improves the quality of a wand, staff or sceptre, exceeding maximum quality by up to 10% with a chance of Corrupting it",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Vaal Catalysing Infuser",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/vaalcatalyst.webp",
+    "currency_url": "https://poe2db.tw/us/Vaal_Catalysing_Infuser",
+    "stack_size": "",
+    "description": "Improves the quality of a ring or amulet, exceeding maximum quality by up to 10% with a chance of Corrupting it",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Orb of Extraction",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/incursioncraftingorbs/incursionsocketableextractorcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Orb_of_Extraction",
+    "stack_size": "",
+    "description": "Destroys an Equipment item, returning any non Socket-Bound Augments socketed in it",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Orb of Annulment",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/annullorb.webp",
+    "currency_url": "https://poe2db.tw/us/Orb_of_Annulment",
+    "stack_size": "1/20",
+    "description": "Removes a random modifier from an item",
+    "uses": "Right click this item then left click on a magic or rare item to apply it.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Fracturing Orb",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/fracturingorb.webp",
+    "currency_url": "https://poe2db.tw/us/Fracturing_Orb",
+    "stack_size": "",
+    "description": "Fracture a random modifier on a rare item with at least 4 Fracturable modifiers, locking it in place.",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Regal Shard",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyupgrademagictorareshard.webp",
+    "currency_url": "https://poe2db.tw/us/Regal_Shard",
+    "stack_size": "1/10",
+    "description": "",
+    "uses": "A stack of 10 shards becomes a Regal Orb.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Artificer's Shard",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/currencyaddequipmentsocketshard.webp",
+    "currency_url": "https://poe2db.tw/us/Artificers_Shard",
+    "stack_size": "1/10",
+    "description": "",
+    "uses": "A stack of 10 shards becomes an Artificer's Orb.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Rogue's Marker",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/heist/heistcoincurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Rogues_Marker",
+    "stack_size": "",
+    "description": "Creates a portal to the Rogue Harbour from a Town or Hideout Used as Currency for services in the Rogue Harbour",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Exotic Coinage",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition/barterrefreshcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Exotic_Coinage",
+    "stack_size": "1/20",
+    "description": "",
+    "uses": "These can be brought to Tujen, Gwennen or Rog to refresh their vendor inventory.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Broken Circle Artifact",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition/rune16.webp",
+    "currency_url": "https://poe2db.tw/us/Broken_Circle_Artifact",
+    "stack_size": "1/20",
+    "description": "",
+    "uses": "These can be used to trade with Gwennen.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Black Scythe Artifact",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition/rune6.webp",
+    "currency_url": "https://poe2db.tw/us/Black_Scythe_Artifact",
+    "stack_size": "1/20",
+    "description": "",
+    "uses": "These can be used to trade with Tujen.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Order Artifact",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition/rune13.webp",
+    "currency_url": "https://poe2db.tw/us/Order_Artifact",
+    "stack_size": "1/20",
+    "description": "",
+    "uses": "These can be used to trade with Rog.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Sun Artifact",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition/rune17.webp",
+    "currency_url": "https://poe2db.tw/us/Sun_Artifact",
+    "stack_size": "1/20",
+    "description": "",
+    "uses": "These can be used to trade with Dannig.  Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Gold",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/ruthless/coinpiletier2.webp",
+    "currency_url": "https://poe2db.tw/us/Gold",
+    "stack_size": "1/5000",
+    "description": "Can be spent at Vendors.",
+    "uses": "Shift click to unstack.",
+    "group": "basic"
+  },
+  {
+    "name": "Shattered Triskelion",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/questitems/damagedkalguurantriskellion.webp",
+    "currency_url": "https://poe2db.tw/us/Shattered_Triskelion",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Gnawed Jawbone",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/gnawedjawbone.webp",
+    "currency_url": "https://poe2db.tw/us/Gnawed_Jawbone",
+    "stack_size": "",
+    "description": "Desecrates a Rare Weapon or Quiver",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Preserved Jawbone",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/preservedjawbone.webp",
+    "currency_url": "https://poe2db.tw/us/Preserved_Jawbone",
+    "stack_size": "",
+    "description": "Desecrates a Rare Weapon or Quiver",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Ancient Jawbone",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/ancientjawbone.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Jawbone",
+    "stack_size": "",
+    "description": "Desecrates a Rare Weapon or Quiver",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Gnawed Rib",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/gnawedribs.webp",
+    "currency_url": "https://poe2db.tw/us/Gnawed_Rib",
+    "stack_size": "",
+    "description": "Desecrates a Rare Armour",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Preserved Rib",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/preservedribs.webp",
+    "currency_url": "https://poe2db.tw/us/Preserved_Rib",
+    "stack_size": "",
+    "description": "Desecrates a Rare Armour",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Ancient Rib",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/ancientribs.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Rib",
+    "stack_size": "",
+    "description": "Desecrates a Rare Armour",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Gnawed Collarbone",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/gnawedclavicle.webp",
+    "currency_url": "https://poe2db.tw/us/Gnawed_Collarbone",
+    "stack_size": "",
+    "description": "Desecrates a Rare Amulet, Ring or Belt",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Preserved Collarbone",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/preservedcalvicle.webp",
+    "currency_url": "https://poe2db.tw/us/Preserved_Collarbone",
+    "stack_size": "",
+    "description": "Desecrates a Rare Amulet, Ring or Belt",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Ancient Collarbone",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/ancientclavicle.webp",
+    "currency_url": "https://poe2db.tw/us/Ancient_Collarbone",
+    "stack_size": "",
+    "description": "Desecrates a Rare Amulet, Ring or Belt",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Preserved Cranium",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/preservedcranium.webp",
+    "currency_url": "https://poe2db.tw/us/Preserved_Cranium",
+    "stack_size": "",
+    "description": "Desecrates a Rare Jewel",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Preserved Vertebrae",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/abyss/preservedspine.webp",
+    "currency_url": "https://poe2db.tw/us/Preserved_Vertebrae",
+    "stack_size": "",
+    "description": "Desecrates a Rare Waystone",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Altered Collarbone",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/breach/breachdesecration.webp",
+    "currency_url": "https://poe2db.tw/us/Altered_Collarbone",
+    "stack_size": "",
+    "description": "Desecrates a Rare Amulet, Ring or Belt with a chance for otherworldly modifiers",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 5)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_5%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 5",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 6)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_6%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 6",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 7)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_7%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 7",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 8)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_8%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 8",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 9)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_9%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 9",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 10)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_10%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 10",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 11)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_11%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 11",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 12)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_12%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 12",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 13)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_13%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 13",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 14)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_14%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 14",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 15)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_15%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 15",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 16)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_16%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 16",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 17)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_17%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 17",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 18)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_18%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 18",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 19)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_19%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 19",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Thaumaturgic Flux (Level 20)",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrency.webp",
+    "currency_url": "https://poe2db.tw/us/Thaumaturgic_Flux_%28Level_20%29",
+    "stack_size": "",
+    "description": "Upgrades a Kalguuran Skill Gem to level 20",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Verisium",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/refinedverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Verisium",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Exceptional Verisium",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/perfectverisium.webp",
+    "currency_url": "https://poe2db.tw/us/Exceptional_Verisium",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Medved's Crest of the Circle",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/uhtredcrest.webp",
+    "currency_url": "https://poe2db.tw/us/Medveds_Crest_of_the_Circle",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Vorana's Crest of the Scythe",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/voranacrest.webp",
+    "currency_url": "https://poe2db.tw/us/Voranas_Crest_of_the_Scythe",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Uhtred's Crest of the Chalice",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/medvedcrest.webp",
+    "currency_url": "https://poe2db.tw/us/Uhtreds_Crest_of_the_Chalice",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Olroth's Crest of the Sun",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/olrothcrest.webp",
+    "currency_url": "https://poe2db.tw/us/Olroths_Crest_of_the_Sun",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Venerable Starlit Ore",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/crafting/verisium/verisiumore_starlit_2x3.webp",
+    "currency_url": "https://poe2db.tw/us/Venerable_Starlit_Ore",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Revered Starlit Ore",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/crafting/verisium/verisiumore_starlit_2x4_armour.webp",
+    "currency_url": "https://poe2db.tw/us/Revered_Starlit_Ore",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Veridical Starlit Ore",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/crafting/verisium/verisiumore_starlit_1x1.webp",
+    "currency_url": "https://poe2db.tw/us/Veridical_Starlit_Ore",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Warding Starlit Ore",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/crafting/verisium/verisiumore_starlit_2x4_weapon.webp",
+    "currency_url": "https://poe2db.tw/us/Warding_Starlit_Ore",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Starlit Ore",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/crafting/verisium/verisiumore_starlit_2x2.webp",
+    "currency_url": "https://poe2db.tw/us/Starlit_Ore",
+    "stack_size": "",
+    "description": "",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Blazing Flux",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/arcanefluxfire.webp",
+    "currency_url": "https://poe2db.tw/us/Blazing_Flux",
+    "stack_size": "",
+    "description": "Transforms a random Cold or Lightning Resistance modifier on an item to an equivalent Fire Resistance modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Chilling Flux",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/arcanefluxcold.webp",
+    "currency_url": "https://poe2db.tw/us/Chilling_Flux",
+    "stack_size": "",
+    "description": "Transforms a random Fire or Lightning Resistance modifier on an item to an equivalent Cold Resistance modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Crackling Flux",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/arcanefluxlightning.webp",
+    "currency_url": "https://poe2db.tw/us/Crackling_Flux",
+    "stack_size": "",
+    "description": "Transforms a random Fire or Cold Resistance modifier on an item to an equivalent Lightning Resistance modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Void Flux",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/arcaneflux.webp",
+    "currency_url": "https://poe2db.tw/us/Void_Flux",
+    "stack_size": "",
+    "description": "Transforms a random Fire, Cold or Lightning Resistance modifier on an item to an equivalent Chaos resistance modifier",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Perfect Flux",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/expedition2/expeditiongemcurrencypowerful.webp",
+    "currency_url": "https://poe2db.tw/us/Perfect_Flux",
+    "stack_size": "",
+    "description": "Upgrades the Skills on an item to Level 20",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Cryptic Key",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/strongboxskeletonkey.webp",
+    "currency_url": "https://poe2db.tw/us/Cryptic_Key",
+    "stack_size": "",
+    "description": "Opens an unopened Strongbox allowing it to be opened an additional time",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Crimson Iron",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/crimsoniron.webp",
+    "currency_url": "https://poe2db.tw/us/Crimson_Iron",
+    "stack_size": "",
+    "description": "Applies a Forgemark in place of a modifier of your choice on a Weapon or Quiver",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Sanguine Iron",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/refinedcrimsoniron.webp",
+    "currency_url": "https://poe2db.tw/us/Sanguine_Iron",
+    "stack_size": "",
+    "description": "Applies a Greater Forgemark in place of a modifier of your choice on a Weapon or Quiver",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Sovereign Iron",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/perfectcrimsoniron.webp",
+    "currency_url": "https://poe2db.tw/us/Sovereign_Iron",
+    "stack_size": "",
+    "description": "Applies a Perfect Forgemark in place of a modifier of your choice on a Weapon or Quiver",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Sanguar Resin",
+    "image_url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.webp",
+    "currency_url": "https://poe2db.tw/us/Sanguar_Resin",
+    "stack_size": "",
+    "description": "Apply an Upgrading Forgemark to a modifier of your choice on a Weapon or Quiver, allowing you to upgrade the tier of the modifier at the Reforging Bench",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Scarlet Hide",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/scarlethide.webp",
+    "currency_url": "https://poe2db.tw/us/Scarlet_Hide",
+    "stack_size": "",
+    "description": "Applies a Forgemark in place of a modifier of your choice on an Armour or Belt",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Incurable Hide",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/refinedscarlethide.webp",
+    "currency_url": "https://poe2db.tw/us/Incurable_Hide",
+    "stack_size": "",
+    "description": "Applies a Greater Forgemark in place of a modifier of your choice on an Armour or Belt",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Undying Hide",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/perfectscarlethide.webp",
+    "currency_url": "https://poe2db.tw/us/Undying_Hide",
+    "stack_size": "",
+    "description": "Applies a Perfect Forgemark in place of a modifier of your choice on an Armour or Belt",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Sanguar Thread",
+    "image_url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/ConquerorsofWraeclast/SanguarThread.webp",
+    "currency_url": "https://poe2db.tw/us/Sanguar_Thread",
+    "stack_size": "",
+    "description": "Apply an Upgrading Forgemark to a modifier of your choice on an Armour or Belt, allowing you to upgrade the tier of the modifier at the Reforging Bench",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Vermilion Gold",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/vermiliongold.webp",
+    "currency_url": "https://poe2db.tw/us/Vermilion_Gold",
+    "stack_size": "",
+    "description": "Applies a Forgemark in place of a modifier of your choice on an Amulet or Ring",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Auric Gold",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/refinedvermiliongold.webp",
+    "currency_url": "https://poe2db.tw/us/Auric_Gold",
+    "stack_size": "",
+    "description": "Applies a Greater Forgemark in place of a modifier of your choice on an Amulet or Ring",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Eternal Gold",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/perfectvermiliongold.webp",
+    "currency_url": "https://poe2db.tw/us/Eternal_Gold",
+    "stack_size": "",
+    "description": "Applies a Perfect Forgemark in place of a modifier of your choice on an Amulet or Ring",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Raw Bloodstone",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/rawbloodstone.webp",
+    "currency_url": "https://poe2db.tw/us/Raw_Bloodstone",
+    "stack_size": "",
+    "description": "Applies a Forgemark in place of a modifier of your choice on a Jewel",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Bloodvial of Komaki",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/karuibossbloodvial.webp",
+    "currency_url": "https://poe2db.tw/us/Bloodvial_of_Komaki",
+    "stack_size": "",
+    "description": "Applies a Bloodmark in place of a suffix modifier of your choice on a Weapon",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Bloodvial of Eldra",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/ezomytebossbloodvial.webp",
+    "currency_url": "https://poe2db.tw/us/Bloodvial_of_Eldra",
+    "stack_size": "",
+    "description": "Applies a Bloodmark in place of a suffix modifier of your choice on an Armour Item",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Bloodvial of Rithva",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/marakethbossbloodvial.webp",
+    "currency_url": "https://poe2db.tw/us/Bloodvial_of_Rithva",
+    "stack_size": "",
+    "description": "Applies a Bloodmark in place of a suffix modifier of your choice on an Amulet or Ring",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Bloodvial of Sevira",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/vampirebossbloodvial1.webp",
+    "currency_url": "https://poe2db.tw/us/Bloodvial_of_Sevira",
+    "stack_size": "",
+    "description": "Applies a Bloodmark in place of a suffix modifier of your choice on an Amulet or Belt",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Mark of Silas",
+    "image_url": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/bloodmooncurrencyitem.webp",
+    "currency_url": "https://poe2db.tw/us/Mark_of_Silas",
+    "stack_size": "",
+    "description": "Apply a Bloodmoon to a Castle, draining the garrison power over time",
+    "uses": "",
+    "group": "basic"
+  },
+  {
+    "name": "Sanguar Oil",
+    "image_url": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/ConquerorsofWraeclast/SanguarOil.webp",
+    "currency_url": "https://poe2db.tw/us/Sanguar_Oil",
+    "stack_size": "",
+    "description": "Apply an Upgrading Forgemark to a modifier of your choice on an Amulet or Ring, allowing you to upgrade the tier of the modifier at the Reforging Bench",
+    "uses": "",
+    "group": "basic"
   },
   {
     "name": "Alchemy Shard",
@@ -13,63 +2948,8 @@
     "currency_url": "https://pathofexile2.wiki.fextralife.com/Alchemy+Shard",
     "stack_size": "1/10",
     "description": "",
-    "uses": "A stack of 10 shards becomes an Orb of Alchemy  Shift click to unstack."
-  },
-  {
-    "name": "Arcanist's Etcher",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/arcanists_etcher_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Arcanist's+Etcher",
-    "stack_size": "1/20",
-    "description": "Improves the quality of a wand, staff or sceptre",
-    "uses": "Right click this item then left click a wand, staff or sceptre to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Armourer's Scrap",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/armourers_scrap_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Armourer's+Scrap",
-    "stack_size": "1/20",
-    "description": "Improves the quality of an armour",
-    "uses": "Right click this item then left click an armour to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Artificer's Orb",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/artificers_orb_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Artificer's+Orb",
-    "stack_size": "1/20",
-    "description": "Adds a Rune Socket to a Martial Weapon or Armour",
-    "uses": "Right click this item then left click a Martial Weapon or Armour to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Artificer's Shard",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/artificers_shard_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Artificer's+Shard",
-    "stack_size": "1/10",
-    "description": "",
-    "uses": "A stack of 10 shards becomes an Artificer's Orb.  Shift click to unstack."
-  },
-  {
-    "name": "Black Scythe Artifact",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/black_scythe_artifact_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Black+Scythe+Artifact",
-    "stack_size": "1/20",
-    "description": "",
-    "uses": "These can be used to trade with Tujen.  Shift click to unstack."
-  },
-  {
-    "name": "Blacksmith's Whetstone",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/blacksmith's_whetstone_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Blacksmith's+Whetstone",
-    "stack_size": "1/20",
-    "description": "Improves the quality of a martial weapon",
-    "uses": "Right click this item then left click a martial weapon to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Broken Circle Artifact",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/broken_circle_artifact_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Broken+Circle+Artifact",
-    "stack_size": "1/20",
-    "description": "",
-    "uses": "These can be used to trade with Gwennen.  Shift click to unstack."
+    "uses": "A stack of 10 shards becomes an Orb of Alchemy  Shift click to unstack.",
+    "group": "basic"
   },
   {
     "name": "Bronze Key",
@@ -77,71 +2957,8 @@
     "currency_url": "https://pathofexile2.wiki.fextralife.com/Bronze+Key",
     "stack_size": "",
     "description": "Used to open Bronze Caches within the Trials",
-    "uses": ""
-  },
-  {
-    "name": "Chance Shard",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/chance_shard_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Chance+Shard",
-    "stack_size": "1/10",
-    "description": "",
-    "uses": "A stack of 10 shards becomes an Orb of Chance.  Shift click to unstack."
-  },
-  {
-    "name": "Chaos Orb",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/chaos_orb_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Chaos+Orb",
-    "stack_size": "1/20",
-    "description": "Removes a random modifier and augments a Rare item with a new random modifier",
-    "uses": "Right click this item then left click a rare item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Divine Orb",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/divine_orb_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Divine+Orb",
-    "stack_size": "1/10",
-    "description": "Randomises the numeric values of modifiers on an item",
-    "uses": "Right click this item then left click an item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Exalted Orb",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/exalted_orb_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Exalted+Orb",
-    "stack_size": "1/20",
-    "description": "Augments a Rare item with a new random modifier",
-    "uses": "Right click this item then left click a rare item to apply it. Rare items can have up to six random modifiers.  Shift click to unstack."
-  },
-  {
-    "name": "Exotic Coinage",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/exotic_coinage_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Exotic+Coinage",
-    "stack_size": "1/20",
-    "description": "",
-    "uses": "These can be brought to Tujen, Gwennen or Rog to refresh their vendor inventory.  Shift click to unstack."
-  },
-  {
-    "name": "Gemcutter's Prism",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/gemcutters_prism_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Gemcutter's+Prism",
-    "stack_size": "1/20",
-    "description": "Improves the quality of a skill gem",
-    "uses": "Right click this item then left click a skill gem to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Glassblower's Bauble",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/glassblowers_bauble_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Glassblower's+Bauble",
-    "stack_size": "1/20",
-    "description": "Improves the quality of a flask",
-    "uses": "Right click this item then left click a flask to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Gold",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/gold_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Gold",
-    "stack_size": "1/5000",
-    "description": "Can be spent at Vendors.",
-    "uses": "Shift click to unstack."
+    "uses": "",
+    "group": "basic"
   },
   {
     "name": "Gold Key",
@@ -149,111 +2966,8 @@
     "currency_url": "https://pathofexile2.wiki.fextralife.com/Gold+Key",
     "stack_size": "",
     "description": "Used to open Gold Caches within the Trials",
-    "uses": ""
-  },
-  {
-    "name": "Greater Jeweller's Orb",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_jewellers_orb_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Jeweller's+Orb",
-    "stack_size": "1/20",
-    "description": "Adds a Support Gem Socket to a Skill Gem with 3 Support Gem Sockets",
-    "uses": "Right click this item then left click a Skill Gem to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Lesser Jeweller's Orb",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/lesser_jewellers_orb_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Lesser+Jeweller's+Orb",
-    "stack_size": "1/20",
-    "description": "Adds a Support Gem Socket to a Skill Gem with 2 Support Gem Sockets",
-    "uses": "Right click this item then left click a Skill Gem to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Mirror of Kalandra",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/mirror_of_kalandra_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Mirror+of+Kalandra",
-    "stack_size": "1/10",
-    "description": "Creates a Mirrored copy of an item",
-    "uses": "Right click this item then left click an equipable non-unique item to apply it. Mirrored copies cannot be modified.  Shift click to unstack."
-  },
-  {
-    "name": "Orb of Alchemy",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/orb_of_alchemy_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Orb+of+Alchemy",
-    "stack_size": "1/20",
-    "description": "Upgrades a Normal item to a Rare item with 4 modifiers",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Orb of Annulment",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/orb_of_annulment_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Orb+of+Annulment",
-    "stack_size": "1/20",
-    "description": "Removes a random modifier from an item",
-    "uses": "Right click this item then left click on a magic or rare item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Orb of Augmentation",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/orb_of_augmentation_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Orb+of+Augmentation",
-    "stack_size": "1/30",
-    "description": "Augments a Magic item with a new random modifier",
-    "uses": "Right click this item then left click a magic item to apply it. Magic items can have up to two random modifiers.  Shift click to unstack."
-  },
-  {
-    "name": "Orb of Chance",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/orb_of_chance_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Orb+of+Chance",
-    "stack_size": "1/10",
-    "description": "Unpredictably either upgrades a Normal item to Unique rarity or destroys it",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Orb of Transmutation",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/orb_of_transmutation_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Orb+of+Transmutation",
-    "stack_size": "1/40",
-    "description": "Upgrades a Normal item to a Magic item with 1 modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Order Artifact",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/order_artifact_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Order+Artifact",
-    "stack_size": "1/20",
-    "description": "",
-    "uses": "These can be used to trade with Rog.  Shift click to unstack."
-  },
-  {
-    "name": "Perfect Jeweller's Orb",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/perfect_jewellers_orb_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Perfect+Jeweller's+Orb",
-    "stack_size": "1/20",
-    "description": "Adds a Support Gem Socket to a Skill Gem with 4 Support Gem Sockets",
-    "uses": "Right click this item then left click a Skill Gem to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Regal Orb",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/regal_orb_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Regal+Orb",
-    "stack_size": "1/20",
-    "description": "Upgrades a Magic item to a Rare item, adding 1 modifier",
-    "uses": "Right click this item then left click a magic item to apply it. Current modifiers are retained and a new one is added.  Shift click to unstack."
-  },
-  {
-    "name": "Regal Shard",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/regal_shard_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Regal+Shard",
-    "stack_size": "1/10",
-    "description": "",
-    "uses": "A stack of 10 shards becomes a Regal Orb.  Shift click to unstack."
-  },
-  {
-    "name": "Scroll of Wisdom",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/scroll_of_wisdom_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Scroll+of+Wisdom",
-    "stack_size": "1/40",
-    "description": "Identifies an item",
-    "uses": "Right click this item then left click an unidentified item to apply it.  Shift click to unstack."
+    "uses": "",
+    "group": "basic"
   },
   {
     "name": "Silver Key",
@@ -261,271 +2975,8 @@
     "currency_url": "https://pathofexile2.wiki.fextralife.com/Silver+Key",
     "stack_size": "",
     "description": "Used to open Silver Caches within the Trials",
-    "uses": ""
-  },
-  {
-    "name": "Sun Artifact",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/sun_artifact_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Sun+Artifact",
-    "stack_size": "1/20",
-    "description": "",
-    "uses": "These can be used to trade with Dannig.  Shift click to unstack."
-  },
-  {
-    "name": "Transmutation Shard",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/transmutation_shard_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Transmutation+Shard",
-    "stack_size": "1/10",
-    "description": "",
-    "uses": "A stack of 10 shards becomes an Orb of Transmutation  Shift click to unstack."
-  },
-  {
-    "name": "Vaal Orb",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/vaal_orb_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Vaal+Orb",
-    "stack_size": "1/20",
-    "description": "Modifies an item unpredictably and Corrupts it",
-    "uses": "Right click this item then left click an item to corrupt it. Corrupted items cannot be modified again.  Shift click to unstack."
-  },
-  {
-    "name": "Adaptive Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/adaptive_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Adaptive+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Attribute modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Carapace Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/carapace_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Carapace+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Defence modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Chayula's Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/chayulas_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Chayula's+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Chaos modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Esh's Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/eshs_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Esh's+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Lightning modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Flesh Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/flesh_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Flesh+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Life modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Neural Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/neural_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Neural+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Mana modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Reaver Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/reaver_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Reaver+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Attack modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Sibilant Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/sibilant_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Sibilant+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Caster modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Skittering Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/skittering_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Skittering+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Speed modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Tul's Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/tuls_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Tul's+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Cold modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Uul-Netol's Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/uul-netols_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Uul-Netol's+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Physical modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Xoph's Catalyst",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/xophs_catalyst_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Xoph's+Catalyst",
-    "stack_size": "1/10",
-    "description": "Adds quality that enhances Fire modifiers on a ring or amulet",
-    "uses": "Right click this item then left click a ring or amulet to apply it. The maximum quality is 20%.  Shift click to unstack."
-  },
-  {
-    "name": "Distilled Despair",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/distilled_despair_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Distilled+Despair",
-    "stack_size": "1/10",
-    "description": "Can be combined with other Distilled Emotions to Instil Amulets",
-    "uses": "Right click this item to open the Instilling window.  Shift click to unstack."
-  },
-  {
-    "name": "Distilled Disgust",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/distilled_disgust_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Distilled+Disgust",
-    "stack_size": "1/10",
-    "description": "Can be combined with other Distilled Emotions to Instil Amulets",
-    "uses": "Right click this item to open the Instilling window.  Shift click to unstack."
-  },
-  {
-    "name": "Distilled Envy",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/distilled_envy_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Distilled+Envy",
-    "stack_size": "1/10",
-    "description": "Can be combined with other Distilled Emotions to Instil Amulets",
-    "uses": "Right click this item to open the Instilling window.  Shift click to unstack."
-  },
-  {
-    "name": "Distilled Fear",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/distilled_fear_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Distilled+Fear",
-    "stack_size": "1/10",
-    "description": "Can be combined with other Distilled Emotions to Instil Amulets",
-    "uses": "Right click this item to open the Instilling window.  Shift click to unstack."
-  },
-  {
-    "name": "Distilled Greed",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/distilled_greed_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Distilled+Greed",
-    "stack_size": "1/10",
-    "description": "Can be combined with other Distilled Emotions to Instil Amulets",
-    "uses": "Right click this item to open the Instilling window.  Shift click to unstack."
-  },
-  {
-    "name": "Distilled Guilt",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/distilled_guilt_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Distilled+Guilt",
-    "stack_size": "1/10",
-    "description": "Can be combined with other Distilled Emotions to Instil Amulets",
-    "uses": "Right click this item to open the Instilling window.  Shift click to unstack."
-  },
-  {
-    "name": "Distilled Ire",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/distilled_ire_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Distilled+Ire",
-    "stack_size": "1/10",
-    "description": "Can be combined with other Distilled Emotions to Instil Amulets",
-    "uses": "Right click this item to open the Instilling window.  Shift click to unstack."
-  },
-  {
-    "name": "Distilled Isolation",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/distilled_isolation_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Distilled+Isolation",
-    "stack_size": "1/10",
-    "description": "Can be combined with other Distilled Emotions to Instil Amulets",
-    "uses": "Right click this item to open the Instilling window.  Shift click to unstack."
-  },
-  {
-    "name": "Distilled Paranoia",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/distilled_paranoia_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Distilled+Paranoia",
-    "stack_size": "1/10",
-    "description": "Can be combined with other Distilled Emotions to Instil Amulets",
-    "uses": "Right click this item to open the Instilling window.  Shift click to unstack."
-  },
-  {
-    "name": "Distilled Suffering",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/distilled_suffering_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Distilled+Suffering",
-    "stack_size": "1/10",
-    "description": "Can be combined with other Distilled Emotions to Instil Amulets",
-    "uses": "Right click this item to open the Instilling window.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of Battle",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_battle_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+Battle",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Attack modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of Electricity",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_electricity_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+Electricity",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Lightning modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of Enhancement",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_enhancement_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+Enhancement",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Defence modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of Flames",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_flames_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+Flames",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Fire modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of Haste",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_haste_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+Haste",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Speed modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of Ice",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_ice_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+Ice",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Cold modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of Ruin",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_ruin_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+Ruin",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Chaos modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of Sorcery",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_sorcery_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+Sorcery",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Caster modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
+    "uses": "",
+    "group": "basic"
   },
   {
     "name": "Essence of Torment",
@@ -533,95 +2984,8 @@
     "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+Torment",
     "stack_size": "1/10",
     "description": "Upgrades a normal item to Magic with one Physical modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of the Body",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_the_body_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+the+Body",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Life modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of the Infinite",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_the_infinite_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+the+Infinite",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Attribute modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Essence of the Mind",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/essence_of_the_mind_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Essence+of+the+Mind",
-    "stack_size": "1/10",
-    "description": "Upgrades a normal item to Magic with one Mana modifier",
-    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of Battle",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_battle_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+Battle",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one Attack modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of Electricity",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_electricity_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+Electricity",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one Lightning modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of Enhancement",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_enhancement_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+Enhancement",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one Defence modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of Flames",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_flames_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+Flames",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one Fire modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of Haste",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_haste_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+Haste",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one speed modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of Ice",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_ice_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+Ice",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one Cold modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of Ruin",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_ruin_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+Ruin",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one Chaos modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of Sorcery",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_sorcery_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+Sorcery",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one Caster modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
+    "uses": "Right click this item then left click a normal item to apply it.  Shift click to unstack.",
+    "group": "essences"
   },
   {
     "name": "Greater Essence of Torment",
@@ -629,166 +2993,7 @@
     "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+Torment",
     "stack_size": "1/10",
     "description": "Upgrades a Magic item to a Rare item with one Physical modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of the Body",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_the_body_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+the+Body",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one Life modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of the Infinite",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_the_infinite_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+the+Infinite",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one Attribute modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Greater Essence of the Mind",
-    "image_url": "https://pathofexile2.wiki.fextralife.com/file/Path-of-Exile-2/greater_essence_of_the_mind_items_path_of_exile_2_wiki_guide_100px.png",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Greater+Essence+of+the+Mind",
-    "stack_size": "1/10",
-    "description": "Upgrades a Magic item to a Rare item with one Mana modifier",
-    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack."
-  },
-  {
-    "name": "Omen of Amelioration",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Amelioration",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered. Only one Omen can be triggered from combat in each instance."
-  },
-  {
-    "name": "Omen of Corruption",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Corruption",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Dextral Alchemy",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Dextral+Alchemy",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Dextral Annulment",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Dextral+Annulment",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Dextral Coronation",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Dextral+Coronation",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Dextral Erasure",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Dextral+Erasure",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Dextral Exaltation",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Dextral+Exaltation",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Greater Annulment",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Greater+Annulment",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Greater Exaltation",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Greater+Exaltation",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Refreshment",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Refreshment",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered. Only one Omen can be triggered from combat in each instance."
-  },
-  {
-    "name": "Omen of Resurgence",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Resurgence",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered. Only one Omen can be triggered from combat in each instance."
-  },
-  {
-    "name": "Omen of Sinistral Alchemy",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Sinistral+Alchemy",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Sinistral Annulment",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Sinistral+Annulment",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Sinistral Coronation",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Sinistral+Coronation",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Sinistral Erasure",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Sinistral+Erasure",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Sinistral Exaltation",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Sinistral+Exaltation",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
-  },
-  {
-    "name": "Omen of Whittling",
-    "image_url": "",
-    "currency_url": "https://pathofexile2.wiki.fextralife.com/Omen+of+Whittling",
-    "stack_size": "",
-    "description": "",
-    "uses": "Right click this item in your inventory to set it to be active. This item is consumed when triggered."
+    "uses": "Right click this item then left click a magic item to apply it.  Shift click to unstack.",
+    "group": "essences"
   }
 ]

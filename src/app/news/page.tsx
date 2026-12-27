@@ -10,7 +10,7 @@ import type { NewsPost, NewsQueryParams } from "~/types/news";
 export const metadata: Metadata = {
   title: "News & Updates",
   description:
-    "Stay updated with the latest Path of Exile 2 news, patch notes, community announcements, event schedules, and marketplace updates affecting builds, skills, and mechanics.",
+    "Stay updated with the latest Path of Exile 2 news, patch notes, and community announcements affecting builds, skills, and mechanics.",
   alternates: {
     canonical: "/news",
   },

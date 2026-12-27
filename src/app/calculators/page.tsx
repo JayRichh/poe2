@@ -16,8 +16,8 @@ const calculators = [
     features: [
       "Weapon comparison",
       "Damage type analysis",
-      "Support gem calculations",
-      "Status effect modifiers",
+      "Increased and more modifiers",
+      "Enemy resistances",
     ],
     color: "from-orange-500/10 to-red-500/10",
     textColor: "text-orange-500",

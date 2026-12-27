@@ -26,7 +26,7 @@ export function CurrencyIcon({ name, size = 40, className = "" }: CurrencyIconPr
       artifact: [163, 84, 84], // Red base for artifacts
       key: [163, 152, 84], // Bronze base for keys
       omen: [84, 99, 163], // Blue base for omens
-      distilled: [163, 84, 163], // Pink base for distilled emotions
+      liquid: [163, 84, 163], // Pink base for liquid emotions
     };
 
     const type = Object.keys(baseColors).find((t) => name.toLowerCase().includes(t)) || "orb";

@@ -50,14 +50,14 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
             title: "Damaging Ailments",
             content: [
               "Ignite deals fire damage over time and is built up through the Flammability debuff: roughly each 5% of a target's ailment threshold dealt as fire adds about 1% chance to ignite, and at 100% Flammability all fire hits ignite. Ignite lasts 5 seconds by default since 1.0.0 (previously 4). This replaces the old flat per-hit ignite chance.",
-              "Poison stacks as chaos damage over time. Its base damage is commonly cited as around 20% of the combined physical and chaos damage of the hit per second (this exact coefficient is single-source and should be treated as approximate). It lasts 4 seconds by default since 1.0.0 (previously 2).",
-              "Bleed deals physical damage over time and remains a static chance-based ailment rather than a threshold-scaled one. By default it lasts 8 seconds on monsters since 1.0.0 (previously 5) and 5 seconds on players.",
+              "Poison stacks as chaos damage over time. Its base damage is 20% of the hit's combined pre-mitigation physical and chaos damage per second. It lasts 4 seconds by default since 1.0.0 (previously 2).",
+              "Bleed deals physical damage over time, equal to 30% of the hit's pre-mitigation physical damage per second since 1.0.0 (previously 15%), and remains a static chance-based ailment rather than a threshold-scaled one. By default it lasts 8 seconds on monsters since 1.0.0 (previously 5) and 5 seconds on players.",
             ],
           },
           {
             title: "Non-Damaging Ailments",
             content: [
-              "Shock increases the damage the target takes. Build-up is threshold-scaled (around 1% chance per 4% of the ailment threshold dealt as lightning).",
+              "Shock makes the target take 20% increased damage by default. Build-up is threshold-scaled (around 1% chance per 4% of the ailment threshold dealt as lightning).",
               "Freeze locks a target in place; Chill slows it. Both scale with cold relative to the target's threshold.",
               "Electrocute, Heavy Stun and Pin are additional build-up ailments. Their exact coefficients are not fully confirmed across sources, so plan around the general 'bigger hits build faster' rule rather than precise numbers.",
             ],
@@ -173,7 +173,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
           {
             title: "Armour & Evasion",
             content: [
-              "Armour reduces physical hit damage by Armour / (Armour + 12 x damage taken), capped at 90%. Breakpoints: 50% needs roughly 12x the hit in armour, 75% needs 36x, and 90% needs 108x. (The constant 12 is the best-supported value.)",
+              "Armour reduces physical hit damage by Armour / (Armour + C x damage taken), capped at 90%. The game does not publish C, and community sources give 10 or 12. That puts 50% reduction at roughly 10-12x the hit in armour, 75% at 30-36x, and 90% at 90-108x.",
               "Evasion gives a chance to avoid attacks. Chance to be hit floors at 5%, so evade caps at 95%. Evasion uses a hidden entropy counter so you are never hit twice in immediate succession nor go unhit for too long.",
               "Spells are not evaded and do not use accuracy - they skip the hit check entirely; accuracy and the distance penalty apply only to attacks.",
             ],
@@ -189,7 +189,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
             title: "Runic Ward & Leech Cap",
             content: [
               "Runic Ward (added in 0.5.0) is a secondary hit pool that activates once your Life reaches 1: incoming damage is then taken from Ward, letting you survive while it depletes. It regenerates independently of Life and does not protect against non-damage life loss. Its source is Runeforging with Verisium.",
-              "Leech in 0.5.0 has a per-hit input cap: for leech calculation only, a single hit is treated as dealing at most 40,000 damage. Hits below 40k are unaffected; a larger hit is treated as 40k for leech purposes. This caps leech input per hit, not total leeched life.",
+              "Leech has a per-hit input cap: for leech calculation only, a single hit is treated as dealing at most 40,000 damage. Hits below 40k are unaffected; a larger hit is treated as 40k for leech purposes. This caps leech input per hit, not total leeched life.",
             ],
           },
         ],
@@ -227,7 +227,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
             content: [
               "Transmutation: Normal -> Magic (1 mod). Augmentation: adds a 2nd mod to a 1-mod Magic item. Alchemy: Normal -> Rare (4 mods). Regal: Magic -> Rare (+1 mod).",
               "Exalted: adds a new random mod to a Rare without touching existing mods. Divine: rerolls the numeric values of existing mods (not which mods). Chaos: removes one random mod and adds one new random mod.",
-              "Vaal: permanently corrupts (random outcome). Annulment: removes one random mod. Orb of Chance: Normal -> Unique, or destroys the item. Fracturing Orb: permanently locks one mod on a Rare with 4+ mods. Mirror of Kalandra: perfect duplicate of a non-Unique item (rarest).",
+              "Vaal: permanently corrupts (random outcome). Annulment: removes one random mod. Orb of Chance: Normal -> Unique, or destroys the item. Fracturing Orb: permanently locks one mod on a Rare with at least 4 fracturable mods (since 1.0.0; previously 4 mods). Mirror of Kalandra: perfect duplicate of a non-Unique item (rarest).",
             ],
           },
           {
@@ -523,7 +523,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
               "Each league mechanic (Breach, Delirium, Abyss, Expedition, Ritual) has its own sub-tree, questline and pinnacle boss. Since 1.0.0 a league pinnacle boss awards 3 points for its sub-tree (previously 6; Expedition is unchanged).",
               "0.5.0 added the Precursor Fortress (rises after your first Tower and culminates in the Arbiter of Ash) and Masters of the Atlas (Doryani, Hilda, Jado), each offering 12 nodes of which 4 are selectable.",
               "Citadels are rare maps that yield Crisis Fragments toward the Burning Monolith. 0.5.0 added two new Citadel maps and bosses dropping keys to the new pinnacle, the Arbiter of Divinity.",
-              "0.5.5 made Expeditions a core Atlas mechanic, including in Standard (you can find them from Act 4 onwards in the campaign, and the Verisium Anvil unlocks with The Runeseeker quest in Act 4). In the Forbidden Rites league only, Sacred Blooms from Rituals can add the Viridian Wildwood to a cluster of Atlas Maps. A Grand Mirror's Delirium Fog now spreads to 10 Maps, reduced from 8-14 on lower-Tier Maps and 10-16 on high-Tier Maps.",
+              "0.5.5 made Expeditions a core Atlas mechanic, including in Standard (you can find them from Act 4 onwards in the campaign, and the Verisium Anvil unlocks with The Runeseeker quest in Act 4). In the Forbidden Rites league, which has ended, Sacred Blooms from Rituals could add the Viridian Wildwood to a cluster of Atlas Maps. A Grand Mirror's Delirium Fog now spreads to 10 Maps, reduced from 8-14 on lower-Tier Maps and 10-16 on high-Tier Maps.",
             ],
           },
         ],

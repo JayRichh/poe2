@@ -55,7 +55,8 @@ async function main() {
     for (const category of Object.values(categoryGroup)) {
       const items = category.items || [];
       for (const item of items) {
-        if (item.icon && item.icon.includes('cdn.poe2db.tw')) {
+        // Older images are mapped under lower-case URLs.
+        if (item.icon?.includes('cdn.poe2db.tw') && !urlMapping[item.icon.toLowerCase()]) {
           uniqueUrls.add(item.icon);
         }
       }

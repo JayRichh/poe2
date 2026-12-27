@@ -1,6 +1,6 @@
 "use client";
 
-import type { GroupedCurrency } from "~/lib/currencies/utils";
+import { type GroupedCurrency, formatAmount } from "~/lib/currencies/utils";
 import type { CurrencyResults } from "~/types/currency";
 
 import { CurrencyIcon } from "./CurrencyIcon";
@@ -26,25 +26,19 @@ export function ResultsPanel({ results, rates }: ResultsPanelProps) {
         <div className="grid gap-6">
           {/* Main Conversion Display */}
           <div className="glass p-6 rounded-lg">
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-4">
                 <CurrencyIcon name={fromCurrency?.name || ""} size={40} />
                 <div>
                   <div className="text-3xl font-semibold numeric">
-                    {results.amount.toLocaleString(undefined, {
-                      minimumFractionDigits: 0,
-                      maximumFractionDigits: 0,
-                    })}
+                    {formatAmount(results.amount)}
                   </div>
                   <div className="text-sm font-medium text-muted-foreground mt-1">
                     {fromCurrency?.name}
                   </div>
                   <div className="text-sm text-muted-foreground mt-1">
                     Worth{" "}
-                    {(results.amount * (fromCurrency?.value || 0)).toLocaleString(undefined, {
-                      minimumFractionDigits: 0,
-                      maximumFractionDigits: 0,
-                    })}{" "}
+                    {formatAmount(results.amount * (fromCurrency?.value || 0))}{" "}
                     chaos
                   </div>
                 </div>
@@ -59,20 +53,14 @@ export function ResultsPanel({ results, rates }: ResultsPanelProps) {
                 <CurrencyIcon name={toCurrency?.name || ""} size={40} />
                 <div>
                   <div className="text-3xl font-semibold numeric text-primary">
-                    {results.convertedAmount.toLocaleString(undefined, {
-                      minimumFractionDigits: 0,
-                      maximumFractionDigits: 2,
-                    })}
+                    {formatAmount(results.convertedAmount)}
                   </div>
                   <div className="text-sm font-medium text-muted-foreground mt-1">
                     {toCurrency?.name}
                   </div>
                   <div className="text-sm text-muted-foreground mt-1">
                     Worth{" "}
-                    {(results.convertedAmount * (toCurrency?.value || 0)).toLocaleString(
-                      undefined,
-                      { minimumFractionDigits: 0, maximumFractionDigits: 0 }
-                    )}{" "}
+                    {formatAmount(results.convertedAmount * (toCurrency?.value || 0))}{" "}
                     chaos
                   </div>
                 </div>
@@ -84,23 +72,17 @@ export function ResultsPanel({ results, rates }: ResultsPanelProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="glass p-4 rounded-lg">
               <div className="text-sm font-medium text-muted-foreground mb-2">
-                Current Market Rates
+                Snapshot rates
               </div>
               <div className="flex flex-col gap-2">
                 <div className="text-sm">
                   1 {fromCurrency?.name} ={" "}
-                  {fromCurrency?.value?.toLocaleString(undefined, {
-                    minimumFractionDigits: 0,
-                    maximumFractionDigits: 0,
-                  })}{" "}
+                  {formatAmount(fromCurrency?.value ?? 0)}{" "}
                   chaos
                 </div>
                 <div className="text-sm">
                   1 {toCurrency?.name} ={" "}
-                  {toCurrency?.value?.toLocaleString(undefined, {
-                    minimumFractionDigits: 0,
-                    maximumFractionDigits: 0,
-                  })}{" "}
+                  {formatAmount(toCurrency?.value ?? 0)}{" "}
                   chaos
                 </div>
               </div>
@@ -111,18 +93,12 @@ export function ResultsPanel({ results, rates }: ResultsPanelProps) {
               <div className="flex flex-col gap-2">
                 <div className="text-sm">
                   1 {fromCurrency?.name} ={" "}
-                  {results.rate.toLocaleString(undefined, {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })}{" "}
+                  {formatAmount(results.rate)}{" "}
                   {toCurrency?.name}
                 </div>
                 <div className="text-sm text-muted-foreground">
                   1 {toCurrency?.name} ={" "}
-                  {(1 / results.rate).toLocaleString(undefined, {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2,
-                  })}{" "}
+                  {formatAmount(1 / results.rate)}{" "}
                   {fromCurrency?.name}
                 </div>
               </div>

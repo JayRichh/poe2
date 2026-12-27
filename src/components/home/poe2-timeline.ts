@@ -123,6 +123,5 @@ export const POE2_MILESTONES = {
 /** Live roster counts, derived from the ascendancy data. Drives the GameSystems "classes" copy. */
 export const POE2_ROSTER = {
   classesLive: Object.keys(baseClasses).length,
-  classesPlanned: 12,
   ascendanciesLive: ascendanciesWithMeta.length,
 } as const;

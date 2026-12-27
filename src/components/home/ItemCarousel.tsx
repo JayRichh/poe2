@@ -202,7 +202,8 @@ export function ItemCarousel({ topItems, bottomItems }: ItemCarouselProps) {
 
   const getLocalImageUrl = (url: string): string => {
     if (url.includes('cdn.poe2db.tw')) {
-      return imageUrlMapping[url] || url;
+      // Older mapping keys are lower-case.
+      return imageUrlMapping[url] || imageUrlMapping[url.toLowerCase()] || url;
     }
     return url;
   };

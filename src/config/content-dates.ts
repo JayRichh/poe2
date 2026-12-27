@@ -15,20 +15,20 @@ export const PAGE_LAST_MODIFIED = {
   "/build-planner": "2026-12-27",
   "/build-planner/equipment": "2026-12-27",
   "/build-planner/skills": "2026-12-27",
-  "/build-planner/stats": "2026-06-26",
+  "/build-planner/stats": "2026-12-27",
   "/build-planner/notes": "2026-06-26",
   "/build-planner/import-export": "2026-06-26",
-  "/calculators": "2026-10-30",
-  "/calculators/dps": "2026-12-12",
-  "/calculators/speed": "2026-12-12",
-  "/calculators/currency": "2026-12-12",
+  "/calculators": "2026-12-27",
+  "/calculators/dps": "2026-12-27",
+  "/calculators/speed": "2026-12-27",
+  "/calculators/currency": "2026-12-27",
   "/builds": "2026-12-13",
   "/skill-tree": "2026-12-27",
   "/news": "2026-12-23",
   "/news/patch-notes": "2026-12-23",
   "/guides": "2026-12-27",
   "/mechanics": "2026-12-27",
-  "/ascendancies": "2026-12-12",
+  "/ascendancies": "2026-12-27",
   "/privacy": "2026-10-30",
   "/terms": "2026-10-30",
 } as const;
@@ -40,7 +40,7 @@ export const PAGE_LAST_MODIFIED = {
 export const COLLECTION_LAST_MODIFIED = {
   "/mechanics/": "2026-12-27",
   "/guides/": "2026-12-27",
-  "/ascendancies/": "2026-12-12",
+  "/ascendancies/": "2026-12-27",
 } as const;
 
 /** Parse a calendar date at UTC midnight; omit invalid configuration. */
