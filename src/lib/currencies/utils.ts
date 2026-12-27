@@ -1,5 +1,4 @@
 import currencies from "./currencies.json";
-import prices from "./prices.json";
 
 export type CurrencyGroup = "basic" | "catalysts" | "distilled" | "essences" | "omens";
 
@@ -12,10 +11,15 @@ export interface GroupedCurrency {
   uses?: string;
 }
 
-/** Dated snapshot from poe.ninja; refresh with `npm run scrape:currency`. */
-export const PRICE_SNAPSHOT = { source: prices.source, league: prices.league, date: prices.date };
+export const GROUP_ORDER: CurrencyGroup[] = ["basic", "essences", "omens", "catalysts", "distilled"];
 
-const CURRENCY_VALUES: Record<string, number> = prices.chaos;
+export const GROUP_LABELS: Record<CurrencyGroup, { title: string; description: string }> = {
+  basic: { title: "Basic Currency", description: "Essential crafting and trading currency items" },
+  catalysts: { title: "Catalysts", description: "Enhance specific modifier types on rings and amulets" },
+  distilled: { title: "Liquid Emotions", description: "Special currency for instilling amulets with unique properties" },
+  essences: { title: "Essences", description: "Guaranteed modifiers when crafting items" },
+  omens: { title: "Omens", description: "Powerful consumables with various effects" },
+};
 
 /** Chaos amounts run from 0.02 to 50,000+, so small ones keep significant digits. */
 export function formatAmount(value: number): string {
@@ -25,7 +29,8 @@ export function formatAmount(value: number): string {
   );
 }
 
-export function groupCurrencies(): Record<CurrencyGroup, GroupedCurrency[]> {
+/** Chaos prices are passed in: the page loads them (live or stored) on the server. */
+export function groupCurrencies(chaos: Record<string, number>): Record<CurrencyGroup, GroupedCurrency[]> {
   const grouped: Record<CurrencyGroup, GroupedCurrency[]> = {
     basic: [],
     catalysts: [],
@@ -40,7 +45,7 @@ export function groupCurrencies(): Record<CurrencyGroup, GroupedCurrency[]> {
     grouped[group].push({
       name: currency.name,
       image_url: currency.image_url,
-      value: CURRENCY_VALUES[currency.name] || 0,
+      value: chaos[currency.name] || 0,
       group,
       description: currency.description,
       uses: currency.uses,
@@ -58,8 +63,8 @@ export function groupCurrencies(): Record<CurrencyGroup, GroupedCurrency[]> {
   return grouped;
 }
 
-export function getCurrencyByName(name: string): GroupedCurrency | undefined {
-  const allGroups = groupCurrencies();
+export function getCurrencyByName(name: string, chaos: Record<string, number>): GroupedCurrency | undefined {
+  const allGroups = groupCurrencies(chaos);
   for (const group of Object.values(allGroups)) {
     const found = group.find((c) => c.name === name);
     if (found) return found;

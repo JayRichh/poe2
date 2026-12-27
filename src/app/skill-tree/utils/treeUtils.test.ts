@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clampPanOffsets, pinchTransform, placeTooltip } from "./treeUtils";
+import { clampPanOffsets, pinchTransform, placeTooltip, restoreView } from "./treeUtils";
 
 describe("clampPanOffsets", () => {
   const container = { width: 400, height: 800 };
@@ -65,5 +65,41 @@ describe("placeTooltip", () => {
       x: 8,
       y: 8,
     });
+  });
+});
+
+describe("restoreView (#82)", () => {
+  const box = { width: 1000, height: 800 };
+  const img = { width: 2000, height: 2000 };
+  const restore = (scale: string | null, pan: string | null) =>
+    restoreView(scale, pan, box, img, 0.15, 3);
+
+  it("restores a valid scale and pan together", () => {
+    expect(restore("0.5", '{"x":-100,"y":-50}')).toEqual({ scale: 0.5, pan: { x: -100, y: -50 } });
+  });
+
+  it("clamps a pan that is off the current container", () => {
+    const view = restore("1", '{"x":99999,"y":-99999}');
+    expect(view?.scale).toBe(1);
+    expect(view?.pan.x).toBeLessThan(99999);
+    expect(view?.pan.y).toBeGreaterThan(-99999);
+  });
+
+  it("returns null when nothing is saved", () => {
+    expect(restore(null, null)).toBeNull();
+    expect(restore("0.5", null)).toBeNull();
+    expect(restore(null, '{"x":1,"y":2}')).toBeNull();
+  });
+
+  it("rejects corrupt values", () => {
+    expect(restore("NaN", '{"x":1,"y":2}')).toBeNull();
+    expect(restore("abc", '{"x":1,"y":2}')).toBeNull();
+    expect(restore("0.01", '{"x":1,"y":2}')).toBeNull();
+    expect(restore("9", '{"x":1,"y":2}')).toBeNull();
+    expect(restore("1", "not json")).toBeNull();
+    expect(restore("1", "null")).toBeNull();
+    expect(restore("1", "[1,2]")).toBeNull();
+    expect(restore("1", '{"x":"1","y":2}')).toBeNull();
+    expect(restore("1", '{"x":1}')).toBeNull();
   });
 });

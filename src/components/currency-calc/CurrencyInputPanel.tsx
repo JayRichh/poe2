@@ -2,7 +2,13 @@
 
 import { ArrowLeftRight } from "lucide-react";
 
-import { type CurrencyGroup, type GroupedCurrency, formatAmount } from "~/lib/currencies/utils";
+import {
+  type CurrencyGroup,
+  GROUP_LABELS,
+  GROUP_ORDER,
+  type GroupedCurrency,
+  formatAmount,
+} from "~/lib/currencies/utils";
 import type { CurrencyInputs } from "~/types/currency";
 
 import { CurrencyIcon } from "./CurrencyIcon";
@@ -16,6 +22,41 @@ interface CurrencyInputPanelProps {
   error?: string | null;
 }
 
+const COMMON = ["Chaos Orb", "Divine Orb", "Exalted Orb", "Vaal Orb"];
+
+/** Every priced item, grouped; the four most used come first. */
+function CurrencyOptions({
+  groupedCurrencies,
+}: {
+  groupedCurrencies: Record<CurrencyGroup, GroupedCurrency[]>;
+}) {
+  const priced = (g: CurrencyGroup) => groupedCurrencies[g].filter((c) => c.value > 0);
+  return (
+    <>
+      <optgroup label="Common">
+        {priced("basic")
+          .filter((c) => COMMON.includes(c.name))
+          .map((c) => (
+            <option key={c.name} value={c.name}>
+              {c.name}
+            </option>
+          ))}
+      </optgroup>
+      {GROUP_ORDER.map((g) => (
+        <optgroup key={g} label={GROUP_LABELS[g].title}>
+          {priced(g)
+            .filter((c) => g !== "basic" || !COMMON.includes(c.name))
+            .map((c) => (
+              <option key={c.name} value={c.name}>
+                {c.name}
+              </option>
+            ))}
+        </optgroup>
+      ))}
+    </>
+  );
+}
+
 export function CurrencyInputPanel({
   inputs,
   groupedCurrencies,
@@ -24,7 +65,9 @@ export function CurrencyInputPanel({
   onReset,
   error,
 }: CurrencyInputPanelProps) {
-  const fromCurrency = groupedCurrencies.basic.find((c) => c.name === inputs.fromCurrency);
+  const fromCurrency = Object.values(groupedCurrencies)
+    .flat()
+    .find((c) => c.name === inputs.fromCurrency);
   const isValid =
     inputs.amount > 0 &&
     inputs.fromCurrency &&
@@ -50,23 +93,7 @@ export function CurrencyInputPanel({
               className="form-select w-full appearance-none pr-10 bg-background/50 border-border/50 focus:border-primary/50"
             >
               <option value="">Select currency</option>
-              <optgroup label="Common">
-                <option value="Chaos Orb">Chaos Orb</option>
-                <option value="Divine Orb">Divine Orb</option>
-                <option value="Exalted Orb">Exalted Orb</option>
-                <option value="Vaal Orb">Vaal Orb</option>
-              </optgroup>
-              <optgroup label="Other">
-                {groupedCurrencies.basic
-                  .filter(
-                    (c) => c.value > 0 && !["Chaos Orb", "Divine Orb", "Exalted Orb", "Vaal Orb"].includes(c.name)
-                  )
-                  .map((currency) => (
-                    <option key={currency.name} value={currency.name}>
-                      {currency.name}
-                    </option>
-                  ))}
-              </optgroup>
+              <CurrencyOptions groupedCurrencies={groupedCurrencies} />
             </select>
             <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
               <svg
@@ -108,14 +135,7 @@ export function CurrencyInputPanel({
               className="form-select w-full appearance-none pr-10 bg-background/50 border-border/50 focus:border-primary/50"
             >
               <option value="">Select currency</option>
-              {/* The snapshot only prices basic currency. */}
-              {groupedCurrencies.basic
-                .filter((c) => c.value > 0)
-                .map((currency) => (
-                  <option key={currency.name} value={currency.name}>
-                    {currency.name}
-                  </option>
-                ))}
+              <CurrencyOptions groupedCurrencies={groupedCurrencies} />
             </select>
             <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
               <svg

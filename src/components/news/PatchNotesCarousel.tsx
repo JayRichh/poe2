@@ -8,8 +8,6 @@ import Link from "next/link";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 
-import { sanitizeHtml } from "~/utils/sanitizeHtml";
-
 import type { PatchNote } from "~/types/news";
 
 interface PatchNotesCarouselProps {
@@ -84,8 +82,8 @@ export function PatchNotesCarousel({ patchNotes }: PatchNotesCarouselProps) {
 
   const currentNote = patchNotes[currentIndex];
 
-  // Extract first section of content for preview
-  const previewContent = currentNote?.content?.split("<br><br>")[0]?.replace(/<h3>.*?<\/h3>/, "");
+  // The page passes content already cut and cleaned by previewHtml.
+  const previewContent = currentNote?.content ?? "";
 
   return (
     <div className="relative w-full h-full overflow-hidden rounded-xl bg-card/95 backdrop-blur-sm border border-border/50 shadow-lg flex flex-col">
@@ -145,7 +143,7 @@ export function PatchNotesCarousel({ patchNotes }: PatchNotesCarouselProps) {
                 {mounted ? (
                   <div
                     className="prose prose-invert max-w-none prose-sm"
-                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(previewContent) }}
+                    dangerouslySetInnerHTML={{ __html: previewContent }}
                   />
                 ) : (
                   <div className="prose prose-invert max-w-none prose-sm">

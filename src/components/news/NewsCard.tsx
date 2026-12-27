@@ -7,7 +7,7 @@ import { useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-import { NewsService } from "~/services/news-service";
+import { getNewsUrl } from "~/utils/newsUrl";
 import { NewsPost } from "~/types/news";
 
 import { Text } from "../ui/Text";
@@ -52,7 +52,7 @@ export function NewsCard({ news, variant = "compact" }: NewsCardProps) {
             </div>
           )}
 
-          <Link href={NewsService.getNewsUrl(news)} className="flex-grow block">
+          <Link href={getNewsUrl(news)} className="flex-grow block">
             <Text variant="h4" className="line-clamp-2 mb-3">
               {news.title}
             </Text>
@@ -65,7 +65,7 @@ export function NewsCard({ news, variant = "compact" }: NewsCardProps) {
 
           <footer className="flex items-center justify-between pt-4 mt-auto">
             <Link
-              href={NewsService.getNewsUrl(news)}
+              href={getNewsUrl(news)}
               className="flex items-center text-sm text-primary font-medium"
             >
               Read More
@@ -98,7 +98,7 @@ export function NewsCard({ news, variant = "compact" }: NewsCardProps) {
       </header>
 
       <div className="flex items-start gap-4">
-        <Link href={NewsService.getNewsUrl(news)} className="flex-grow min-w-0 block">
+        <Link href={getNewsUrl(news)} className="flex-grow min-w-0 block">
           <Text variant="h4" className="line-clamp-1 mb-1.5">
             {news.title}
           </Text>
@@ -116,7 +116,7 @@ export function NewsCard({ news, variant = "compact" }: NewsCardProps) {
               <ExternalLink className="w-3 h-3" />
             </a>
           )}
-          <Link href={NewsService.getNewsUrl(news)} className="flex-shrink-0 mt-1 text-primary">
+          <Link href={getNewsUrl(news)} className="flex-shrink-0 mt-1 text-primary">
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>

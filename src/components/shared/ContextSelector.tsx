@@ -38,10 +38,7 @@ const routeConfig: RouteSegment[] = [
     path: "/news",
     children: [
       { label: "Latest", path: "" },
-      { label: "Events", path: "?category=event" },
-      { label: "Updates", path: "?category=update" },
-      { label: "Announcements", path: "?category=announcement" },
-      { label: "Community", path: "?category=community" },
+      { label: "Announcements", path: "?category=announcements" },
       { label: "Patch Notes", path: "/patch-notes" },
     ],
   },

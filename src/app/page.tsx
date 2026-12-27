@@ -6,6 +6,7 @@ import { Container } from "~/components/ui/Container";
 import { HeroSectionWrapper } from "~/components/home/HeroSectionWrapper";
 
 import { NewsService } from "~/services/news-service";
+import { previewHtml } from "~/utils/sanitizeHtml";
 
 import { isOneLineHotfix } from "~/utils/sitemap";
 
@@ -48,6 +49,13 @@ export default async function HomePage() {
   // Server-rendered so crawlers always see a link to the newest patch note the sitemap keeps:
   // one-line hotfixes are skipped (issue #41, option B).
   const recentPatches = (await NewsService.getPatchNotes({ itemsPerPage: 20 })).items;
+  // Send the client only what it shows, not the full bodies (#86).
+  const carouselNotes = recentPatches
+    .slice(0, 5)
+    .map((note) => ({ ...note, fullContent: undefined, content: previewHtml(note.content) }));
+  const recentUpdates = (await NewsService.getLatestNews({ itemsPerPage: 4 })).items.map(
+    (post) => ({ ...post, content: "", fullContent: undefined })
+  );
   const latestPatch = recentPatches.find((note) => !isOneLineHotfix(note)) ?? recentPatches[0];
 
   return (
@@ -78,7 +86,7 @@ export default async function HomePage() {
 
       <section className="w-full py-6 flex justify-center">
         <Container className="px-6 md:px-8 lg:px-10 max-w-7xl bg-opacity-100">
-          <PatchNotesSection />
+          <PatchNotesSection patchNotes={carouselNotes} recentUpdates={recentUpdates} />
         </Container>
       </section>
 

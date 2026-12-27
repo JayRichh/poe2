@@ -2,49 +2,23 @@
 
 import { ArrowRight, BookOpen, Calendar, Clock } from "lucide-react";
 
-import { useEffect, useState } from "react";
-
 import Link from "next/link";
 
 import { PatchNotesCarousel } from "~/components/news/PatchNotesCarousel";
 import { Button } from "~/components/ui/Button";
 import { Text } from "~/components/ui/Text";
 
-import { NewsService } from "~/services/news-service";
+import { getNewsUrl } from "~/utils/newsUrl";
 import type { NewsPost, PatchNote } from "~/types/news";
 
-export function PatchNotesSection() {
-  const [patchNotes, setPatchNotes] = useState<PatchNote[]>([]);
-  const [recentUpdates, setRecentUpdates] = useState<NewsPost[]>([]);
-  const [loading, setLoading] = useState(true);
+interface PatchNotesSectionProps {
+  /** Newest notes, with content cleaned by previewHtml on the server. */
+  patchNotes: PatchNote[];
+  recentUpdates: NewsPost[];
+}
 
-  useEffect(() => {
-    const loadData = async () => {
-      try {
-        // Latest-N rather than a 30-day wall-clock window: against an archive of
-        // older patches a fixed real-time window leaves this panel permanently
-        // empty. Newest items, however old, are still "the latest updates."
-        const [patchNotesResponse, recentUpdatesResponse] = await Promise.all([
-          NewsService.getPatchNotes({ itemsPerPage: 5 }),
-          NewsService.getLatestNews({ itemsPerPage: 4 }),
-        ]);
-
-        if (patchNotesResponse.items.length > 0) {
-          setPatchNotes(patchNotesResponse.items);
-        }
-        if (recentUpdatesResponse.items.length > 0) {
-          setRecentUpdates(recentUpdatesResponse.items);
-        }
-      } catch (error) {
-        console.error("Failed to load updates:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadData();
-  }, []);
-
-  if (!patchNotes.length && !loading) {
+export function PatchNotesSection({ patchNotes, recentUpdates }: PatchNotesSectionProps) {
+  if (!patchNotes.length) {
     return (
       <div className="">
         <div className="text-center space-y-4 flex flex-col pb-8">
@@ -64,24 +38,6 @@ export function PatchNotesSection() {
             </Button>
           </Link>
         </div>
-      </div>
-    );
-  }
-
-  if (loading) {
-    return (
-      <div className="">
-        <div className="text-center space-y-4 flex flex-col pb-12">
-          <Text variant="h2" align="center" className="font-display tracking-tight text-gilded">
-            Latest Updates
-          </Text>
-          <Text variant="body-lg" color="secondary" className="text-lg leading-relaxed">
-            Stay informed about the latest Path of Exile 2 patch notes and updates.
-          </Text>
-        </div>
-        {/* #69: keyed so React mounts the grid as a new node. Reusing this pulsing node for the
-            grid made Chrome report it as moving from the viewport to its real place (CLS 0.88). */}
-        <div key="skeleton" className="w-full h-[830px] animate-pulse bg-card/50 rounded-xl" />
       </div>
     );
   }
@@ -163,7 +119,7 @@ export function PatchNotesSection() {
 
                 return (
                   <div key={update.id} className="group">
-                    <Link href={NewsService.getNewsUrl(update)} className="block">
+                    <Link href={getNewsUrl(update)} className="block">
                       <div className="relative p-4 rounded-lg bg-background/50 hover:bg-background/80 transition-all border border-border/50 hover:border-border group-hover:shadow-md">
                         <div className="flex items-start gap-3">
                           <div className="mt-1">

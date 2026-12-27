@@ -14,7 +14,7 @@ import { cn } from "~/utils/cn";
 
 import { useSearch } from "~/contexts/search";
 import { sectionLabels } from "~/lib/shared/constants";
-import { type SearchResult, type SearchSection, searchContent } from "~/services/search-service";
+import type { SearchResult, SearchSection } from "~/services/search-service";
 
 const dropdownVariants = {
   hidden: { opacity: 0, y: -4, scaleY: 0.98 },
@@ -45,7 +45,7 @@ export function GlobalSearch() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const [isSearching, setIsSearching] = useState(false);
-  const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
+  const [searchResults, setSearchResults] = useState<Array<SearchResult & { matchCount: number }>>([]);
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -84,6 +84,7 @@ export function GlobalSearch() {
   }, [searchResults]);
 
   useEffect(() => {
+    const controller = new AbortController();
     const doSearch = async () => {
       if (!query) {
         setSearchResults([]);
@@ -92,23 +93,28 @@ export function GlobalSearch() {
       setIsSearching(true);
       setContextIsSearching(true);
       try {
-        const results = await searchContent(query, {
-          section:
-            searchMode === "section" && currentSection !== "home"
-              ? (currentSection as SearchResult["section"])
-              : undefined,
-          limit: 10,
-        });
-        setSearchResults(results);
+        const params = new URLSearchParams({ q: query });
+        if (searchMode === "section" && currentSection !== "home") {
+          params.set("section", currentSection);
+        }
+        const response = await fetch(`/api/search?${params}`, { signal: controller.signal });
+        if (!response.ok) throw new Error(`Search failed (${response.status})`);
+        setSearchResults(await response.json());
       } catch {
+        // A newer query replaced this one: leave its state alone.
+        if (controller.signal.aborted) return;
         setSearchResults([]);
       } finally {
+        if (controller.signal.aborted) return;
         setIsSearching(false);
         setContextIsSearching(false);
       }
     };
     const timeoutId = setTimeout(doSearch, 300);
-    return () => clearTimeout(timeoutId);
+    return () => {
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, [query, currentSection, searchMode, setContextIsSearching]);
 
   const handleClose = useCallback(() => {
@@ -153,7 +159,13 @@ export function GlobalSearch() {
 
   return (
     <div className="relative" ref={componentRef}>
-      <Command className="relative w-full" role="search" aria-label="Global search">
+      {/* The server already filtered; cmdk's own filter would hide hits that are not in the title. */}
+      <Command
+        shouldFilter={false}
+        className="relative w-full"
+        role="search"
+        aria-label="Global search"
+      >
         <div
           className={cn(
             "w-full rounded-md border transition-colors duration-150",
@@ -344,9 +356,9 @@ export function GlobalSearch() {
                                 <span className="line-clamp-1">{match.text}</span>
                               </div>
                             ))}
-                            {result.matches.length > 2 && (
+                            {result.matchCount > 2 && (
                               <span className="text-xs text-muted-foreground">
-                                +{result.matches.length - 2} more matches
+                                +{result.matchCount - 2} more matches
                               </span>
                             )}
                           </Command.Item>

@@ -2,22 +2,32 @@ import { BuildStats } from "~/components/builds/BuildStats";
 import { Faq } from "~/components/seo/Faq";
 import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
-import { DATA_VERSION } from "~/config/game-version";
+
+import { loadBuilds } from "~/lib/builds/load-builds";
+
+// Matches the six-hour fetch cache in src/lib/poe-ninja.ts.
+export const revalidate = 21600;
 
 const faq = [
   {
     question: "Where does the build data come from?",
     answer:
-      "From one saved snapshot of the top 1000 players in each Early Access ladder (Standard, Hardcore, SSF and HC SSF), taken on February 27, 2025 during game version 0.1.x. It has not been refreshed since, because no allowed source publishes the ladder.",
+      "From poe.ninja's build index. It counts the characters poe.ninja has indexed in each league of the current season (softcore, hardcore, SSF and HC SSF) and shows the share of each ascendancy. The page refreshes about every six hours.",
+  },
+  {
+    question: "Is this the official top 1000 ladder?",
+    answer:
+      "No. The official ladder cannot be read by this site. These are shares among all characters poe.ninja has indexed, and poe.ninja lists just the most played ascendancies, so the percentages do not add up to 100.",
   },
   {
     question: "Is this the current meta?",
     answer:
-      "No. It predates every league since 0.2.0 and the 1.0 full release, and it has no Huntress, Druid, Duelist or Shadow ascendancies. Read it as a record of the first Early Access ladders.",
+      "It is a current popularity count, not a strength ranking. A popular ascendancy is not necessarily the best one; check a class's page for what it does.",
   },
 ];
 
-export default function BuildsPage() {
+export default async function BuildsPage() {
+  const data = await loadBuilds();
   return (
     <main>
       <Container className="px-6 md:px-8 lg:px-10 max-w-7xl py-8 mt-4">
@@ -28,35 +38,24 @@ export default function BuildsPage() {
               variant="h2"
               className="tracking-tight mb-2 bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent"
             >
-              Early Access Ladder Archive: Class Distribution
+              PoE2 Ascendancy Popularity: Class Distribution
             </Text>
             <Text variant="body-lg" className="text-xl text-muted-foreground leading-relaxed">
-              Class distribution among the top 1000 players in each ladder on February 27, 2025, during
-              Early Access (game version 0.1.x). This is an archive, not the current meta.
+              Which ascendancies players are running in the {data.season} league, from the characters
+              poe.ninja has indexed.
             </Text>
-            <div className="flex flex-wrap gap-2 text-sm">
-              <span className="px-2 py-1 bg-background/95 border border-border/50 rounded">
-                Archived snapshot
-              </span>
-              <span className="px-2 py-1 bg-background/95 border border-border/50 rounded">
-                Standard, Hardcore, SSF, HC SSF
-              </span>
-              <span className="px-2 py-1 bg-primary/10 text-primary font-medium rounded">
-                Game version {DATA_VERSION.builds}
-              </span>
-            </div>
           </header>
 
           <section className="p-6 rounded-lg bg-background/95 border border-border/50">
-            <Text variant="h3" className="mb-4">What this snapshot covers</Text>
+            <Text variant="h3" className="mb-4">What this shows</Text>
             <Text variant="body" className="text-muted-foreground">
-              The charts below show which ascendancies were most represented among the top 1000
-              players when this snapshot was captured. Classes added later (Huntress, Druid, Duelist
-              and Shadow) are absent because they did not exist yet.
+              The share of each ascendancy among characters poe.ninja has indexed, not the official top
+              1000 ladder. poe.ninja lists only the most played ascendancies, so each league's shares
+              add up to less than 100%. Popularity is not strength.
             </Text>
           </section>
 
-          <BuildStats />
+          <BuildStats data={data} />
 
           <Faq items={faq} />
         </div>

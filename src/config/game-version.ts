@@ -9,9 +9,6 @@ export const GAME_VERSION = "1.0.1";
 /** The full release: free to play from December 11 PST (pathofexile.com thread 4022317). */
 export const FULL_RELEASE_VERSION = "1.0.0";
 
-/** Text written for 0.5.x, then corrected wherever the 1.0.0 to 1.0.1 patch notes contradict it. */
-const CORRECTED_FROM_NOTES = `0.5.x + ${GAME_VERSION} patch notes`;
-
 /**
  * The game version each tool's data was last checked against. Bump an entry only
  * after its data has been re-checked against an official source for that version.
@@ -20,16 +17,15 @@ export const DATA_VERSION = {
   skillTree: treeVersion.gameVersion,
   /** Roster and descriptions checked against the official tree export. */
   ascendancies: GAME_VERSION,
-  mechanics: CORRECTED_FROM_NOTES,
-  guides: CORRECTED_FROM_NOTES,
+  /** Checked against poe2db.tw 1.0.1, poe2wiki.net and the 1.0.1 notes; older rules name their version. */
+  mechanics: GAME_VERSION,
+  guides: GAME_VERSION,
   speedCalculator: GAME_VERSION,
-  /** Item list only; prices carry their own date in src/lib/currencies/prices.json. */
+  /** Item list only; prices are fetched and carry their own date. */
   currencyCalculator: GAME_VERSION,
   /**
    * items.json scraped 2026-12-26 UTC from poe2db.tw (home page names Version 1.0.1). Every
    * category carries its poe2db source and scrapedAt. Strongbox kept its 2026-12-12 rows.
    */
   buildPlanner: GAME_VERSION,
-  /** ladder-stats.json snapshot 2025-02-27: after 0.1.1e (forum 3729207), before 0.2.0 (forum 3740562). */
-  builds: "0.1.x",
 } as const;

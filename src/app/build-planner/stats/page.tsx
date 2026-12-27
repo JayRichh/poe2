@@ -1,385 +1,187 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+import Link from "next/link";
 
 import { BuildPlannerLayout } from "~/components/build-planner/BuildPlannerLayout";
+import { StatsLedger } from "~/components/equipment/StatsLedger";
 import { Button } from "~/components/ui/Button";
-import { Select } from "~/components/ui/Select";
 import { Text } from "~/components/ui/Text";
 
+import {
+  ACCURACY_PER_DEX,
+  ATTRS,
+  ATTR_PER_POINT,
+  LIFE_PER_STR,
+  MANA_PER_INT,
+  type StatAllocation,
+  computeDerived,
+  emptyAllocation,
+  sanitizeAllocation,
+} from "~/lib/build-planner/stats";
+import { getActiveBuild } from "~/lib/build-planner/storage";
+import { isPlainObject } from "~/lib/build-planner/types";
 import { useBuildSection } from "~/lib/build-planner/useBuildSection";
+import { aggregateEquipment } from "~/lib/equipment/aggregate";
+import type { EquipmentState } from "~/types/equipment";
 
-const STAT_GROUPS = [
-  {
-    name: "Core Attributes",
-    stats: [
-      { name: "Strength", value: 0, bonus: 0 },
-      { name: "Dexterity", value: 0, bonus: 0 },
-      { name: "Intelligence", value: 0, bonus: 0 },
-    ],
-  },
-  {
-    name: "Defenses",
-    stats: [
-      { name: "Life", value: 0, bonus: 0 },
-      { name: "Mana", value: 0, bonus: 0 },
-      { name: "Energy Shield", value: 0, bonus: 0 },
-      { name: "Armour", value: 0, bonus: 0 },
-      { name: "Evasion", value: 0, bonus: 0 },
-    ],
-  },
-  {
-    name: "Offense",
-    stats: [
-      { name: "Physical DPS", value: 0, bonus: 0 },
-      { name: "Elemental DPS", value: 0, bonus: 0 },
-      { name: "Critical Strike Chance", value: 0, bonus: 0 },
-      { name: "Critical Damage Bonus", value: 0, bonus: 0 },
-      { name: "Attack Speed", value: 0, bonus: 0 },
-      { name: "Cast Speed", value: 0, bonus: 0 },
-    ],
-  },
-  {
-    name: "Resistances",
-    stats: [
-      { name: "Fire Resistance", value: 0, bonus: 0 },
-      { name: "Cold Resistance", value: 0, bonus: 0 },
-      { name: "Lightning Resistance", value: 0, bonus: 0 },
-      { name: "Chaos Resistance", value: 0, bonus: 0 },
-    ],
-  },
-] as const;
-
-interface StatAllocation {
-  value: number;
-  points: number;
-}
+const GEAR_KEY = {
+  Strength: "strength",
+  Dexterity: "dexterity",
+  Intelligence: "intelligence",
+} as const;
 
 export default function StatsPage() {
-  const [isCalculating, setIsCalculating] = useState(false);
-  const [selectedSkill, setSelectedSkill] = useState("");
-  const [selectedWeapon, setSelectedWeapon] = useState("");
-  const [allocation, setAllocation] = useState<Record<string, StatAllocation>>({
-    Strength: { value: 0, points: 0 },
-    Dexterity: { value: 0, points: 0 },
-    Intelligence: { value: 0, points: 0 },
-  });
-  const { save, saved } = useBuildSection<Record<string, StatAllocation>>("stats", setAllocation);
+  const [allocation, setAllocation] = useState<StatAllocation>(emptyAllocation);
+  const [gearState, setGearState] = useState<EquipmentState | null>(null);
+  const { save, saved } = useBuildSection<unknown>("stats", (d) =>
+    setAllocation(sanitizeAllocation(d))
+  );
 
-  const handleSave = () => save(allocation);
+  useEffect(() => {
+    const eq = getActiveBuild()?.data.equipment;
+    if (isPlainObject(eq)) setGearState(eq as EquipmentState);
+  }, []);
 
-  const handleAllocation = (stat: string, change: number) => {
-    if (change > 0 && availablePoints <= 0) return;
+  const gear = aggregateEquipment(gearState);
+  const hasGear = gearState !== null && Object.keys(gearState).length > 0;
+  const d = computeDerived(allocation, gear.attributes);
 
-    setAllocation((prev) => ({
-      ...prev,
-      [stat]: {
-        value: prev[stat].value + change * 5,
-        points: prev[stat].points + change,
-      },
-    }));
-    setIsCalculating(true);
-    // Simulate calculation delay
-    setTimeout(() => setIsCalculating(false), 300);
-  };
+  const change = (a: (typeof ATTRS)[number], delta: number) =>
+    setAllocation((p) => {
+      const points = Math.max(0, p[a].points + delta);
+      return { ...p, [a]: { points, value: points * ATTR_PER_POINT } };
+    });
 
-  const availablePoints =
-    123 - Object.values(allocation).reduce((sum, stat) => sum + stat.points, 0);
+  const derived = [
+    { label: "Maximum Life", value: d.life, note: `Strength x ${LIFE_PER_STR}` },
+    { label: "Accuracy Rating", value: d.accuracy, note: `Dexterity x ${ACCURACY_PER_DEX}` },
+    { label: "Maximum Mana", value: d.mana, note: `Intelligence x ${MANA_PER_INT}` },
+  ];
 
   return (
     <BuildPlannerLayout
       title="Character Stats"
-      description="View and analyze your character's statistics"
+      description="Attributes from your passive points and equipped gear"
       actions={
         <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setAllocation({
-                Strength: { value: 0, points: 0 },
-                Dexterity: { value: 0, points: 0 },
-                Intelligence: { value: 0, points: 0 },
-              });
-              setIsCalculating(true);
-              setTimeout(() => setIsCalculating(false), 300);
-            }}
-          >
+          <Button variant="outline" size="sm" onClick={() => setAllocation(emptyAllocation())}>
             Reset
           </Button>
-          <Button variant="primary" size="sm" onClick={handleSave}>
+          <Button variant="primary" size="sm" onClick={() => save(allocation)}>
             {saved ? "Saved!" : "Save"}
           </Button>
         </div>
       }
-      sidebar={
-        <div className="p-4 space-y-4">
-          <Text className="font-medium">Stat Allocation</Text>
-          <div className="space-y-4">
-            {Object.entries(allocation).map(([stat, data]) => (
-              <div key={stat} className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <Text className="text-sm">{stat}</Text>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => handleAllocation(stat, -1)}
-                      disabled={data.points <= 0}
-                      className="w-6 h-6 rounded flex items-center justify-center hover:bg-muted/50 disabled:opacity-50 disabled:cursor-not-allowed"
-                      aria-label={`Decrease ${stat}`}
-                    >
-                      -
-                    </button>
-                    <Text className="text-sm w-12 text-center">{data.value}</Text>
-                    <button
-                      onClick={() => handleAllocation(stat, 1)}
-                      disabled={availablePoints <= 0}
-                      className="w-6 h-6 rounded flex items-center justify-center hover:bg-muted/50 disabled:opacity-50 disabled:cursor-not-allowed"
-                      aria-label={`Increase ${stat}`}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-                <div className="h-2 rounded-full bg-muted overflow-hidden">
-                  <div
-                    className="h-full bg-primary transition-all duration-300"
-                    style={{ width: `${(data.value / 500) * 100}%` }}
-                    role="progressbar"
-                    aria-valuenow={data.value}
-                    aria-valuemin={0}
-                    aria-valuemax={500}
-                  />
+    >
+      <div className="grid sm:grid-cols-2 gap-6">
+        <div className="space-y-6">
+          <section
+            className="p-4 rounded-lg border border-border/50 space-y-4"
+            aria-label="Attribute passives"
+          >
+            <Text className="font-medium">Attribute Passives</Text>
+            <Text className="text-xs text-foreground/60">
+              Each attribute passive gives +{ATTR_PER_POINT} to one attribute.
+            </Text>
+            {ATTRS.map((stat) => (
+              <div key={stat} className="flex items-center justify-between">
+                <Text className="text-sm" id={`attr-${stat}`}>
+                  {stat}
+                </Text>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => change(stat, -1)}
+                    disabled={allocation[stat].points <= 0}
+                    className="w-8 h-8 rounded flex items-center justify-center hover:bg-muted/50 disabled:opacity-50 disabled:cursor-not-allowed"
+                    aria-label={`Decrease ${stat}`}
+                  >
+                    -
+                  </button>
+                  <Text className="text-sm w-12 text-center" aria-live="polite">
+                    {allocation[stat].points}
+                  </Text>
+                  <button
+                    onClick={() => change(stat, 1)}
+                    className="w-8 h-8 rounded flex items-center justify-center hover:bg-muted/50"
+                    aria-label={`Increase ${stat}`}
+                  >
+                    +
+                  </button>
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="border-t border-border/50 my-4" />
-
-          <div className="space-y-4">
-            <Text className="font-medium">Available Points</Text>
-            <div className="grid grid-cols-2 gap-4">
-              <div
-                className={`p-3 rounded-lg border transition-colors ${
-                  availablePoints > 0 ? "border-primary/50 bg-primary/5" : "border-border/50"
-                }`}
-              >
-                <Text className="text-sm text-foreground/60">Passive Points</Text>
-                <Text className="text-2xl font-bold">{availablePoints}</Text>
-              </div>
-              <div className="p-3 rounded-lg border border-border/50">
-                <Text className="text-sm text-foreground/60">Ascendancy Points</Text>
-                <Text className="text-2xl font-bold">0</Text>
-              </div>
+            <div className="border-t border-border/50 pt-4">
+              <Text className="text-sm text-foreground/60">Attribute passive points spent</Text>
+              <Text className="text-2xl font-bold">{d.pointsSpent}</Text>
             </div>
-          </div>
-        </div>
-      }
-    >
-      <div className="grid sm:grid-cols-2 gap-8">
-        {/* Main Stats */}
-        <div className="space-y-6">
-          {STAT_GROUPS.map((group) => (
-            <div
-              key={group.name}
-              className={`p-4 rounded-lg border space-y-4 transition-colors ${
-                isCalculating ? "border-primary/50 bg-primary/5" : "border-border/50"
-              }`}
-            >
-              <Text className="font-medium">{group.name}</Text>
-              <div className="space-y-2">
-                {group.stats.map((stat) => (
-                  <div key={stat.name} className="flex items-center justify-between">
-                    <Text className="text-sm text-foreground/60">{stat.name}</Text>
-                    <div className="flex items-center gap-2">
-                      <Text
-                        className={`text-sm transition-opacity duration-200 ${
-                          isCalculating ? "opacity-50" : "opacity-100"
-                        }`}
-                      >
-                        {stat.value}
-                      </Text>
-                      {stat.bonus > 0 && (
-                        <Text className="text-sm text-success">+{stat.bonus}</Text>
-                      )}
-                    </div>
-                  </div>
-                ))}
+          </section>
+
+          <section
+            className="p-4 rounded-lg border border-border/50 space-y-3"
+            aria-label="Attributes"
+          >
+            <Text className="font-medium">Attributes</Text>
+            {ATTRS.map((a) => (
+              <div key={a} className="flex items-baseline justify-between gap-3">
+                <Text className="text-sm text-foreground/60">{a}</Text>
+                <Text className="text-sm">
+                  <span className="font-bold">{d.total[GEAR_KEY[a]]}</span>{" "}
+                  <span className="text-foreground/60">
+                    ({allocation[a].value} passives + {gear.attributes[GEAR_KEY[a]]} gear)
+                  </span>
+                </Text>
               </div>
-            </div>
-          ))}
+            ))}
+          </section>
+
+          <section
+            className="p-4 rounded-lg border border-border/50 space-y-3"
+            aria-label="From attributes"
+          >
+            <Text className="font-medium">From Attributes</Text>
+            {derived.map((r) => (
+              <div key={r.label} className="flex items-baseline justify-between gap-3">
+                <Text className="text-sm text-foreground/60">{r.label}</Text>
+                <Text className="text-sm">
+                  <span className="font-bold">+{r.value}</span>{" "}
+                  <span className="text-foreground/60">({r.note})</span>
+                </Text>
+              </div>
+            ))}
+            <Text className="text-xs text-foreground/60">
+              Attribute bonuses only. Base Life, Mana and other sources are not included.
+            </Text>
+          </section>
+
+          <section className="p-4 rounded-lg border border-border/50 space-y-2" aria-label="Damage">
+            <Text className="font-medium">Damage</Text>
+            <Text className="text-sm text-foreground/60">
+              Work out damage with the{" "}
+              <Link href="/calculators/dps" className="text-primary underline">
+                DPS calculator
+              </Link>
+              .
+            </Text>
+          </section>
         </div>
 
-        {/* DPS Calculator */}
-        <div className="space-y-6">
-          <div className="p-4 rounded-lg border border-border/50 space-y-4">
-            <Text className="font-medium">DPS Calculator</Text>
-            <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Text className="text-sm text-foreground/60 mb-2">Main Skill</Text>
-                  <Select
-                    value={selectedSkill}
-                    onChange={(value) => {
-                      setSelectedSkill(value);
-                      setIsCalculating(true);
-                      setTimeout(() => setIsCalculating(false), 300);
-                    }}
-                    options={[
-                      { value: "", label: "Select Skill" },
-                      { value: "skill1", label: "Skill 1" },
-                      { value: "skill2", label: "Skill 2" },
-                    ]}
-                    className="w-full"
-                  />
-                </div>
-                <div>
-                  <Text className="text-sm text-foreground/60 mb-2">Weapon</Text>
-                  <Select
-                    value={selectedWeapon}
-                    onChange={(value) => {
-                      setSelectedWeapon(value);
-                      setIsCalculating(true);
-                      setTimeout(() => setIsCalculating(false), 300);
-                    }}
-                    options={[
-                      { value: "", label: "Select Weapon" },
-                      { value: "weapon1", label: "Weapon 1" },
-                      { value: "weapon2", label: "Weapon 2" },
-                    ]}
-                    className="w-full"
-                  />
-                </div>
-              </div>
-
-              <div
-                className={`p-4 rounded-lg transition-colors ${
-                  isCalculating ? "bg-primary/5" : "bg-muted/30"
-                }`}
-              >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <Text className="text-sm text-foreground/60">Total DPS</Text>
-                    <Text
-                      className={`text-lg font-bold transition-opacity duration-200 ${
-                        isCalculating ? "opacity-50" : "opacity-100"
-                      }`}
-                    >
-                      0
-                    </Text>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <Text className="text-sm text-foreground/60">Physical DPS</Text>
-                    <Text
-                      className={`text-sm transition-opacity duration-200 ${
-                        isCalculating ? "opacity-50" : "opacity-100"
-                      }`}
-                    >
-                      0
-                    </Text>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <Text className="text-sm text-foreground/60">Elemental DPS</Text>
-                    <Text
-                      className={`text-sm transition-opacity duration-200 ${
-                        isCalculating ? "opacity-50" : "opacity-100"
-                      }`}
-                    >
-                      0
-                    </Text>
-                  </div>
-                </div>
-              </div>
+        <div className="space-y-4">
+          {hasGear ? (
+            <StatsLedger aggregate={gear} />
+          ) : (
+            <div className="p-4 rounded-lg border border-border/50 space-y-2">
+              <Text className="font-medium">Gear</Text>
+              <Text className="text-sm text-foreground/60">
+                No gear saved yet. Add items in the{" "}
+                <Link href="/build-planner/equipment" className="text-primary underline">
+                  equipment planner
+                </Link>{" "}
+                and save to see their stats here.
+              </Text>
             </div>
-          </div>
-
-          <div className="p-4 rounded-lg border border-border/50 space-y-4">
-            <Text className="font-medium">Effective Health Pool</Text>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <Text className="text-sm text-foreground/60">Life</Text>
-                <Text
-                  className={`text-sm transition-opacity duration-200 ${
-                    isCalculating ? "opacity-50" : "opacity-100"
-                  }`}
-                >
-                  0
-                </Text>
-              </div>
-              <div className="h-2 rounded-full bg-muted overflow-hidden">
-                <div
-                  className="h-full bg-error transition-all duration-300 w-0"
-                  role="progressbar"
-                  aria-valuenow={0}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                />
-              </div>
-              <div className="flex items-center justify-between">
-                <Text className="text-sm text-foreground/60">Energy Shield</Text>
-                <Text
-                  className={`text-sm transition-opacity duration-200 ${
-                    isCalculating ? "opacity-50" : "opacity-100"
-                  }`}
-                >
-                  0
-                </Text>
-              </div>
-              <div className="h-2 rounded-full bg-muted overflow-hidden">
-                <div
-                  className="h-full bg-gem-sapphire transition-all duration-300 w-0"
-                  role="progressbar"
-                  aria-valuenow={0}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-lg border border-border/50 space-y-4">
-            <Text className="font-medium">Mitigation</Text>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Text className="text-sm text-foreground/60">Physical Damage Reduction</Text>
-                <div className="h-2 rounded-full bg-muted overflow-hidden">
-                  <div
-                    className="h-full bg-primary transition-all duration-300 w-0"
-                    role="progressbar"
-                    aria-valuenow={0}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                  />
-                </div>
-                <Text
-                  className={`text-sm text-right transition-opacity duration-200 ${
-                    isCalculating ? "opacity-50" : "opacity-100"
-                  }`}
-                >
-                  0%
-                </Text>
-              </div>
-              <div className="space-y-2">
-                <Text className="text-sm text-foreground/60">Evade Chance</Text>
-                <div className="h-2 rounded-full bg-muted overflow-hidden">
-                  <div
-                    className="h-full bg-primary transition-all duration-300 w-0"
-                    role="progressbar"
-                    aria-valuenow={0}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                  />
-                </div>
-                <Text
-                  className={`text-sm text-right transition-opacity duration-200 ${
-                    isCalculating ? "opacity-50" : "opacity-100"
-                  }`}
-                >
-                  0%
-                </Text>
-              </div>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </BuildPlannerLayout>

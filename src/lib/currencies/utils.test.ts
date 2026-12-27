@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
+import prices from "./prices.json";
 import { formatAmount, getCurrencyByName, groupCurrencies } from "./utils";
 
 describe("groupCurrencies", () => {
-  const grouped = groupCurrencies();
+  const grouped = groupCurrencies(prices.chaos);
 
   it("returns an entry for every currency group", () => {
     expect(Object.keys(grouped).sort()).toEqual([
@@ -70,23 +71,23 @@ describe("formatAmount", () => {
 
 describe("getCurrencyByName", () => {
   it("finds a known basic currency and returns its priced value", () => {
-    const chaos = getCurrencyByName("Chaos Orb");
+    const chaos = getCurrencyByName("Chaos Orb", prices.chaos);
     expect(chaos).toBeDefined();
     expect(chaos?.group).toBe("basic");
     expect(chaos?.value).toBe(1);
   });
 
   it("finds the highest-value basic currency", () => {
-    const mirror = getCurrencyByName("Mirror of Kalandra");
+    const mirror = getCurrencyByName("Mirror of Kalandra", prices.chaos);
     expect(mirror).toBeDefined();
-    expect(mirror?.value).toBeGreaterThan(getCurrencyByName("Divine Orb")?.value ?? Infinity);
+    expect(mirror?.value).toBeGreaterThan(getCurrencyByName("Divine Orb", prices.chaos)?.value ?? Infinity);
   });
 
   it("returns undefined for an unknown currency name", () => {
-    expect(getCurrencyByName("Not A Real Orb")).toBeUndefined();
+    expect(getCurrencyByName("Not A Real Orb", prices.chaos)).toBeUndefined();
   });
 
   it("returns undefined for an empty name", () => {
-    expect(getCurrencyByName("")).toBeUndefined();
+    expect(getCurrencyByName("", prices.chaos)).toBeUndefined();
   });
 });

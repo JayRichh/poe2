@@ -3,7 +3,7 @@
 import { Clock, FileText, Megaphone, Newspaper } from "lucide-react";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { cn } from "~/utils/cn";
 
@@ -46,7 +46,10 @@ const timeRanges = [
 export function NewsSidebar({ collapsed }: NewsSidebarProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const currentCategory = searchParams?.get("category") || "";
+  const pathname = usePathname();
+  const currentCategory = pathname.startsWith("/news/patch-notes")
+    ? "patch-notes"
+    : searchParams?.get("category") || "";
   const currentTimeRange = searchParams?.get("timeRange") || "";
 
   const createUrlWithParams = (updates: Record<string, string | null>) => {
@@ -125,7 +128,7 @@ export function NewsSidebar({ collapsed }: NewsSidebarProps) {
                   key={value}
                   onClick={() => handleTimeRangeClick(isActive ? "" : value)}
                   className={cn(
-                    "w-full text-left px-4 py-2 text-sm rounded-lg mx-2 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50",
+                    "block w-[calc(100%-1rem)] text-left px-4 py-2 text-sm rounded-lg mx-2 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/50",
                     isActive
                       ? "bg-primary/10 text-primary font-medium"
                       : "text-foreground/70 hover:text-foreground hover:bg-muted/50"

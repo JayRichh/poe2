@@ -8,8 +8,7 @@ import type {
 
 import { DATA_VERSION } from "~/config/game-version";
 
-// Written against PoE2 0.5.x, corrected from the 1.0.0 to 1.0.1 patch notes. See
-// docs/poe2-2026-reference.md. Note: the "game mechanics" reference categories
+// Checked against the 1.0.1 patch notes, poe2db.tw/us and poe2wiki.net. Note: the "game mechanics" reference categories
 // (damage-types, status-effects, character-stats, economy) live under /mechanics
 // and are intentionally NOT duplicated here as empty guide stubs.
 export const GUIDES_DATA_VERSION = DATA_VERSION.guides;
@@ -20,17 +19,13 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
     description: "Essential gameplay tips and tricks for new POE2 players",
     sections: [
       {
-        title: "Keyboard Shortcuts",
+        title: "Shortcuts & Travel",
         content: [
-          "CTRL clicking on map in waypoint view forces the map to reset right away",
-          "CTRL clicking items for fast selling/moving to stash in trade windows",
-          "Double click portal icon on party member portrait to fast teleport",
-          "Use checkpoints to teleport to other checkpoints in a dungeon",
-          "ALT shows loot on the floor, Z toggles always showing loot",
-          "CTRL + ALT + left click links items to chat",
-          "CTRL + click The Hooded One to automatically ID inventory",
-          "Hold SHIFT on skill tree nodes to see stat changes before committing",
-          "CTRL + ENTER opens whisper to last message sender",
+          "Ctrl + left click The Hooded One to identify every item in your inventory, or Alt + left click to open the respec menu",
+          "Select a checkpoint to open the map and travel to any other checkpoint you have found in that area",
+          "Right-click a skill on your skill bar to open its advanced information",
+          "Hold Shift while selecting a character to log in to town instead of your hideout",
+          "Right-click an Atlas passive notification to dismiss it",
           "Press P to pause game in solo play while allowing chat; since 1.0.0 you can check your inventory, character and skills while paused",
         ],
       },
@@ -60,7 +55,6 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
           "Save Exalted Orbs (EX) during the campaign - they're a primary trading currency",
           "Use the official PoE2 trade site at pathofexile.com/trade/search/poe2 for items",
           "Use the in-game Currency Exchange for stackable currency trading",
-          "Buy premium stash tabs to list items - required for selling",
           "Set up a proper loot filter to identify valuable drops efficiently",
           "Don't ignore 'small' currency - they add up significantly over time",
           "Learn to price check using both trade site and currency exchange",
@@ -109,7 +103,6 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
           "Spirit is a separate resource that pays reservations for auras, heralds and persistent minions",
           "Travel the passive tree through Strength nodes when you need more life",
           "Use The Hooded One to respec passives in town, or to reshape a skill or support gem into an uncut gem for gold (1.0.0)",
-          "Slows apply to action speed and provide a significant defensive layer",
         ],
       },
       {
@@ -117,10 +110,7 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         content: [
           "First ascendancy comes from the Act 2 Trial of the Sekhemas",
           "Second ascendancy comes from the Trial of Chaos",
-          "Each base class has 2-3 ascendancies; the official 1.0.0 passive tree export has 10 base classes with 26 ascendancies, plus the Abyssal Lich variant",
-          "Ascendancy choices cannot be changed after selection",
-          "Blood Mage: avoid the Sanguimancy node early without proper life-cost setup",
-          "Blood Mage Sanguimancy can be refunded at The Hooded One if needed",
+          "Each base class has several ascendancies; the official 1.0.0 passive tree export has 10 base classes with 26 ascendancies, plus the Abyssal Lich variant",
         ],
       },
     ],
@@ -156,8 +146,7 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
           "Runes provide powerful stats like elemental resistance or maximum life",
           "Skills come from Uncut Skill Gems; supports link into a skill's support sockets",
           "Use Jeweller's Orbs to add support sockets to a skill (max 5: Lesser=3, Greater=4, Perfect=5); reshaping a gem takes it back to 2 sockets",
-          "Support gems carry tiers gated by your Uncut Support Gem level (1-3); the one-copy-per-character limit was removed in 0.3.0",
-          "Salvage quality/socketed gear at the salvage bench for crafting shards",
+          "Support gems carry tiers; the one-copy-per-character limit was removed in 0.3.0",
         ],
       },
     ],
@@ -185,7 +174,6 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
         content: [
           "Some melee skills allow direction changes while casting",
           "Hold skill button instead of clicking for directional control",
-          "Slows affect action speed instead of movement speed",
           "Blink provides both clearspeed and survivability benefits",
           "Consider swapping gems between mapping and bossing",
         ],
@@ -230,7 +218,6 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
           "Learn timing between boss animations and actual attacks",
           "Sometimes moving is better than dodging for certain attacks",
           "Get boots with movement speed to make boss fights easier",
-          "Use level 2 support hinder on DoT skills for boss slows",
         ],
       },
     ],
@@ -288,12 +275,12 @@ export const guides: Partial<Record<ContentCategory, BaseContent>> = {
       {
         title: "Map Management",
         content: [
-          "Waystones are your map keys, ranging Tier I-XVI (T16 only via corrupting a T15)",
-          "As of 0.5.0 Waystones must be identified before they can be run",
+          "Waystones are your map keys, ranging Tier I-XVI (Tier 16 only via corrupting a Tier 15)",
+          "Since 0.5.0 Waystones must be identified before they can be run",
           "Use Precursor Towers to reveal the Atlas and apply Tablets to nearby maps",
           "Since 1.0.0 the core Atlas Passive Tree takes 75 points to fill, earned from fortress maps with icons and from quest objectives",
           "Don't waste currency over-rolling low-tier maps",
-          "Run Citadels carefully - they lead toward pinnacle bosses",
+          "The Copper, Iron and Stone Citadels are boss maps - bring a boss-ready build",
         ],
       },
     ],

@@ -10,6 +10,7 @@ import { PatchNotes } from "~/components/news/PatchNotes";
 import { Text } from "~/components/ui/Text";
 
 import { NewsService, toListPost } from "~/services/news-service";
+import { listPostHtml } from "~/utils/sanitizeHtml";
 import type { NewsQueryParams } from "~/types/news";
 
 export const metadata: Metadata = {
@@ -54,8 +55,8 @@ export default async function PatchNotesPage({ searchParams }: PageProps) {
 
     // Convert pagination params
     const queryParams: NewsQueryParams = {
-      page: params.page ? parseInt(params.page) : 1,
-      itemsPerPage: params.itemsPerPage ? parseInt(params.itemsPerPage) : 10,
+      page: Math.max(1, parseInt(params.page ?? "") || 1),
+      itemsPerPage: Math.min(50, Math.max(1, parseInt(params.itemsPerPage ?? "") || 10)),
       type: "patch-note",
     };
 
@@ -106,7 +107,10 @@ export default async function PatchNotesPage({ searchParams }: PageProps) {
             <div className="space-y-6">
               <div className="bg-card rounded-lg p-6 border border-border">
                 {hasNotes ? (
-                  <PatchNotes patchNotes={patchNotes.items.map((post) => toListPost(post))} />
+                  <PatchNotes patchNotes={patchNotes.items.map((post) => {
+                      const listed = toListPost(post);
+                      return { ...listed, content: listPostHtml(listed.content) };
+                    })} />
                 ) : (
                   <div className="py-8 text-center">
                     <Text variant="h4" className="mb-2">

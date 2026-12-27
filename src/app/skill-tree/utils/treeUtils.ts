@@ -117,6 +117,45 @@ export function calculateInitialPanOffset(
   };
 }
 
+const isFiniteNumber = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+
+/**
+ * #82: the saved zoom and pan as one view, or null when either is missing or corrupt
+ * (NaN, out-of-range scale, wrong shape). The pan is clamped to the current container.
+ */
+export function restoreView(
+  rawScale: string | null,
+  rawPan: string | null,
+  container: Dimensions,
+  image: Dimensions,
+  minScale: number,
+  maxScale: number
+): { scale: number; pan: Position } | null {
+  if (!rawScale || !rawPan) return null;
+  const scale = Number(rawScale);
+  if (!isFiniteNumber(scale) || scale < minScale || scale > maxScale) return null;
+  let pan: unknown;
+  try {
+    pan = JSON.parse(rawPan);
+  } catch {
+    return null;
+  }
+  if (typeof pan !== "object" || pan === null) return null;
+  const { x, y } = pan as Record<string, unknown>;
+  if (!isFiniteNumber(x) || !isFiniteNumber(y)) return null;
+  return { scale, pan: clampPanOffsets({ x, y }, container, image, scale) };
+}
+
+/** #83: whether a saved zoom other than the server frame's 0.75 will replace the first frame. */
+export function hasSavedView(): boolean {
+  try {
+    const s = localStorage.getItem("skill-tree-scale");
+    return !!s && s !== "0.75";
+  } catch {
+    return false;
+  }
+}
+
 function getSearchRegex(searchTerm: string, isRegexSearch: boolean): RegExp {
   const cacheKey = `${searchTerm}:${isRegexSearch}`;
   if (regexCache.has(cacheKey)) {

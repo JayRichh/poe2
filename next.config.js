@@ -232,7 +232,7 @@ const nextConfig = {
         ],
       },
       {
-        source: "/:path((?!data/).*)",
+        source: "/:path((?!data/).*\\.(?:png|webp|jpg|jpeg|gif|svg|ico|woff2))",
         headers: [
           { key: "Cache-Control", value: "public, max-age=31536000" },
         ],

@@ -12,7 +12,7 @@ import type { CurrencyInputs, CurrencyResults } from "~/types/currency";
 // v2: rows saved before the poe.ninja snapshot used made-up rates.
 const HISTORY_KEY = "poe2:currency-history-v2";
 
-export function useCurrencyCalculator() {
+export function useCurrencyCalculator(chaos: Record<string, number>) {
   const [inputs, setInputs] = useState<CurrencyInputs>({
     amount: 0,
     fromCurrency: "Chaos Orb",
@@ -22,7 +22,7 @@ export function useCurrencyCalculator() {
   const [results, setResults] = useState<CurrencyResults | null>(null);
   const [history, setHistory] = useLocalStorage<CurrencyResults[]>(HISTORY_KEY, []);
 
-  const groupedCurrencies = useMemo(() => groupCurrencies(), []);
+  const groupedCurrencies = useMemo(() => groupCurrencies(chaos), [chaos]);
   const allCurrencies = useMemo(() => {
     return Object.values(groupedCurrencies).flat();
   }, [groupedCurrencies]);

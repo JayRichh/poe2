@@ -1,0 +1,239 @@
+{
+  "source": "https://poe.ninja/poe2/builds",
+  "season": "Conquerors of Wraeclast",
+  "date": "2026-12-27T00:42:55.743Z",
+  "leagues": [
+    {
+      "label": "Softcore",
+      "name": "Conquerors of Wraeclast",
+      "total": 124034,
+      "hardcore": false,
+      "classes": [
+        {
+          "class": "Master at Arms",
+          "percentage": 22.654637512899896,
+          "trend": -1
+        },
+        {
+          "class": "Acolyte of Chayula",
+          "percentage": 13.280443756449948,
+          "trend": -1
+        },
+        {
+          "class": "Knight",
+          "percentage": 7.894736842105263,
+          "trend": 1
+        },
+        {
+          "class": "Infiltrator",
+          "percentage": 7.531121001031991,
+          "trend": -1
+        },
+        {
+          "class": "Infernalist",
+          "percentage": 5.5654992260061915,
+          "trend": 1
+        },
+        {
+          "class": "Gemling Legionnaire",
+          "percentage": 5.314757481940145,
+          "trend": -1
+        },
+        {
+          "class": "Deadeye",
+          "percentage": 5.093846749226006,
+          "trend": -1
+        },
+        {
+          "class": "Ritualist",
+          "percentage": 4.725393446852425,
+          "trend": 1
+        },
+        {
+          "class": "Assassin",
+          "percentage": 4.610906862745098,
+          "trend": 1
+        },
+        {
+          "class": "Titan",
+          "percentage": 4.5020639834881315,
+          "trend": -1
+        }
+      ]
+    },
+    {
+      "label": "Hardcore",
+      "name": "HC Conquerors of Wraeclast",
+      "total": 6340,
+      "hardcore": true,
+      "classes": [
+        {
+          "class": "Master at Arms",
+          "percentage": 13.341804320203304,
+          "trend": 1
+        },
+        {
+          "class": "Acolyte of Chayula",
+          "percentage": 12.452350698856417,
+          "trend": 1
+        },
+        {
+          "class": "Titan",
+          "percentage": 9.29161372299873,
+          "trend": 1
+        },
+        {
+          "class": "Infernalist",
+          "percentage": 7.306226175349428,
+          "trend": 1
+        },
+        {
+          "class": "Knight",
+          "percentage": 6.146759847522237,
+          "trend": 1
+        },
+        {
+          "class": "Lich",
+          "percentage": 5.241423125794155,
+          "trend": 1
+        },
+        {
+          "class": "Smith of Kitava",
+          "percentage": 4.447268106734435,
+          "trend": 1
+        },
+        {
+          "class": "Chronomancer",
+          "percentage": 3.9390088945362134,
+          "trend": 1
+        },
+        {
+          "class": "Infiltrator",
+          "percentage": 3.716645489199492,
+          "trend": 1
+        },
+        {
+          "class": "Spirit Walker",
+          "percentage": 3.6848792884371027,
+          "trend": 1
+        }
+      ]
+    },
+    {
+      "label": "SSF",
+      "name": "SSF Conquerors of Wraeclast",
+      "total": 8821,
+      "hardcore": false,
+      "classes": [
+        {
+          "class": "Master at Arms",
+          "percentage": 22.310938747576138,
+          "trend": 1
+        },
+        {
+          "class": "Titan",
+          "percentage": 12.204859130831528,
+          "trend": 1
+        },
+        {
+          "class": "Infiltrator",
+          "percentage": 6.82103342078248,
+          "trend": 1
+        },
+        {
+          "class": "Acolyte of Chayula",
+          "percentage": 6.6043116231322,
+          "trend": 1
+        },
+        {
+          "class": "Knight",
+          "percentage": 5.965552640584009,
+          "trend": 1
+        },
+        {
+          "class": "Assassin",
+          "percentage": 5.9313334093760695,
+          "trend": 1
+        },
+        {
+          "class": "Infernalist",
+          "percentage": 5.40663853085434,
+          "trend": 1
+        },
+        {
+          "class": "Blood Mage",
+          "percentage": 3.3192654271700697,
+          "trend": 1
+        },
+        {
+          "class": "Lich",
+          "percentage": 2.9998859358959735,
+          "trend": 1
+        },
+        {
+          "class": "Deadeye",
+          "percentage": 2.783164138245694,
+          "trend": 1
+        }
+      ]
+    },
+    {
+      "label": "HC SSF",
+      "name": "HC SSF Conquerors of Wraeclast",
+      "total": 4585,
+      "hardcore": true,
+      "classes": [
+        {
+          "class": "Master at Arms",
+          "percentage": 15.807936855952642,
+          "trend": -1
+        },
+        {
+          "class": "Titan",
+          "percentage": 12.628809471607102,
+          "trend": -1
+        },
+        {
+          "class": "Infernalist",
+          "percentage": 6.5775049331287,
+          "trend": -1
+        },
+        {
+          "class": "Acolyte of Chayula",
+          "percentage": 6.20477965358474,
+          "trend": -1
+        },
+        {
+          "class": "Smith of Kitava",
+          "percentage": 5.9416794562595925,
+          "trend": -1
+        },
+        {
+          "class": "Lich",
+          "percentage": 5.17430388072791,
+          "trend": -1
+        },
+        {
+          "class": "Knight",
+          "percentage": 4.933128699846525,
+          "trend": -1
+        },
+        {
+          "class": "Disciple of Varashta",
+          "percentage": 4.560403420302565,
+          "trend": -1
+        },
+        {
+          "class": "Assassin",
+          "percentage": 4.31922823942118,
+          "trend": -1
+        },
+        {
+          "class": "Infiltrator",
+          "percentage": 3.8807279105459327,
+          "trend": -1
+        }
+      ]
+    }
+  ]
+}
