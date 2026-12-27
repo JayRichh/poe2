@@ -26,6 +26,7 @@ import {
   clampPanOffsets,
   pinchTransform,
   placeTooltip,
+  restoreView,
   searchNodes,
 } from "../../utils/treeUtils";
 import { TreeNode } from "./TreeNode";
@@ -102,17 +103,6 @@ export function TreeViewer({
   const [isPanning, setIsPanning] = useState(false);
   const [imageSize, setImageSize] = useState({ width: 0, height: 0 });
 
-  useEffect(() => {
-    try {
-      const savedScale = localStorage.getItem("skill-tree-scale");
-      const savedPan = localStorage.getItem("skill-tree-pan");
-      if (savedScale) setScale(parseFloat(savedScale));
-      if (savedPan) setPanOffset(JSON.parse(savedPan));
-    } catch {
-      // Storage may be unavailable in private browsing; defaults remain usable.
-    }
-  }, []);
-
   // Persist view state
   // Persist view state once a pan or zoom settles, not on every frame.
   useEffect(() => {
@@ -136,6 +126,10 @@ export function TreeViewer({
   const hydratedRef = useRef(false);
   const pendingImageLoadRef = useRef(false);
 
+  // Read through a ref so initializeImage keeps one identity; a zoom must not re-run it and recentre.
+  const scaleRef = useRef(scale);
+  scaleRef.current = scale;
+
   const initializeImage = useCallback(() => {
     if (!containerRef.current || !imageRef.current) return;
     const container = containerRef.current;
@@ -147,17 +141,31 @@ export function TreeViewer({
       height: image.naturalHeight,
     });
 
-    // Calculate initial pan offset
-    setPanOffset(
-      calculateInitialPanOffset(
-        { width: container.clientWidth, height: container.clientHeight },
-        { width: image.naturalWidth, height: image.naturalHeight },
-        scale
-      )
-    );
+    const box = { width: container.clientWidth, height: container.clientHeight };
+    const imageDims = { width: image.naturalWidth, height: image.naturalHeight };
+    // #82: restore the saved zoom and pan together; centre only when nothing valid is saved.
+    let saved = null;
+    try {
+      saved = restoreView(
+        localStorage.getItem("skill-tree-scale"),
+        localStorage.getItem("skill-tree-pan"),
+        box,
+        imageDims,
+        MIN_SCALE,
+        MAX_SCALE
+      );
+    } catch {
+      // Storage may be unavailable in private browsing; centre instead.
+    }
+    if (saved) {
+      setScale(saved.scale);
+      setPanOffset(saved.pan);
+    } else {
+      setPanOffset(calculateInitialPanOffset(box, imageDims, scaleRef.current));
+    }
 
     setHasLoaded(true);
-  }, [scale]);
+  }, []);
 
   const handleImageLoad = useCallback(() => {
     // A cached image can emit its load event while React is still hydrating a
@@ -596,7 +604,6 @@ export function TreeViewer({
               transform: "translate3d(-50%, -50%, 0)",
               willChange: "transform",
             }}
-            fallback={`/ascendancies/${ascendancyImageSlug(selectedAscendancy)}.png`}
             onError={(error) => {
               console.error("Failed to load ascendancy image:", error);
             }}

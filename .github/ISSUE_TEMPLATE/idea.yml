@@ -1,0 +1,14 @@
+name: Idea
+description: Suggest a change or a new tool
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to do?
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Which page or tool does it belong to?

@@ -1,4 +1,9 @@
+import fs from "fs";
+import path from "path";
+
 import { generateSlug } from "~/utils/slug";
+
+import { listPostHtml } from "~/utils/sanitizeHtml";
 
 import type { NewsPost, NewsQueryParams, PaginatedResponse } from "~/types/news";
 
@@ -128,12 +133,17 @@ function findBreakpoint(text: string, limit: number): number {
 /**
  * List pages hand posts to client components, which serialise every prop into the page.
  * Send only the opening of the body and no fullContent; the detail page has the rest (#80).
+ * The body is sanitized here, so no list page can hand raw scraped HTML to a client component.
  */
 export function toListPost(post: NewsPost, limit = 1000): NewsPost {
   const listPost = { ...post, fullContent: undefined };
   const cutoff = findBreakpoint(post.content, limit);
-  if (post.content.length <= cutoff) return listPost;
-  return { ...listPost, content: post.content.slice(0, cutoff) + "...", contentCut: true };
+  if (post.content.length <= cutoff) return { ...listPost, content: listPostHtml(post.content) };
+  return {
+    ...listPost,
+    content: listPostHtml(post.content.slice(0, cutoff) + "..."),
+    contentCut: true,
+  };
 }
 
 export class NewsService {
@@ -213,14 +223,6 @@ export class NewsService {
     return news;
   }
 
-  static getNewsUrl(news: NewsPost): string {
-    const ensuredNews = this.ensureNewsSlug(news);
-    if (ensuredNews.type === "patch-note") {
-      return `/news/patch-notes/${ensuredNews.slug}`;
-    }
-    return `/news/${ensuredNews.slug}`;
-  }
-
   static async getCategories(): Promise<string[]> {
     return ["Announcements", "Patch Notes"];
   }
@@ -230,20 +232,8 @@ export class NewsService {
       const { page = 1, itemsPerPage = 10 } = params;
       let data: NewsPost[] = [];
 
-      // Server-side: Use Node's fs module
-      if (typeof window === "undefined") {
-        const fs = require("fs");
-        const path = require("path");
-        const filePath = path.join(process.cwd(), "public", "data", "patch-notes.json");
-        data = JSON.parse(fs.readFileSync(filePath, "utf8"));
-      } else {
-        // Client-side: Use fetch with cache-busting
-        const response = await fetch(`/data/patch-notes.json?_=${Date.now()}`);
-        if (!response.ok) {
-          throw new Error(`Failed to fetch patch notes (${response.status})`);
-        }
-        data = await response.json();
-      }
+      const filePath = path.join(process.cwd(), "public", "data", "patch-notes.json");
+      data = JSON.parse(fs.readFileSync(filePath, "utf8"));
 
       // Ensure type is set
       data = data.map((item) => ({ ...item, type: "patch-note" }));
@@ -293,20 +283,8 @@ export class NewsService {
       const { page = 1, itemsPerPage = 10 } = params;
       let data: NewsPost[] = [];
 
-      // Server-side: Use Node's fs module
-      if (typeof window === "undefined") {
-        const fs = require("fs");
-        const path = require("path");
-        const filePath = path.join(process.cwd(), "public", "data", "announcements.json");
-        data = JSON.parse(fs.readFileSync(filePath, "utf8"));
-      } else {
-        // Client-side: Use fetch
-        const response = await fetch(`/data/announcements.json?_=${Date.now()}`);
-        if (!response.ok) {
-          throw new Error(`Failed to fetch announcements (${response.status})`);
-        }
-        data = await response.json();
-      }
+      const filePath = path.join(process.cwd(), "public", "data", "announcements.json");
+      data = JSON.parse(fs.readFileSync(filePath, "utf8"));
 
       // Ensure type is set
       data = data.map((item) => ({ ...item, type: "announcement" }));

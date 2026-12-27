@@ -72,7 +72,7 @@ export function ResultsPanel({ results, rates }: ResultsPanelProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="glass p-4 rounded-lg">
               <div className="text-sm font-medium text-muted-foreground mb-2">
-                Snapshot rates
+                poe.ninja rates
               </div>
               <div className="flex flex-col gap-2">
                 <div className="text-sm">

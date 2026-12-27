@@ -168,6 +168,17 @@ export default function NotesPage() {
           </Alert>
         )}
 
+        {/* The sidebar is hidden on phones, so the section list also sits here. */}
+        <div className="px-2 md:hidden">
+          <NotesSections
+            sections={sections}
+            activeSection={activeSection}
+            onSectionChange={handleSectionChange}
+            onActiveChange={setActiveSection}
+            onToggleExpand={toggleSection}
+          />
+        </div>
+
         {sections.map((section) => (
           <div
             key={section.id}

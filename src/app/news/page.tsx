@@ -47,8 +47,8 @@ export default async function NewsPage({ searchParams }: PageProps) {
 
     // Convert pagination params
     const queryParams: NewsQueryParams = {
-      page: page ? parseInt(page) : 1,
-      itemsPerPage: itemsPerPage ? parseInt(itemsPerPage) : 10,
+      page: Math.max(1, parseInt(page ?? "") || 1),
+      itemsPerPage: Math.min(50, Math.max(1, parseInt(itemsPerPage ?? "") || 10)),
       timeRange,
     };
 

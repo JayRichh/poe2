@@ -5,13 +5,12 @@ import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 
 import { DATA_VERSION } from "~/config/game-version";
-import { PRICE_SNAPSHOT } from "~/lib/currencies/utils";
+import { formatUpdated, loadPrices } from "~/lib/currencies/load-prices";
 
-const faq = [
+const faq = (league: string, updated: string) => [
   {
     question: "Are these live market prices?",
-    answer:
-      `No. The rates are one snapshot of poe.ninja prices from the ${PRICE_SNAPSHOT.league} league, taken on ${PRICE_SNAPSHOT.date}. Prices move daily, so check a live market before a large trade. Items that few people trade have no rate.`,
+    answer: `Close to it. The rates come from poe.ninja's ${league} league exchange and are refreshed about every six hours (last update ${updated}). Prices move constantly, so check a live market before a large trade. Items that few people trade have no rate.`,
   },
   {
     question: "Where is my conversion history kept?",
@@ -19,7 +18,9 @@ const faq = [
   },
 ];
 
-export default function CurrencyCalcPage() {
+export default async function CurrencyCalcPage() {
+  const prices = await loadPrices();
+  const updated = formatUpdated(prices.date);
   return (
     <Container className="py-6 md:py-8 w-full">
       <div className="mx-auto">
@@ -32,24 +33,24 @@ export default function CurrencyCalcPage() {
           </Text>
           <div className="flex flex-wrap items-center gap-2 mt-4">
             <span className="px-3 py-1 text-sm font-medium bg-primary/10 text-primary rounded-full">
-              Approximate ratios
+              Updated every ~6 hours
             </span>
             <span className="px-3 py-1 text-sm font-medium bg-background-secondary text-foreground-secondary rounded-full">
-              Items: {DATA_VERSION.currencyCalculator} · prices: {PRICE_SNAPSHOT.date}
+              Items: {DATA_VERSION.currencyCalculator} · prices: {updated}
             </span>
           </div>
           <p className="mt-3 text-sm text-foreground-secondary/80">
-            Prices are a snapshot of the {PRICE_SNAPSHOT.league} league from{" "}
-            <a href={PRICE_SNAPSHOT.source} className="underline" rel="noopener noreferrer" target="_blank">
+            Prices are from the {prices.league} league on{" "}
+            <a href={prices.source} className="underline" rel="noopener noreferrer" target="_blank">
               poe.ninja
             </a>
-            , not live. They move daily, so check a live market before a large trade.
+            , updated {updated}. They move constantly, so check a live market before a large trade.
           </p>
         </div>
 
         {/* Calculator Section */}
         <div className="mx-auto mb-16">
-          <CurrencyCalculator />
+          <CurrencyCalculator chaos={prices.chaos} />
         </div>
 
         {/* Currency Reference Section */}
@@ -58,14 +59,14 @@ export default function CurrencyCalcPage() {
             <h2 className="text-3xl font-bold mb-4">Currency Reference</h2>
             <p className="text-lg text-muted-foreground">
               Path of Exile 2 currency items and what they do. A chaos value is shown where the
-              snapshot has a reliable price.
+              price data has a reliable value.
             </p>
           </div>
-          <CurrencyGrid />
+          <CurrencyGrid chaos={prices.chaos} />
         </section>
 
         <div className="mt-16">
-          <Faq items={faq} />
+          <Faq items={faq(prices.league, updated)} />
         </div>
       </div>
     </Container>

@@ -2,7 +2,8 @@ import Link from "next/link";
 
 import { Text } from "~/components/ui/Text";
 
-import { NewsService, type MajorVersionGroup } from "~/services/news-service";
+import type { MajorVersionGroup } from "~/services/news-service";
+import { getNewsUrl } from "~/utils/newsUrl";
 
 interface MajorUpdateTimelineProps {
   groups: MajorVersionGroup[];
@@ -74,7 +75,7 @@ export function MajorUpdateTimeline({ groups }: MajorUpdateTimelineProps) {
 
               {headline && (
                 <Link
-                  href={NewsService.getNewsUrl(headline)}
+                  href={getNewsUrl(headline)}
                   className="mt-1 inline-block text-foreground/80 hover:text-primary transition-colors"
                 >
                   {headline.title}

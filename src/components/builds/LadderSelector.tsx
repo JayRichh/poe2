@@ -7,18 +7,11 @@ interface LadderSelectorProps {
 }
 
 export function LadderSelector({ selectedLadder, onSelect, ladders }: LadderSelectorProps) {
-  const tabs = [
-    { id: "overall", label: "Overall" },
-    ...ladders.map(ladder => ({ id: ladder, label: ladder }))
-  ];
+  const tabs = ladders.map((ladder) => ({ id: ladder, label: ladder }));
 
   return (
     <div className="w-full max-w-3xl mb-8">
-      <TabControl
-        tabs={tabs}
-        activeTab={selectedLadder}
-        onChange={onSelect}
-      />
+      <TabControl tabs={tabs} activeTab={selectedLadder} onChange={onSelect} />
     </div>
   );
 }

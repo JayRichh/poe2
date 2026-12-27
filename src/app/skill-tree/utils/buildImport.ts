@@ -137,20 +137,35 @@ export const ASCENDANCY_LIST = [
   "Witchhunter",
 ];
 
-/** Pixel side of each square public/ascendancies/<slug>.webp (#42); a test checks it against the files. */
+/** Pixel side of each square public/ascendancies/<slug>.webp, cropped from the official sheets (#42); a test checks it against the files. */
 export const ASCENDANCY_IMAGE_SIZES: Readonly<Record<string, number>> = {
-  acolyte: 1784,
-  bloodmage: 1756,
-  chronomancer: 1777,
-  deadeye: 1754,
-  gemling: 1785,
-  infernalist: 1739,
-  invoker: 1761,
-  pathfinder: 1783,
-  stormweaver: 1739,
-  titan: 1771,
-  warbringer: 1765,
-  witchhunter: 1767,
+  acolyte: 1500,
+  bloodmage: 1500,
+  chronomancer: 1500,
+  deadeye: 1500,
+  gemling: 1500,
+  infernalist: 1500,
+  invoker: 1500,
+  pathfinder: 1500,
+  stormweaver: 1500,
+  titan: 1500,
+  warbringer: 1500,
+  witchhunter: 1500,
+  abyssallich: 1500,
+  amazon: 1500,
+  assassin: 1500,
+  discipleofvarashta: 1500,
+  infiltrator: 1500,
+  knight: 1500,
+  lich: 1500,
+  martialartist: 1500,
+  masteratarms: 1500,
+  oracle: 1500,
+  ritualist: 1500,
+  shaman: 1500,
+  smithofkitava: 1500,
+  spiritwalker: 1500,
+  tactician: 1500,
 };
 
 /** Fallback share image with its real size (#42); a test checks it against the file. */

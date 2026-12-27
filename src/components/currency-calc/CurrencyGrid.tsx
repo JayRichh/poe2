@@ -6,35 +6,12 @@ import { useMemo, useState } from "react";
 
 import { Input } from "~/components/ui/Input";
 
-import { type CurrencyGroup, formatAmount, groupCurrencies } from "~/lib/currencies/utils";
+import { type CurrencyGroup, GROUP_LABELS, formatAmount, groupCurrencies } from "~/lib/currencies/utils";
 
 import { CurrencyIcon } from "./CurrencyIcon";
 
-const GROUP_LABELS: Record<CurrencyGroup, { title: string; description: string }> = {
-  basic: {
-    title: "Basic Currency",
-    description: "Essential crafting and trading currency items",
-  },
-  catalysts: {
-    title: "Catalysts",
-    description: "Enhance specific modifier types on rings and amulets",
-  },
-  distilled: {
-    title: "Liquid Emotions",
-    description: "Special currency for instilling amulets with unique properties",
-  },
-  essences: {
-    title: "Essences",
-    description: "Guaranteed modifiers when crafting items",
-  },
-  omens: {
-    title: "Omens",
-    description: "Powerful consumables with various effects",
-  },
-};
-
-export function CurrencyGrid() {
-  const groupedCurrencies = useMemo(() => groupCurrencies(), []);
+export function CurrencyGrid({ chaos }: { chaos: Record<string, number> }) {
+  const groupedCurrencies = useMemo(() => groupCurrencies(chaos), [chaos]);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const groups = Object.entries(groupedCurrencies)

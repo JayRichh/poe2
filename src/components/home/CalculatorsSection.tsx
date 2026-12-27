@@ -52,7 +52,7 @@ const calculators: Calculator[] = [
     href: "/calculators/currency",
     title: "Currency Calculator",
     description:
-      "Reference orb values and convert between currency types using a dated price snapshot from the current league. Prices move daily, so check a live market before a large trade.",
+      "Reference orb values and convert between currency types at current-league poe.ninja prices, refreshed about every six hours. Check a live market before a large trade.",
     icon: Coins,
     features: [
       "Orb reference grid",

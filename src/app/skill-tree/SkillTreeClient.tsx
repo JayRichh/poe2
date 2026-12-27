@@ -18,7 +18,7 @@ import { track } from "@vercel/analytics";
 
 import dynamic from "next/dynamic";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 import { DATA_VERSION } from "~/config/game-version";
 
@@ -30,7 +30,9 @@ import { NodeDetails } from "./components/Sidebar/NodeDetails";
 import { StatsPanel } from "./components/Sidebar/StatsPanel";
 import { useSkillTree } from "./hooks/useSkillTree";
 import { treeImage } from "./utils/treeImage";
-import { searchNodes } from "./utils/treeUtils";
+import { hasSavedView, searchNodes } from "./utils/treeUtils";
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 // The canvas is browser-only and heavy; load it after the page text renders.
 const TreeViewer = dynamic(
@@ -39,6 +41,14 @@ const TreeViewer = dynamic(
 );
 
 export function SkillTreeClient() {
+  // #83: the page's inline script only runs on a full load. Apply the attribute before paint on
+  // route entry too, and clear it on leave so other pages are not affected.
+  useIsomorphicLayoutEffect(() => {
+    const root = document.documentElement;
+    if (hasSavedView()) root.setAttribute("data-tree-saved-view", "");
+    return () => root.removeAttribute("data-tree-saved-view");
+  }, []);
+
   const {
     // Core state
     treeData,

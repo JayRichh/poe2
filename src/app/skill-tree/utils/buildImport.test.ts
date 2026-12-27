@@ -180,7 +180,8 @@ describe("ascendancy OG image sizes (#42)", () => {
   });
 
   it("returns the art with its size, or null when there is none", () => {
-    expect(ascendancyImage("Blood Mage")).toEqual({ url: "/ascendancies/bloodmage.webp", width: 1756, height: 1756 });
-    expect(ascendancyImage("Lich")).toBeNull();
+    expect(ascendancyImage("Blood Mage")).toEqual({ url: "/ascendancies/bloodmage.webp", width: 1500, height: 1500 });
+    expect(ascendancyImage("Lich")).toEqual({ url: "/ascendancies/lich.webp", width: 1500, height: 1500 });
+    expect(ascendancyImage("None")).toBeNull();
   });
 });

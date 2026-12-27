@@ -9,15 +9,13 @@ import { DATA_VERSION } from "~/config/game-version";
 
 import speedKeywords from "../../../public/data/speed-keywords.json";
 
-// Mechanics reference for Path of Exile 2, written against 0.5.x (0.5.0 "Return of the
-// Ancients", 0.5.5 "Forbidden Rites") and corrected from the 1.0.0 to 1.0.1 patch notes. Source of truth: docs/poe2-2026-reference.md
-// (cross-checked vs maxroll, poe2db, official patch notes, poewiki/poe2wiki).
+// Mechanics reference for Path of Exile 2, checked against the 1.0.1 patch notes,
+// poe2db.tw/us (Version 1.0.1) and poe2wiki.net. Where a rule's newest source is an
+// older patch note or a wiki version history and no 1.0.x note changes it, the text
+// says which version it comes from.
 // Image fields were intentionally removed: they pointed at /public/mechanics/*
 // assets that do not exist and rendered as 404s.
 //
-// Some exact coefficients (several ailment numbers, a couple of defence
-// constants, Runic Ward regen) are single-source in the reference and flagged
-// there; where that is the case the copy below stays deliberately conservative.
 export const MECHANICS_DATA_VERSION = DATA_VERSION.mechanics;
 
 export const mechanics: Record<ContentCategory, BaseContent> = {
@@ -41,7 +39,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
           ],
         },
         content: [
-          "PoE2 uses an ailment-threshold model rather than a flat per-hit chance. Each target has an ailment threshold roughly equal to half of its maximum life, and the size of your hit relative to that threshold determines how much you build toward an ailment.",
+          "PoE2 uses an ailment-threshold model rather than a flat per-hit chance. Each target has an ailment threshold, and the size of your hit relative to that threshold determines how much you build toward an ailment.",
           "Non-damaging ailments (Shock, Freeze, Chill, Electrocute, Heavy Stun, Pin) and damaging ailments (Ignite, Poison, Bleed) scale differently. Larger hits relative to the target build ailments faster, which is why bosses with very high thresholds are harder to freeze or shock.",
           "Critical strikes and high single-hit damage make ailment application far more reliable than spreading the same damage across many small hits.",
         ],
@@ -51,7 +49,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
             content: [
               "Ignite deals fire damage over time and is built up through the Flammability debuff: roughly each 5% of a target's ailment threshold dealt as fire adds about 1% chance to ignite, and at 100% Flammability all fire hits ignite. Ignite lasts 5 seconds by default since 1.0.0 (previously 4). This replaces the old flat per-hit ignite chance.",
               "Poison stacks as chaos damage over time. Its base damage is 20% of the hit's combined pre-mitigation physical and chaos damage per second. It lasts 4 seconds by default since 1.0.0 (previously 2).",
-              "Bleed deals physical damage over time, equal to 30% of the hit's pre-mitigation physical damage per second since 1.0.0 (previously 15%), and remains a static chance-based ailment rather than a threshold-scaled one. By default it lasts 8 seconds on monsters since 1.0.0 (previously 5) and 5 seconds on players.",
+              "Bleed deals physical damage over time, equal to 30% of the hit's pre-mitigation physical damage per second since 1.0.0 (previously 15%), and remains a static chance-based ailment rather than a threshold-scaled one. By default it lasts 8 seconds on monsters since 1.0.0 (previously 5).",
             ],
           },
           {
@@ -104,16 +102,16 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
           {
             title: "Critical Strikes",
             content: [
-              "Base critical chance is per-skill (for example around 9% for Spark).",
-              "The base Critical Damage Bonus is +100%, so a critical strike deals 200% of base damage (double). '+#% to Critical Damage Bonus' scales that bonus multiplicatively.",
-              "Crit is a unique final multiplier that is applied independently of your other damage multipliers.",
+              "Base critical chance is set per skill.",
+              "The base Critical Damage Bonus is +100%, so a critical strike deals 200% of base damage (double). '+#% to Critical Damage Bonus' raises that bonus.",
+              "The Critical Damage Bonus multiplies the damage dealt by Critical Hits.",
             ],
           },
           {
             title: "Resistance, Exposure & Penetration",
             content: [
               "Exposure applies a flat reduction to a single elemental resistance (-30% unless the source says otherwise since 1.0.0, previously -20%). Multiple Exposures of the same element do not stack - only the strongest applies; different elements stack independently.",
-              "Exposure and curses such as Elemental Weakness stack additively as resistance reductions and can push a resistance negative. Penetration is applied last, after all other resistance modifiers.",
+              "Exposure and curses both lower resistance and can push it negative.",
               "Key PoE2 difference: penetration does nothing once effective resistance is 0 or negative. Use exposure and curses to push resistance toward 0, then penetration to finish the gap.",
             ],
           },
@@ -145,7 +143,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
         content: [
           "PoE2's three core attributes grant only flat bonuses - they do not give the percentage scaling they did in PoE1.",
           "Strength grants +2 Maximum Life per point (a flat bonus, with no melee or other damage). Dexterity grants +6 Accuracy Rating per point and does NOT grant Evasion. Intelligence grants +2 Mana per point and does NOT grant Energy Shield.",
-          "Spirit is a separate resource, not a scaled attribute. It pays reservations for persistent effects such as auras, heralds, permanent minions and persistent buffs. Base Spirit comes from late-campaign quest rewards, gear (sceptres in particular) and passives - it does not scale from Strength, Dexterity or Intelligence.",
+          "Spirit is a separate resource, not a scaled attribute. It pays reservations for persistent effects such as auras, heralds, permanent minions and persistent buffs. Permanent Spirit comes from campaign quest rewards, gear and ascendancy passives (poe2wiki) - it does not scale from Strength, Dexterity or Intelligence.",
         ],
         subsections: [
           {
@@ -174,21 +172,21 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
             title: "Armour & Evasion",
             content: [
               "Armour reduces physical hit damage by Armour / (Armour + C x damage taken), capped at 90%. The game does not publish C, and community sources give 10 or 12. That puts 50% reduction at roughly 10-12x the hit in armour, 75% at 30-36x, and 90% at 90-108x.",
-              "Evasion gives a chance to avoid attacks. Chance to be hit floors at 5%, so evade caps at 95%. Evasion uses a hidden entropy counter so you are never hit twice in immediate succession nor go unhit for too long.",
+              "Evasion gives a chance to avoid attacks. Chance to Evade is capped at 95% (poe2wiki). Evasion is not a pure random roll: it uses a deterministic entropy counter, so a hit lands after a set run of evades (poe2wiki, Evasion).",
               "Spells are not evaded and do not use accuracy - they skip the hit check entirely; accuracy and the distance penalty apply only to attacks.",
             ],
           },
           {
             title: "Block & Deflection",
             content: [
-              "Base maximum Block is 50% (it was 75% at beta). Specific modifiers can raise the cap toward an absolute 90%, but some sources of higher block still let a portion of the hit through.",
-              "Deflection is a newer layer. Chance to Deflect = 150 x (1 - A / (A + 0.12 x D)), capped at 95%, where A is the attacker's Accuracy Rating and D is your Deflection Rating. A successful deflect reduces that hit's damage by 40%, and unlike Evasion it works against boss attacks.",
+              "Base maximum Block is 50% (it was 75% before 0.3.0, per poe2wiki). Modifiers can raise the maximum.",
+              "Deflection is a newer layer. Chance to Deflect (the formula the poe2wiki gives since 0.5.0) = 150 x (1 - A / (A + 0.12 x D)), capped at 95%, where A is the attacker's Accuracy Rating and D is your Deflection Rating. A successful deflect reduces that hit's damage by 40%, and unlike Evasion it works against boss attacks.",
             ],
           },
           {
             title: "Runic Ward & Leech Cap",
             content: [
-              "Runic Ward (added in 0.5.0) is a secondary hit pool that activates once your Life reaches 1: incoming damage is then taken from Ward, letting you survive while it depletes. It regenerates independently of Life and does not protect against non-damage life loss. Its source is Runeforging with Verisium.",
+              "Runic Ward is a last line of protection (poe2db): if damage would take your Life to 0, you drop to 1 Life and Runic Ward takes the rest. You still die if the Ward cannot absorb it all. It does not protect against Life loss that is not caused by taking damage. Its source is Runeforging with Verisium.",
               "Leech has a per-hit input cap: for leech calculation only, a single hit is treated as dealing at most 40,000 damage. Hits below 40k are unaffected; a larger hit is treated as 40k for leech purposes. This caps leech input per hit, not total leeched life.",
             ],
           },
@@ -225,16 +223,16 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
           {
             title: "Common Orbs",
             content: [
-              "Transmutation: Normal -> Magic (1 mod). Augmentation: adds a 2nd mod to a 1-mod Magic item. Alchemy: Normal -> Rare (4 mods). Regal: Magic -> Rare (+1 mod).",
-              "Exalted: adds a new random mod to a Rare without touching existing mods. Divine: rerolls the numeric values of existing mods (not which mods). Chaos: removes one random mod and adds one new random mod.",
-              "Vaal: permanently corrupts (random outcome). Annulment: removes one random mod. Orb of Chance: Normal -> Unique, or destroys the item. Fracturing Orb: permanently locks one mod on a Rare with at least 4 fracturable mods (since 1.0.0; previously 4 mods). Mirror of Kalandra: perfect duplicate of a non-Unique item (rarest).",
+              "Transmutation: Normal -> Magic (1 mod). Augmentation: adds a 2nd mod to a 1-mod Magic item. Alchemy: Normal or Magic -> Rare (4 mods). Regal: Magic -> Rare (+1 mod).",
+              "Exalted: adds a new random mod to a Rare. Divine: rerolls the numeric values of existing mods (not which mods). Chaos: removes one random mod and adds one new random mod on a Rare.",
+              "Vaal: permanently corrupts (random outcome). Annulment: removes one random mod. Orb of Chance: Normal -> Unique, or destroys the item. Fracturing Orb: permanently locks one mod on a Rare with at least 4 fracturable mods. Mirror of Kalandra: creates a mirrored copy of an item (rarest).",
             ],
           },
           {
             title: "Tiers & Newer Currency",
             content: [
-              "Since 0.3.0 many orbs come in regular -> Greater -> Perfect tiers, each forcing a higher minimum modifier level. Essences were re-tiered to four (Lesser/Normal/Greater/Perfect) and add a specific mod by tier.",
-              "Newer crafting items include Hinekora's Lock (foresee the next currency outcome), Soul Cores (socketable augments), Bones / Desecration crafting from Abyss (0.3.0), and Verisium plus 13 Alloy currencies from 0.5.0. 0.5.5 added 17 Soul Cores (13 Jiquani, 4 Atziri); Atmohua's, Cholotl's and Zantipi's Soul Cores now convert 40% of requirements (previously 20%).",
+              "Many orbs come in regular, Greater and Perfect tiers, each forcing a higher minimum modifier level (poe2db). Essences come in tiers and add a guaranteed mod.",
+              "Newer crafting items include Hinekora's Lock (foresee the next currency outcome), Soul Cores (socketable augments), Bones / Desecration crafting from Abyss, and Verisium plus 13 Alloy currencies. The Alloys are Runic, Adaptive, Protective, Expansive, Swift, Cyclonic, Prismatic, Mystic, Sovereign, Celestial, Transcendent, the Runebinder's and the Runefather's (poe2db). Atmohua's, Cholotl's and Zantipi's Soul Cores convert 40% of requirements (previously 20%, per the 0.5.5 notes; poe2db lists 40%).",
               "Verisium also powers Runeforging, which adds Runic Ward to armour at the Runeforging bench.",
             ],
           },
@@ -273,8 +271,8 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
         title: "Skills & Support Gems",
         content: [
           "Active skills come from Uncut Skill Gems, which drop at area level. You 'engrave' an Uncut Skill Gem to pick or upgrade a specific skill.",
-          "Support gems modify a linked skill. As of 0.3.0 the one-copy-per-character restriction was removed, and supports now carry tiers (for example Brink I/II) that set their stat ranges. Higher support tiers are gated by your Uncut Support Gem level (1, 2 or 3).",
-          "There is no '5-tier' support system: the number 5 is the socket limit - the maximum number of support gems you can link to a single skill. You add support sockets with Jeweller's Orbs (Lesser -> 3, Greater -> 4, Perfect -> 5 sockets).",
+          "Support gems modify a linked skill. Supports carry tiers (for example Brink I) that set their stat ranges (poe2db). The one-copy-per-character restriction was removed in 0.3.0.",
+          "The number 5 is the socket limit: the most support gems you can link to a single skill. Jeweller's Orbs add sockets (Lesser: 2 to 3, Greater: 3 to 4, Perfect: 4 to 5).",
         ],
         subsections: [
           {
@@ -318,8 +316,8 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
           {
             title: "Accuracy & Distance",
             content: [
-              "You gain +6 base Accuracy per character level and +6 Accuracy per Dexterity point.",
-              "Attacks take a distance penalty: there is no penalty within about 2 metres, scaling up to a maximum of around 90% less Accuracy beyond roughly 9 metres. (Older guides citing a 2-12 m window use a community approximation rather than a confirmed constant.)",
+              "You gain +6 base Accuracy per character level and +6 Accuracy per Dexterity point (poe2wiki, since 0.3.0).",
+              "Attacks take a distance penalty: there is no penalty within about 2 metres, scaling up to a maximum of around 90% less Accuracy beyond roughly 9 metres.",
               "Only attacks use accuracy and the distance penalty - spells always hit if in range.",
             ],
           },
@@ -359,7 +357,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
           "PoE2 bosses use telegraphed attacks, phases and arena hazards that test both your build and your mechanical execution.",
           "Bosses have very high ailment thresholds, so freezing or shocking them reliably requires large hits or heavy investment.",
           "Endgame culminates in pinnacle bosses: the original Arbiter of Ash and the new Arbiter of Divinity added in 0.5.0, plus each league mechanic's own pinnacle boss.",
-          "As of 0.5.5, Arbiter of Ash has Fire Resistance and Cold Vulnerability, and Arbiter of Divinity has Lightning Resistance and Fire Vulnerability, instead of All Elemental Resistances.",
+          "Since the 0.5.5 patch notes, Arbiter of Ash has Fire Resistance and Cold Vulnerability, and Arbiter of Divinity has Lightning Resistance and Fire Vulnerability, instead of All Elemental Resistances. poe2db's monster pages list the same.",
         ],
         subsections: [
           {
@@ -442,7 +440,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
             title: "Crafting Gear",
             content: [
               "Use currency orbs to craft: Transmutation/Augmentation for Magic, Alchemy/Regal for Rares, Exalted to add mods, Divine to reroll values, and Chaos to swap one mod for another.",
-              "Deterministic options include Essences (add a specific mod by tier), Alloys (guaranteed exclusive mods, 0.5.0), and Desecration/Bones crafting from Abyss.",
+              "Deterministic options include Essences (add a guaranteed mod), Alloys (add a guaranteed mod, replacing an existing one), and Desecration/Bones crafting from Abyss.",
               "Fracturing Orbs lock a desirable mod in place, and Runeforging with Verisium can add Runic Ward to armour.",
             ],
           },
@@ -511,8 +509,8 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
       {
         title: "Atlas & Waystones",
         content: [
-          "PoE2's endgame is built on Waystones and the Atlas, not PoE1-style Watchstones. Waystones are map keys consumed in the Map Device and range Tier I-XVI (I-V white, VI-X yellow, XI-XV red; T16 only by corrupting a T15 with a Vaal Orb).",
-          "As of 0.5.0, Waystones must be identified before they can be used.",
+          "PoE2's endgame is built on Waystones and the Atlas, not PoE1-style Watchstones. Waystones are map keys consumed in the Map Device and range Tier I-XVI (Tier 16 only comes from corrupting a Tier 15 Waystone, per poe2wiki).",
+          "Since 0.5.0, Waystones must be identified before they can be used (poe2wiki; no 1.0.x note removes this).",
           "Precursor Towers reveal the surrounding Atlas and let you apply Tablets to inject league mechanics into nearby maps.",
         ],
         subsections: [
@@ -521,9 +519,9 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
             content: [
               "1.0.0 rebuilt the core Atlas Passive Tree with far fewer nodes: 75 points fill it, and some difficulty nodes became optional choices. Points come only from fortress maps with icons and from quest objectives, and more are available than you need.",
               "Each league mechanic (Breach, Delirium, Abyss, Expedition, Ritual) has its own sub-tree, questline and pinnacle boss. Since 1.0.0 a league pinnacle boss awards 3 points for its sub-tree (previously 6; Expedition is unchanged).",
-              "0.5.0 added the Precursor Fortress (rises after your first Tower and culminates in the Arbiter of Ash) and Masters of the Atlas (Doryani, Hilda, Jado), each offering 12 nodes of which 4 are selectable.",
-              "Citadels are rare maps that yield Crisis Fragments toward the Burning Monolith. 0.5.0 added two new Citadel maps and bosses dropping keys to the new pinnacle, the Arbiter of Divinity.",
-              "0.5.5 made Expeditions a core Atlas mechanic, including in Standard (you can find them from Act 4 onwards in the campaign, and the Verisium Anvil unlocks with The Runeseeker quest in Act 4). In the Forbidden Rites league, which has ended, Sacred Blooms from Rituals could add the Viridian Wildwood to a cluster of Atlas Maps. A Grand Mirror's Delirium Fog now spreads to 10 Maps, reduced from 8-14 on lower-Tier Maps and 10-16 on high-Tier Maps.",
+              "Masters of the Atlas (Doryani, Hilda, Jado) each have 12 passives; once their quest is done you can select up to 4 (poe2wiki, added in 0.5.0).",
+              "Citadels are boss maps on the Atlas. They include the Copper, Iron and Stone Citadels (poe2wiki), and 0.5.0 added two more.",
+              "0.5.5 made Expeditions a core Atlas mechanic, including in Standard (you can find them from Act 4 onwards in the campaign, and the Verisium Anvil unlocks with The Runeseeker quest in Act 4, outside the Runes of Aldur league). In the Forbidden Rites league, which has ended, Sacred Blooms from Rituals could add the Viridian Wildwood to a cluster of Atlas Maps. Per the 0.5.5 notes, a Grand Mirror's Delirium Fog spreads to 10 Maps (previously 8-14 on lower-Tier Maps and 10-16 on high-Tier Maps); no 1.0.x note changes this.",
             ],
           },
         ],
@@ -553,7 +551,7 @@ export const mechanics: Record<ContentCategory, BaseContent> = {
         title: "Trading Fundamentals",
         content: [
           "Trade items on the official PoE2 trade site (pathofexile.com/trade/search/poe2), which provides search filters and a contact button that formats whispers for you.",
-          "Stackable currency can be traded through the in-game Currency Exchange. A premium stash tab is required to list items for sale.",
+          "Stackable currency can be traded through the in-game Currency Exchange.",
           "Prices are player-driven and reset each league, so price-check against current listings rather than fixed ratios.",
         ],
         subsections: [

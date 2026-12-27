@@ -11,10 +11,7 @@ import { cn } from "~/utils/cn";
 
 const subNavLinks = [
   { href: "/news", label: "Latest" },
-  { href: "/news?category=event", label: "Events" },
-  { href: "/news?category=update", label: "Updates" },
-  { href: "/news?category=announcement", label: "Announcements" },
-  { href: "/news?category=community", label: "Community" },
+  { href: "/news?category=announcements", label: "Announcements" },
   { href: "/news/patch-notes", label: "Patch Notes" },
 ];
 

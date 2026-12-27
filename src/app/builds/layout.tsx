@@ -4,22 +4,20 @@ import { JsonLd } from "~/components/seo/JsonLd";
 
 import { toolJsonLd } from "~/utils/metadata";
 
-const title = "POE2 Early Access Ladder Archive: Top 1000 Class Distribution (Feb 2025)";
+const title = "PoE2 Ascendancy Popularity: Class Distribution by League";
 const description =
-  "Archived class distribution among Path of Exile 2's top 1000 players in Standard, Hardcore, SSF and HC SSF, from one ladder snapshot taken February 27, 2025 during Early Access (0.1.x). Not the current meta.";
+  "Which Path of Exile 2 ascendancies are most played this season in softcore, hardcore, SSF and HC SSF, from the characters poe.ninja has indexed. Refreshed every few hours; not the official ladder.";
 
 export const metadata: Metadata = {
   title,
   description,
   keywords: [
-    "poe2 ladder",
-    "poe2 ladder archive",
-    "poe2 early access ladder",
-    "poe2 class distribution",
     "poe2 ascendancy popularity",
-    "poe2 0.1 ladder",
-    "poe2 hardcore ladder",
-    "poe2 ssf ladder",
+    "poe2 class distribution",
+    "poe2 most played class",
+    "poe2 meta",
+    "poe2 hardcore classes",
+    "poe2 ssf classes",
   ],
   alternates: { canonical: "/builds" },
   openGraph: {
@@ -45,10 +43,10 @@ export default function BuildsLayout({ children }: { children: React.ReactNode }
     <>
       <JsonLd
         data={toolJsonLd(
-          { title: "POE2 Early Access Ladder Archive", description, path: "/builds" },
+          { title: "PoE2 Ascendancy Popularity", description, path: "/builds" },
           [
             { name: "Home", path: "/" },
-            { name: "Ladder Archive", path: "/builds" },
+            { name: "Ascendancy Popularity", path: "/builds" },
           ]
         )}
       />

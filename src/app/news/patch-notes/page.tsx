@@ -54,8 +54,8 @@ export default async function PatchNotesPage({ searchParams }: PageProps) {
 
     // Convert pagination params
     const queryParams: NewsQueryParams = {
-      page: params.page ? parseInt(params.page) : 1,
-      itemsPerPage: params.itemsPerPage ? parseInt(params.itemsPerPage) : 10,
+      page: Math.max(1, parseInt(params.page ?? "") || 1),
+      itemsPerPage: Math.min(50, Math.max(1, parseInt(params.itemsPerPage ?? "") || 10)),
       type: "patch-note",
     };
 

@@ -1,9 +1,8 @@
-"use client";
-
 import { type AscendancyWithMeta, ascendanciesWithMeta } from "~/lib/ascendancies/data";
 import { guidesWithMeta } from "~/lib/guides/data";
 import { mechanicsWithMeta } from "~/lib/mechanics/data";
 import { NewsService } from "~/services/news-service";
+import { getNewsUrl } from "~/utils/newsUrl";
 import type { NewsPost } from "~/types/news";
 
 export type SearchSection =
@@ -45,6 +44,8 @@ function preprocessText(text: string): string {
 function calculateRelevance(text: string, query: string, context?: string): number {
   const normalizedText = preprocessText(text);
   const normalizedQuery = preprocessText(query);
+  // Every text starts with "", so a symbol-only query would match everything.
+  if (!normalizedQuery.trim()) return 0;
   const queryWords = normalizedQuery.split(" ");
 
   let score = 0;
@@ -62,16 +63,21 @@ function calculateRelevance(text: string, query: string, context?: string): numb
       normalizedText.split(" ").some((textWord) => {
         // Exact word match
         if (textWord === word) return true;
-        // Fuzzy match (allow 1-2 character differences)
-        return levenshteinDistance(textWord, word) <= 2;
+        // Fuzzy match. On short words two edits match almost anything ("fire" and "wide").
+        const edits = word.length >= 8 ? 2 : word.length >= 5 ? 1 : 0;
+        return (
+          edits > 0 &&
+          Math.abs(textWord.length - word.length) <= edits &&
+          levenshteinDistance(textWord, word) <= edits
+        );
       })
     );
 
     score += matchingWords.length * 20;
   }
 
-  // Boost scores based on context
-  if (context) {
+  // Boost scores based on context; a boost alone is not a match
+  if (context && score > 0) {
     const normalizedContext = context.toLowerCase();
     if (normalizedContext.includes("title")) score += 40;
     if (normalizedContext.includes("patch")) score += 30;
@@ -160,6 +166,9 @@ export type SearchOptions = {
   limit?: number;
 };
 
+const htmlText = (html: string) =>
+  html.replace(/<style[^>]*>[\s\S]*?<\/style>/gi, " ").replace(/<[^>]*>/g, " ");
+
 export async function searchContent(
   query: string,
   options: SearchOptions = {}
@@ -176,7 +185,7 @@ export async function searchContent(
       const patchNoteResults = patchNotes.items
         .map((note: NewsPost) => {
           // Extract text content from HTML for searching
-          const plainContent = note.content.replace(/<[^>]*>/g, " ");
+          const plainContent = htmlText(note.content);
           const matches = searchInContent(
             {
               title: note.title,
@@ -192,7 +201,7 @@ export async function searchContent(
             title: note.title,
             description: plainContent.split("\n")[0], // First paragraph as description
             matches,
-            url: NewsService.getNewsUrl(note),
+            url: getNewsUrl(note),
             section: "patch-notes" as const,
             relevance: relevance * 1.5, // Boost patch notes relevance
           };
@@ -267,9 +276,11 @@ export async function searchContent(
     try {
       const allNews = await NewsService.getLatestNews({ itemsPerPage: Number.MAX_SAFE_INTEGER });
       const newsResults = allNews.items
+        // An unscoped search already listed the patch notes above.
+        .filter((news) => section === "news" || news.type !== "patch-note")
         .map((news: NewsPost) => {
           // Extract text content from HTML for searching
-          const plainContent = news.content.replace(/<[^>]*>/g, " ");
+          const plainContent = htmlText(news.content);
           const matches = searchInContent(
             {
               title: news.title,
@@ -285,7 +296,7 @@ export async function searchContent(
             title: news.title,
             description: plainContent.split("\n")[0], // First paragraph as description
             matches,
-            url: NewsService.getNewsUrl(news),
+            url: getNewsUrl(news),
             section: "news" as const,
             relevance,
           };
@@ -356,7 +367,7 @@ export async function searchContent(
         title: buildPlannerContent.title,
         description: buildPlannerContent.description,
         matches,
-        url: "/build-planner",
+        url: "/build-planner/equipment",
         section: "build-planner" as const,
         relevance,
       });
@@ -421,7 +432,7 @@ export async function searchContent(
         title: dpsCalcContent.title,
         description: dpsCalcContent.description,
         matches,
-        url: "/dps-calc",
+        url: "/calculators/dps",
         section: "dps-calc" as const,
         relevance,
       });

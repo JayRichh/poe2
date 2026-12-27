@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${ascendancy.title} Ascendancy · POE2`,
       description,
       type: "article",
-      images: [`/ascendancies/${ascendancyClass}.webp`],
+      images: [`/ascendancies/${ascendancyClass.replace(/-/g, "")}.webp`],
     },
   };
 }

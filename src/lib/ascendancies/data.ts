@@ -476,8 +476,8 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
   },
 };
 
-// Only the eight launch (0.1.0) ascendancies ship with hero art under
-// /public/ascendancies; newer ascendancies fall back to a placeholder in the UI.
+// Hero art under /public/ascendancies (source in its README). Files are named by the
+// skill tree's image slug: the id without hyphens.
 const ASCENDANCIES_WITH_ART = new Set<AscendancyClass>([
   "warbringer",
   "titan",
@@ -491,6 +491,20 @@ const ASCENDANCIES_WITH_ART = new Set<AscendancyClass>([
   "acolyte",
   "stormweaver",
   "chronomancer",
+  "lich",
+  "master-at-arms",
+  "knight",
+  "assassin",
+  "infiltrator",
+  "smith-of-kitava",
+  "disciple-of-varashta",
+  "amazon",
+  "spirit-walker",
+  "ritualist",
+  "tactician",
+  "martial-artist",
+  "oracle",
+  "shaman",
 ]);
 
 export const ascendanciesWithMeta: AscendancyWithMeta[] = (
@@ -498,7 +512,7 @@ export const ascendanciesWithMeta: AscendancyWithMeta[] = (
 ).map(([id, data]) => ({
   ...data,
   id,
-  image: ASCENDANCIES_WITH_ART.has(id) ? `/ascendancies/${id}.webp` : undefined,
+  image: ASCENDANCIES_WITH_ART.has(id) ? `/ascendancies/${id.replace(/-/g, "")}.webp` : undefined,
 }));
 
 export const ascendanciesByBaseClass: { base: BaseClass; ascendancies: AscendancyWithMeta[] }[] =

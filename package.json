@@ -6,13 +6,12 @@
     "node": "22.x"
   },
   "scripts": {
-    "scrape": "npm run scrape:notes && npm run scrape:ladder",
+    "scrape": "npm run scrape:notes",
     "scrape:notes": "ts-node --project scripts/tsconfig.json src/scripts/scrape-patch-notes.ts",
     "scrape:items": "ts-node --project scripts/tsconfig.json scripts/scrape-all-items.ts",
     "scrape:skills": "ts-node --project scripts/tsconfig.json src/scripts/scrape-skills.ts",
     "scrape:keywords": "ts-node --project scripts/tsconfig.json src/scripts/scrape-keywords.ts",
-    "scrape:currency": "node scripts/scrape-currency-prices.mjs",
-    "scrape:ladder": "ts-node --project scripts/tsconfig.json src/scripts/scrape-ladder-stats.ts",
+    "check:images": "node scripts/check-remote-images.mjs",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
@@ -22,7 +21,8 @@
     "build:fix": "next lint --fix && prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
     "test": "vitest run",
     "test:e2e:passive-tree": "node scripts/e2e-passive-tree.mjs",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "scrape:ninja": "ts-node --project scripts/tsconfig.json scripts/refresh-ninja-data.ts"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^17.0.0",
@@ -42,7 +42,6 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.0.4",
     "framer-motion": "^11.11.17",
-    "isomorphic-dompurify": "^2.19.0",
     "lodash.debounce": "^4.0.8",
     "lodash.throttle": "^4.1.1",
     "lucide-react": "^0.460.0",
@@ -57,6 +56,7 @@
     "rehype-raw": "^7.0.0",
     "rehype-sanitize": "^6.0.0",
     "remark-gfm": "^4.0.0",
+    "sanitize-html": "^2.19.0",
     "tailwind-merge": "^2.5.4",
     "uuid": "^11.0.4",
     "zod": "^4.6.7"
@@ -70,6 +70,7 @@
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@types/sanitize-html": "^2.16.2",
     "@types/uuid": "^10.0.0",
     "@typescript-eslint/eslint-plugin": "^8.15.0",
     "@typescript-eslint/parser": "^8.15.0",
@@ -93,9 +94,6 @@
       "postcss": "^8.5.23"
     },
     "parse5": "^8.1.1",
-    "postcss-selector-parser": "^6.1.6",
-    "jsdom": {
-      "parse5": "^7.2.1"
-    }
+    "postcss-selector-parser": "^6.1.6"
   }
 }
