@@ -59,7 +59,7 @@ const features: Feature[] = [
       from: "#B87839",
       to: "#7D3E11",
     },
-    items: ["Latest updates", "Community announcements", "Event schedules", "Marketplace pricing"],
+    items: ["Latest updates", "Patch notes", "Community announcements", "Version timeline"],
   },
   {
     href: "/skill-tree",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getCurrencyByName, groupCurrencies } from "./utils";
+import { formatAmount, getCurrencyByName, groupCurrencies } from "./utils";
 
 describe("groupCurrencies", () => {
   const grouped = groupCurrencies();
@@ -15,11 +15,15 @@ describe("groupCurrencies", () => {
     ]);
   });
 
-  it("buckets currencies into the correct group by name", () => {
+  it("buckets currencies into the correct group", () => {
     expect(grouped.catalysts.every((c) => c.name.includes("Catalyst"))).toBe(true);
-    expect(grouped.distilled.every((c) => c.name.includes("Distilled"))).toBe(true);
-    expect(grouped.essences.every((c) => c.name.includes("Essence"))).toBe(true);
-    expect(grouped.omens.every((c) => c.name.includes("Omen"))).toBe(true);
+    expect(grouped.distilled.every((c) => c.name.includes("Liquid"))).toBe(true);
+    const names = (k: keyof typeof grouped) => grouped[k].map((c) => c.name);
+    expect(names("essences")).toContain("Perfect Essence of Haste");
+    expect(names("omens")).toContain("Omen of Whittling");
+    expect(names("distilled")).toContain("Liquid Despair");
+    // Distilled Emotions were renamed Liquid Emotions: no stale names remain.
+    expect(Object.values(grouped).flat().some((c) => c.name.startsWith("Distilled"))).toBe(false);
   });
 
   it("tags each grouped currency with its own group key", () => {
@@ -28,12 +32,11 @@ describe("groupCurrencies", () => {
     }
   });
 
-  it("only includes priced basic currencies (those with a known value and image)", () => {
-    expect(grouped.basic.length).toBeGreaterThan(0);
-    // Every basic entry must have a positive value (filtered to priced currencies).
-    expect(grouped.basic.every((c) => c.value > 0)).toBe(true);
-    // Known priced basics are present.
+  it("lists priced basics with a value and unpriced items with none", () => {
     const names = grouped.basic.map((c) => c.name);
+    expect(grouped.basic.find((c) => c.name === "Chaos Orb")?.value).toBe(1);
+    expect(names).toContain("Perfect Exalted Orb");
+    expect(grouped.basic.find((c) => c.name === "Gold Key")?.value).toBe(0);
     expect(names).toContain("Chaos Orb");
     expect(names).toContain("Divine Orb");
     expect(names).toContain("Mirror of Kalandra");
@@ -56,6 +59,15 @@ describe("groupCurrencies", () => {
   });
 });
 
+describe("formatAmount", () => {
+  it("keeps sub-chaos values readable and rounds large ones", () => {
+    expect(formatAmount(0.0667)).toBe("0.0667");
+    expect(formatAmount(25.13)).toBe("25.1");
+    expect(formatAmount(53275.6)).toBe("53,276");
+    expect(formatAmount(0)).toBe("0");
+  });
+});
+
 describe("getCurrencyByName", () => {
   it("finds a known basic currency and returns its priced value", () => {
     const chaos = getCurrencyByName("Chaos Orb");
@@ -67,7 +79,7 @@ describe("getCurrencyByName", () => {
   it("finds the highest-value basic currency", () => {
     const mirror = getCurrencyByName("Mirror of Kalandra");
     expect(mirror).toBeDefined();
-    expect(mirror?.value).toBe(36000);
+    expect(mirror?.value).toBeGreaterThan(getCurrencyByName("Divine Orb")?.value ?? Infinity);
   });
 
   it("returns undefined for an unknown currency name", () => {

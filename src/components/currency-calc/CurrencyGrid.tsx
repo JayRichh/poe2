@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 
 import { Input } from "~/components/ui/Input";
 
-import { CurrencyGroup, groupCurrencies } from "~/lib/currencies/utils";
+import { type CurrencyGroup, formatAmount, groupCurrencies } from "~/lib/currencies/utils";
 
 import { CurrencyIcon } from "./CurrencyIcon";
 
@@ -20,7 +20,7 @@ const GROUP_LABELS: Record<CurrencyGroup, { title: string; description: string }
     description: "Enhance specific modifier types on rings and amulets",
   },
   distilled: {
-    title: "Distilled Emotions",
+    title: "Liquid Emotions",
     description: "Special currency for instilling amulets with unique properties",
   },
   essences: {
@@ -102,9 +102,9 @@ export function CurrencyGrid() {
                     <h3 className="font-medium text-base leading-tight mb-2 line-clamp-2">
                       {currency.name}
                     </h3>
-                    {group === "basic" && currency.value && (
+                    {currency.value > 0 && (
                       <div className="inline-flex items-center px-2 py-1 rounded-full bg-primary/10 text-primary">
-                        <span className="text-sm font-medium">{currency.value}c</span>
+                        <span className="text-sm font-medium">{formatAmount(currency.value)}c</span>
                       </div>
                     )}
                   </div>

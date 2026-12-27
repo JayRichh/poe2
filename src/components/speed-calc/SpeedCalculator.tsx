@@ -66,7 +66,7 @@ export function SpeedCalculator() {
                 onChange={(e) => setBaseRunSpeed(Number(e.target.value))}
               />
               <Text variant="caption" color="secondary">
-                Use 100 to read the result as a percentage of base. PoE2 0.5.x does not publish a
+                Use 100 to read the result as a percentage of base. PoE2 does not publish a
                 single numeric base run speed — enter your own units if you have them.
               </Text>
             </div>

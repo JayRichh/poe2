@@ -1,7 +1,7 @@
 /**
  * PoE2 Speed engine — movement speed and attack/cast speed.
  *
- * Grounded in `docs/poe2-2026-reference.md` (Data: 0.5.x). The reference doc
+ * Grounded in `docs/poe2-2026-reference.md` (reference doc is mid-2026 0.5.x; no 1.0.x speed rule contradicts it). The reference doc
  * confirms two things this engine relies on:
  *
  *   1. Movement-speed "% increased / reduced" stacks ADDITIVELY into a single
@@ -16,7 +16,7 @@
  *
  * What this engine deliberately does NOT do: invent base numbers. The reference
  * doc does not publish authoritative per-weapon base attack speed or a global
- * base run-speed value for 0.5.x, so those are CALLER-SUPPLIED inputs. The
+ * base run-speed value for 1.0.x, so those are CALLER-SUPPLIED inputs. The
  * engine only does the math the doc confirms.
  */
 
@@ -36,7 +36,7 @@ export interface SpeedModifier {
 
 export interface MovementSpeedParams {
   /**
-   * Base run speed. PoE2 0.5.x does not publish a single authoritative numeric
+   * Base run speed. PoE2 does not publish a single authoritative numeric
    * base run-speed value, so this is caller-supplied. Use 100 to read the
    * result as a percentage of base, or plug in your own units.
    */
@@ -85,7 +85,7 @@ export function computeMovementSpeed(params: MovementSpeedParams): MovementSpeed
 
 export interface ActionSpeedParams {
   /**
-   * Base attacks/casts per second (APS). Caller-supplied: PoE2 0.5.x weapon /
+   * Base attacks/casts per second (APS). Caller-supplied: PoE2 weapon /
    * skill base APS is not published as authoritative data in the reference doc,
    * so the user reads it off their own weapon/skill (e.g. a weapon's "Attacks
    * per Second" line, or a spell's base cast rate).

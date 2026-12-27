@@ -18,14 +18,13 @@ const CORRECTED_FROM_NOTES = `0.5.x + ${GAME_VERSION} patch notes`;
  */
 export const DATA_VERSION = {
   skillTree: treeVersion.gameVersion,
-  /** Roster from the official tree export; older descriptions date from 0.5.x. */
-  ascendancies: `${GAME_VERSION} roster`,
-  /** Ascendancy descriptions written before 1.0 were last checked against this version. */
-  ascendancyDescriptions: "0.5.x",
+  /** Roster and descriptions checked against the official tree export. */
+  ascendancies: GAME_VERSION,
   mechanics: CORRECTED_FROM_NOTES,
   guides: CORRECTED_FROM_NOTES,
-  speedCalculator: "0.5.x",
-  currencyCalculator: "0.1.x",
+  speedCalculator: GAME_VERSION,
+  /** Item list only; prices carry their own date in src/lib/currencies/prices.json. */
+  currencyCalculator: GAME_VERSION,
   /**
    * items.json scraped 2026-12-26 UTC from poe2db.tw (home page names Version 1.0.1). Every
    * category carries its poe2db source and scrapedAt. Strongbox kept its 2026-12-12 rows.

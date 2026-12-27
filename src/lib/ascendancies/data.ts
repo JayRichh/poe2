@@ -1,21 +1,16 @@
 // Path of Exile 2 ascendancy data. Roster: the official 1.0.0 passive tree export
 // (grindinggear/poe2-skilltree-export tag 1.0.0) lists 10 base classes with 26
 // ascendancies plus the Abyssal Lich variant. Marauder and Templar have no
-// ascendancies in that export and are excluded. Descriptions of the 0.5.x
-// ascendancies come from docs/poe2-2026-reference.md; the 1.0.0 additions
-// (Duelist, Shadow and their ascendancies) use only notable names and class
-// attributes from the export, plus forum thread 4022027 for the Infiltrator.
+// ascendancies in that export and are excluded. Descriptions were rechecked against
+// the notables in public/data/nodes.json and nodes_desc.json (tree 1.0.1).
 
-import { DATA_VERSION, FULL_RELEASE_VERSION } from "~/config/game-version";
+import { DATA_VERSION, GAME_VERSION } from "~/config/game-version";
 
 export const POE2_DATA_VERSION = DATA_VERSION.ascendancies;
 
-/**
- * Game version an ascendancy's text was checked against (issue #49): the 1.0 additions
- * were written from the 1.0 export; the older descriptions date from 0.5.x.
- */
-export function descriptionVersion(ascendancy: Pick<Ascendancy, "introduced">): string {
-  return ascendancy.introduced === FULL_RELEASE_VERSION ? FULL_RELEASE_VERSION : DATA_VERSION.ascendancyDescriptions;
+/** Game version the ascendancy descriptions were checked against (issue #49). */
+export function descriptionVersion(): string {
+  return GAME_VERSION;
 }
 
 /** Key features and mechanics that name a damage type, for the card's damage line. */
@@ -180,33 +175,33 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "warrior",
     introduced: "0.1.0",
     description:
-      "A totem and warcry Warrior who buffs themselves and the battlefield, channelling ancestral power into heavy melee combat.",
-    playstyle: "Warcry- and totem-supported melee bruiser",
-    keyFeatures: ["Warcry empowerment", "Totem support", "Strength-based durability", "Melee slams"],
-    mechanics: ["Warcry effects", "Totem placement", "Armour and life scaling"],
-    buildTypes: ["Warcry Slammer", "Totem Warrior", "Tanky Melee"],
+      "A Warrior who fights with Warcries, Totems and a Shield. Warcaller's Bellow makes Warcries explode Corpses, Answered Call adds a Totem and triggers Ancestral Spirits, and Wooden Wall sends part of the damage you take to your nearest Totem. Imploding Impacts lets you break Armour below zero.",
+    playstyle: "Warcry, Totem and Shield bruiser",
+    keyFeatures: ["Warcaller's Bellow", "Answered Call", "Imploding Impacts", "Turtle Charm"],
+    mechanics: ["Warcries", "Totems", "Armour Break", "Block"],
+    buildTypes: ["Warcry Slammer", "Totem Warrior"],
   },
   titan: {
     title: "Titan",
     baseClass: "warrior",
     introduced: "0.1.0",
     description:
-      "A defensive juggernaut Warrior built around armour, stun and raw physical force, excelling at face-tanking and heavy weapon strikes.",
-    playstyle: "Tanky physical melee with strong defences",
-    keyFeatures: ["Armour stacking", "Physical damage", "Stun and knockback", "High survivability"],
-    mechanics: ["Armour-based mitigation", "Stun buildup", "Heavy hits"],
-    buildTypes: ["Armour Tank", "Two-Handed Slammer", "Stun Build"],
+      "A Warrior built around Slam Skills and size. Earthbreaker gives Slams a chance to cause an Aftershock, Ancestral Empowerment boosts every second Slam and Crushing Impacts adds damage against Heavy Stunned enemies. Stone Skin and Mysterious Lineage raise Body Armour and maximum Life.",
+    playstyle: "Slow, durable Slam attacker",
+    keyFeatures: ["Earthbreaker", "Ancestral Empowerment", "Crushing Impacts", "Stone Skin"],
+    mechanics: ["Aftershocks", "Heavy Stun", "Armour and Life"],
+    buildTypes: ["Two-Handed Slammer", "Stun Build"],
   },
   "smith-of-kitava": {
     title: "Smith of Kitava",
     baseClass: "warrior",
     introduced: "0.2.0",
     description:
-      "A Warrior ascendancy added in Dawn of the Hunt, themed around forging and animating gear, with a focus on weapon-smithing synergies and durable melee combat.",
-    playstyle: "Crafting-themed durable melee Warrior",
-    keyFeatures: ["Equipment-focused bonuses", "Strength-based defence", "Melee weapon scaling"],
-    mechanics: ["Gear-driven modifiers", "Armour and life synergies"],
-    buildTypes: ["Weapon Smith", "Defensive Melee"],
+      "A Warrior ascendancy added in Dawn of the Hunt centred on Body Armour. Most notables add bonuses granted by your Body Armour, Smith's Masterwork requires a Normal Body Armour, and the skills Manifest Weapon and Temper Weapon come from Living Weapon and Against the Anvil.",
+    playstyle: "Body Armour-focused Warrior",
+    keyFeatures: ["Smith's Masterwork", "Living Weapon", "Against the Anvil", "Fire Resistance sharing"],
+    mechanics: ["Body Armour bonuses", "Thorns", "Fire Resistance"],
+    buildTypes: ["Body Armour Melee"],
   },
 
   // ----- Witch -----
@@ -215,21 +210,21 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "witch",
     introduced: "0.1.0",
     description:
-      "A fire- and demon-themed Witch who summons an Infernal Hound and channels hellfire, trading life management for powerful burning and chaos damage.",
-    playstyle: "Aggressive fire/chaos caster and summoner",
-    keyFeatures: ["Fire and chaos damage", "Infernal Hound minion", "Demonic empowerment", "Life-as-fuel mechanics"],
-    mechanics: ["Fire damage scaling", "Minion synergy", "Ignite and burning"],
-    buildTypes: ["Fire Caster", "Minion Summoner", "Ignite DoT"],
+      "A Witch who trades Life for demonic power. Loyal Hellhound summons an Infernal Hound, Demonic Possession grants Demon Form and Pyromantic Pact adds extra Fire damage. Beidat's Will, Gaze and Hand each reserve Life for Spirit, Mana or Energy Shield.",
+    playstyle: "Fire caster and minion summoner",
+    keyFeatures: ["Loyal Hellhound", "Demonic Possession", "Pyromantic Pact", "Beidat's Will"],
+    mechanics: ["Extra Fire damage", "Infernal Hounds", "Life reservation"],
+    buildTypes: ["Fire Caster", "Minion Summoner"],
   },
   bloodmage: {
     title: "Blood Mage",
     baseClass: "witch",
     introduced: "0.1.0",
     description:
-      "A high-risk Witch who pays for spells with life instead of mana via the Sanguimancy mechanic, leaning into life-cost casting and blood-themed bonuses.",
-    playstyle: "Life-cost spellcaster trading safety for power",
-    keyFeatures: ["Life-cost casting (Sanguimancy)", "Spell damage scaling", "Blood-themed bonuses"],
-    mechanics: ["Life paid for skills", "Recovery management", "Spell power scaling"],
+      "A Witch who pays for skills with Life. Sanguimancy adds a Life cost equal to the Mana cost and grants Life Remnants, Vitality Siphon leeches Spell damage as Life and Sunder the Flesh sets the base Critical Hit Chance of Spells to 15%. Crimson Power turns Body Armour Energy Shield into extra Life.",
+    playstyle: "Life-cost spellcaster",
+    keyFeatures: ["Sanguimancy", "Vitality Siphon", "Sunder the Flesh", "Crimson Power"],
+    mechanics: ["Life costs", "Life Leech", "Spell Critical Hits"],
     buildTypes: ["Life-Cost Caster", "Crit Spellcaster"],
   },
   lich: {
@@ -237,11 +232,11 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "witch",
     introduced: "0.2.0",
     description:
-      "A Witch ascendancy added in Dawn of the Hunt focused on chaos, energy shield and undeath. An unlockable Abyssal Lich variant swaps several notables for a darker, Abyss-themed playstyle (it is a variant, not a separate ascendancy).",
-    playstyle: "Energy-shield and chaos-focused caster",
-    keyFeatures: ["Energy shield scaling", "Chaos damage", "Abyssal Lich variant"],
-    mechanics: ["Energy shield synergies", "Chaos and DoT scaling"],
-    buildTypes: ["Energy Shield Caster", "Chaos DoT"],
+      "A Witch ascendancy added in Dawn of the Hunt built on curses, Mana and Energy Shield. Notables give Curses infinite Duration, grant Unholy Might, let Spells consume Power Charges for more damage, let you socket a Jewel in the Phylactery and stop your Life from changing while you have Energy Shield. An unlockable Abyssal Lich variant swaps several notables (it is a variant, not a separate ascendancy).",
+    playstyle: "Curse and Energy Shield caster",
+    keyFeatures: ["Incessant Cacophony", "Necromantic Conduit", "Crystalline Phylactery", "Eternal Life"],
+    mechanics: ["Curses", "Unholy Might", "Energy Shield sacrifice"],
+    buildTypes: ["Curse Caster"],
   },
 
   // ----- Ranger -----
@@ -250,22 +245,22 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "ranger",
     introduced: "0.1.0",
     description:
-      "A precision bow Ranger specialising in projectiles, accuracy and mobility, shredding packs and bosses from range.",
-    playstyle: "Mobile ranged projectile specialist",
-    keyFeatures: ["Projectile mastery", "Accuracy and crit", "High mobility", "Bow scaling"],
-    mechanics: ["Projectile behaviour", "Distance scaling", "Movement speed"],
-    buildTypes: ["Bow Crit", "Projectile Clearer", "Lightning Arrow"],
+      "A Ranger who fires more projectiles and moves faster. Endless Munitions adds a Projectile to Skills, Gathering Winds grants Tailwind on Skill use and Avidity and Thrilling Chase strengthen Frenzy Charges. Bullseye applies Critical Weakness when you consume a Mark.",
+    playstyle: "Mobile projectile specialist",
+    keyFeatures: ["Endless Munitions", "Gathering Winds", "Mirage Deadeye", "Bullseye"],
+    mechanics: ["Extra Projectiles", "Tailwind", "Frenzy Charges", "Marks"],
+    buildTypes: ["Bow Crit", "Projectile Clearer"],
   },
   pathfinder: {
     title: "Pathfinder",
     baseClass: "ranger",
     introduced: "0.1.0",
     description:
-      "A flask- and poison-focused Ranger who turns flasks into a sustained engine of damage and utility, excelling with chaos and elemental ailments.",
-    playstyle: "Flask-driven hybrid with poison/ailment focus",
-    keyFeatures: ["Flask mastery", "Poison and ailments", "Sustained utility"],
-    mechanics: ["Flask uptime", "Poison scaling", "Ailment application"],
-    buildTypes: ["Poison Build", "Flask Sustain", "Ailment Stacker"],
+      "A Ranger of poisons, flasks and movement. Overwhelming Toxicity doubles how many of your Poisons can affect a target, Enduring Elixirs keeps Life Flask effects running at full Life and Relentless Pursuit stops Slows affecting your speed. Path of the Warrior or Sorceress opens a second starting point on the passive tree.",
+    playstyle: "Poison and flask Ranger",
+    keyFeatures: ["Overwhelming Toxicity", "Enduring Elixirs", "Sustainable Practices", "Relentless Pursuit"],
+    mechanics: ["Poison stacking", "Life Flasks", "Movement"],
+    buildTypes: ["Poison Build", "Flask Sustain"],
   },
 
   // ----- Mercenary -----
@@ -274,21 +269,21 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "mercenary",
     introduced: "0.1.0",
     description:
-      "A Mercenary who hunts casters and the supernatural, mixing crossbow fire with anti-magic and suppression tools for strong single-target and survivability.",
-    playstyle: "Crossbow hybrid with anti-caster utility",
-    keyFeatures: ["Crossbow damage", "Suppression and debuffs", "Physical and elemental scaling"],
-    mechanics: ["Crossbow ammunition", "Debuff application"],
-    buildTypes: ["Crossbow DPS", "Suppression Build"],
+      "A Mercenary ascendancy built on breaking enemy Concentration: Witchbane and No Mercy reward damaging it, Obsessive Rituals grants Sorcery Ward, and Judge, Jury, and Executioner grants Decimating Strike. Pitiless Killer adds Culling Strike and Weapon Master converts 100 Passive Skill Points to Weapon Set points.",
+    playstyle: "Concentration-breaking executioner",
+    keyFeatures: ["Witchbane", "Sorcery Ward", "Pitiless Killer", "Weapon Master"],
+    mechanics: ["Enemy Concentration", "Culling Strike", "Corpse explosions"],
+    buildTypes: ["Culling Hunter"],
   },
   gemling: {
     title: "Gemling Legionnaire",
     baseClass: "mercenary",
     introduced: "0.1.0",
     description:
-      "A Mercenary fused with skill gems, gaining enhanced gem quality and attribute flexibility that lets builds push gem-driven scaling and meet tough requirements.",
-    playstyle: "Gem-scaling, attribute-flexible hybrid",
-    keyFeatures: ["Enhanced gem quality", "Attribute flexibility", "Versatile scaling"],
-    mechanics: ["Gem bonuses", "Attribute conversion"],
+      "A Mercenary fused with skill gems. Advanced Thaumaturgy gives Gem Quality an additional effect, Integrated Efficiency and Thaumaturgical Infusion reward the colours of your Support Gems, and Adaptive Capability lets your highest Attribute meet Gem requirements.",
+    playstyle: "Gem-scaling hybrid",
+    keyFeatures: ["Advanced Thaumaturgy", "Integrated Efficiency", "Adaptive Capability", "Enhanced Effectiveness"],
+    mechanics: ["Gem Quality", "Support Gem colours", "Attributes"],
     buildTypes: ["Gem-Scaling Attacker", "Hybrid Caster"],
   },
   tactician: {
@@ -296,11 +291,11 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "mercenary",
     introduced: "0.2.0",
     description:
-      "A Mercenary ascendancy added in Dawn of the Hunt focused on team-fight tactics, banners and battlefield control alongside crossbow combat.",
-    playstyle: "Support-leaning crossbow Mercenary",
-    keyFeatures: ["Battlefield control", "Crossbow combat", "Utility buffs"],
-    mechanics: ["Tactical buffs", "Crossbow ammunition"],
-    buildTypes: ["Crossbow Support", "Control Build"],
+      "A Mercenary ascendancy built on Totems, Banners and Allies. Unleash Hell! grants Supporting Fire, Cannons, Ready! adds a Totem that fires when you fire a Projectile Attack, Whoever Pays Best builds Glory on Banners and Right Where We Want Them lets Projectile damage Pin enemies.",
+    playstyle: "Totem, Banner and Pin Mercenary",
+    keyFeatures: ["Unleash Hell!", "Cannons, Ready!", "Whoever Pays Best", "Right Where We Want Them"],
+    mechanics: ["Totems", "Glory", "Pinned enemies"],
+    buildTypes: ["Totem Support"],
   },
 
   // ----- Monk -----
@@ -309,33 +304,33 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "monk",
     introduced: "0.1.0",
     description:
-      "A Monk who channels elemental power and power charges through quarterstaff combos, converting damage and weaving fast elemental melee strikes.",
-    playstyle: "Fast elemental quarterstaff combatant",
-    keyFeatures: ["Power charges", "Elemental conversion", "Combo strikes", "High attack speed"],
-    mechanics: ["Charge generation", "Damage conversion", "Combo skills"],
-    buildTypes: ["Elemental Monk", "Power-Charge Striker"],
+      "A Monk who gains extra Lightning and Cold damage (I am the Thunder..., I am the Blizzard...), triggers Elemental Expression on Melee Critical Hits, ignores enemy Elemental Resistances with Critical Hits and grants Meditate and Unbound Avatar. Armour Physical Damage Reduction uses combined Armour and Evasion.",
+    playstyle: "Elemental quarterstaff combatant",
+    keyFeatures: ["Extra Lightning and Cold damage", "Elemental Expression", "Meditate", "Unbound Avatar"],
+    mechanics: ["Critical Hits ignoring resistances", "Meta Skills", "Spirit from Energy Shield"],
+    buildTypes: ["Elemental Monk"],
   },
   acolyte: {
     title: "Acolyte of Chayula",
     baseClass: "monk",
     introduced: "0.1.0",
     description:
-      "A Monk devoted to the Beast Chayula, leaning into chaos damage, darkness and Chayula's blessings to convert and sustain through dangerous fights.",
+      "A Monk devoted to the Beast Chayula. Notables grant Keeper of the Flame, Void Illusion, Archon of Chayula, Herald of Chayula and Into the Breach, and add Chaos Resistance, Chaos leech and stronger Remnants.",
     playstyle: "Chaos-focused martial caster-hybrid",
-    keyFeatures: ["Chaos damage", "Darkness as a defensive resource", "Chayula's blessings"],
-    mechanics: ["Chaos scaling", "Darkness sustain"],
-    buildTypes: ["Chaos Monk", "Darkness Tank"],
+    keyFeatures: ["Keeper of the Flame", "Archon of Chayula", "Herald of Chayula", "Chayula's Gift"],
+    mechanics: ["Chaos damage and resistance", "Remnants"],
+    buildTypes: ["Chaos Monk"],
   },
   "martial-artist": {
     title: "Martial Artist",
     baseClass: "monk",
     introduced: "0.5.0",
     description:
-      "A Monk ascendancy added in Return of the Ancients (0.5.0) centred on unarmed and quarterstaff martial combat, combos and rapid melee execution.",
-    playstyle: "Combo-driven melee Monk",
-    keyFeatures: ["Combo melee scaling", "High attack speed", "Martial-arts mechanics"],
-    mechanics: ["Combo chains", "Melee strike synergies"],
-    buildTypes: ["Combo Striker", "Unarmed/Staff Melee"],
+      "A Monk ascendancy added in Return of the Ancients (0.5.0). Hollow Form, Hollow Resonance and Hollow Focus Techniques grant skills, Runic Meridians adds Rune-only tattoo sockets, Way of the Stonefist turns Gloves into Fists of Stone and Martial Master lets Skills build and retain Combo regardless of Weapon Set.",
+    playstyle: "Combo-driven unarmed Monk",
+    keyFeatures: ["Hollow Form Technique", "Runic Meridians", "Way of the Stonefist", "Martial Master"],
+    mechanics: ["Combo", "Mountain's Teachings", "Rune tattoos"],
+    buildTypes: ["Combo Striker"],
   },
 
   // ----- Sorceress -----
@@ -344,32 +339,32 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "sorceress",
     introduced: "0.1.0",
     description:
-      "A Sorceress who masters lightning and cold, chaining shocks and freezes for high-tempo elemental spellcasting and strong crowd control.",
+      "A Sorceress who masters storms and ailments. Notables let targets carry two Shocks or two Chills, grant constant Arcane Surge, trigger Elemental Storm on Spell Critical Hits and let all Hit damage contribute to Chill and Shock.",
     playstyle: "High-tempo lightning/cold spellcaster",
-    keyFeatures: ["Lightning and cold mastery", "Shock and chill", "Chain effects"],
-    mechanics: ["Shock scaling", "Spell chaining", "Ailment application"],
-    buildTypes: ["Lightning Caster", "Cold Caster", "Ailment Build"],
+    keyFeatures: ["Strike Twice", "Constant Gale", "Tempest Caller", "Shaper of Storms"],
+    mechanics: ["Shock and Chill stacking", "Arcane Surge", "Elemental Infusions"],
+    buildTypes: ["Lightning Caster", "Cold Caster"],
   },
   chronomancer: {
     title: "Chronomancer",
     baseClass: "sorceress",
     introduced: "0.1.0",
     description:
-      "A Sorceress who manipulates time, rewinding, recovering and bending cooldowns to control the pace of combat and recover from danger.",
+      "A Sorceress who bends time. Notables grant Time Snap, Temporal Rift, Inevitable Agony and Time Freeze, give Spells a chance to Echo or Repeat, Slow nearby enemies and reduce damage taken with Phased Form.",
     playstyle: "Time-manipulation control caster",
-    keyFeatures: ["Time manipulation", "Cooldown recovery", "Defensive rewinds"],
-    mechanics: ["Temporal effects", "Cooldown reduction"],
-    buildTypes: ["Control Caster", "Defensive Spellcaster"],
+    keyFeatures: ["Time Snap", "Time Freeze", "Temporal Rift", "Phased Form"],
+    mechanics: ["Sands of Time", "Echo and Repeat", "Slows"],
+    buildTypes: ["Control Caster"],
   },
   "disciple-of-varashta": {
     title: "Disciple of Varashta",
     baseClass: "sorceress",
-    introduced: "0.2.0",
+    introduced: "0.4.0",
     description:
-      "A Sorceress ascendancy added in Dawn of the Hunt with a spirit/nature-magic theme. Details remain limited in current sources; treat specifics as provisional pending the live skill list.",
-    playstyle: "Spirit/nature-themed spellcaster",
-    keyFeatures: ["Spell damage scaling", "Thematic spirit bonuses"],
-    mechanics: ["Spell scaling"],
+      "A Sorceress ascendancy added in The Last of the Druids (0.4.0) that commands three Djinn. Its notables grant skills named for Kelari, Navira and Ruzhan (Kelari's Deception, Navira's Well, Ruzhan's Fury and others), take 100% of Elemental Damage from Mana before Life and let you equip a Focus while wielding a Staff.",
+    playstyle: "Djinn-commanding caster",
+    keyFeatures: ["Barya of Kelari", "Barya of Navira", "Barya of Ruzhan", "Instruments of Power"],
+    mechanics: ["Granted skills", "Elemental Damage taken from Mana", "Time-Lost Jewel radius"],
     buildTypes: ["Spellcaster"],
   },
 
@@ -379,33 +374,33 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "huntress",
     introduced: "0.2.0",
     description:
-      "A Huntress ascendancy from Dawn of the Hunt built around spear combat, accuracy and martial prowess, rewarding precise melee and thrown-spear play.",
-    playstyle: "Spear-focused martial skirmisher",
-    keyFeatures: ["Spear combat", "Accuracy and crit", "Mobility"],
-    mechanics: ["Spear skills", "Accuracy scaling"],
-    buildTypes: ["Spear Melee", "Thrown Spear"],
+      "A Huntress ascendancy from Dawn of the Hunt built on accuracy and Open Weakness. Critical Strike converts excess Hit chance into Critical Hit chance, Penetrate adds Physical damage from Accuracy and Predatory Instinct reveals Weaknesses on Rare and Unique enemies. Azmeri Brew lets Life and Mana Flasks recover both.",
+    playstyle: "Accuracy and weakness-focused skirmisher",
+    keyFeatures: ["Critical Strike", "Penetrate", "Predatory Instinct", "Stalking Panther"],
+    mechanics: ["Accuracy", "Open Weakness", "Elemental Surge"],
+    buildTypes: ["Accuracy Crit"],
   },
   ritualist: {
     title: "Ritualist",
     baseClass: "huntress",
     introduced: "0.2.0",
     description:
-      "A Huntress ascendancy from Dawn of the Hunt with a ritual and ailment theme, leaning into damage-over-time, sacrifice mechanics and sustained spear combat.",
-    playstyle: "Ailment- and ritual-themed Huntress",
-    keyFeatures: ["Ailment scaling", "Ritual/sacrifice mechanics", "Spear combat"],
-    mechanics: ["Damage over time", "Ailment application"],
-    buildTypes: ["Ailment Spear", "DoT Build"],
+      "A Huntress ascendancy from Dawn of the Hunt. Notables add a Ring slot and a Charm slot, strengthen Rings and Amulets, grant Ritual Sacrifice, Blood Boil and Queen's Procession, and let Elemental damage contribute to Bleeding.",
+    playstyle: "Charm, ring and Bleed Huntress",
+    keyFeatures: ["Intricate Sigils", "Unfurled Finger", "As the Whispers Demand", "Corrupted Lifeforce"],
+    mechanics: ["Charms", "Bleeding", "Ring bonuses"],
+    buildTypes: ["Bleed Build"],
   },
   "spirit-walker": {
     title: "Spirit Walker",
     baseClass: "huntress",
     introduced: "0.5.0",
     description:
-      "A Huntress ascendancy added in Return of the Ancients (0.5.0) with a spirit-themed kit. Public detail is limited so far; treat specifics as provisional pending the live skill list.",
-    playstyle: "Spirit-themed Huntress (details emerging)",
-    keyFeatures: ["Spirit-themed bonuses", "Spear combat"],
-    mechanics: ["Thematic spirit mechanics"],
-    buildTypes: ["Spear Melee"],
+      "A Huntress ascendancy added in Return of the Ancients (0.5.0) built on Owl Feathers, Vivid Stags and companions. Primal Bounty and Vivid Stampede grant skills, Dodging expends Owl Feathers, Tame Beast can capture Unique Beasts and Idolatry scales Companions from Idols in your equipment.",
+    playstyle: "Companion and Spirit Beast Huntress",
+    keyFeatures: ["Primal Bounty", "Vivid Stampede", "The Natural Order", "Idolatry"],
+    mechanics: ["Owl Feathers", "Vivid Wisps", "Companions"],
+    buildTypes: ["Companion Build"],
   },
 
   // ----- Druid -----
@@ -414,22 +409,22 @@ export const ascendancies: Record<AscendancyClass, Ascendancy> = {
     baseClass: "druid",
     introduced: "0.4.0",
     description:
-      "A Druid ascendancy from The Last of the Druids leaning into shapeshifting and primal/elemental power, blending beast forms with Strength/Intelligence scaling.",
-    playstyle: "Shapeshifting primal-elemental Druid",
-    keyFeatures: ["Shapeshift forms (Bear/Wolf/Wyvern)", "Elemental and physical power", "STR/INT hybrid scaling"],
-    mechanics: ["Form transformation", "Elemental scaling"],
-    buildTypes: ["Shapeshifter", "Primal Caster"],
+      "A Druid ascendancy that runs on Rage. Notables regenerate Rage, turn it into spell damage, grant +40 Spirit per empty Charm slot, grant Apocalypse and adapt to the highest Elemental damage you take. Turning of the Seasons adds extra random-element damage and Exposure.",
+    playstyle: "Rage and adaptation Druid",
+    keyFeatures: ["Furious Wellspring", "Druidic Champion", "Bringer of the Apocalypse", "Reactive Growth"],
+    mechanics: ["Rage", "Adaptation", "Exposure"],
+    buildTypes: ["Rage Caster"],
   },
   oracle: {
     title: "Oracle",
     baseClass: "druid",
     introduced: "0.4.0",
     description:
-      "A Druid ascendancy from The Last of the Druids with a more mystic, prophetic theme. Public detail is limited; treat specifics as provisional pending the live skill list.",
-    playstyle: "Mystic shapeshifting Druid (details emerging)",
-    keyFeatures: ["Shapeshift forms", "Thematic mystic bonuses"],
-    mechanics: ["Form transformation"],
-    buildTypes: ["Shapeshifter"],
+      "A Druid ascendancy about fate and the Paths Not Taken. Converging Paths grants Moment of Vulnerability, Fateful Vision grants Align Fate, Forced Outcome makes Critical Hits inevitable and Entwined Realities lets passives near allocated Keystones be allocated unconnected. Harmony Within draws Hit damage from Mana before Life.",
+    playstyle: "Fate-bending Druid",
+    keyFeatures: ["The Unseen Path", "Align Fate", "Forced Outcome", "Entwined Realities"],
+    mechanics: ["Paths Not Taken", "Inevitable Critical Hits", "Totems"],
+    buildTypes: ["Critical Druid"],
   },
 
   // ----- Duelist (1.0.0) -----

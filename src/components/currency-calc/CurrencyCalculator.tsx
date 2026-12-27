@@ -28,7 +28,7 @@ export function CurrencyCalculator() {
           <div className="space-y-1 mb-6">
             <h3 className="text-lg font-semibold">Currency Converter</h3>
             <p className="text-sm text-muted-foreground">
-              Convert between different currency types using current market rates
+              Convert between different currency types using dated snapshot rates
             </p>
           </div>
 

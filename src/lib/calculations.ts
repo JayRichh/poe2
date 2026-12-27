@@ -23,7 +23,7 @@
  *   - All five damage types use the average of (min + max). The previous engine
  *     summed only the `*Min` rolls for elemental/chaos.
  *
- * Game version: rules checked against Path of Exile 2 1.0.0 (official patch notes
+ * Game version: rules checked against Path of Exile 2 1.0.1 (official 1.0.0 notes + 1.0.0b, 1.0.0c, 1.0.1 checked, no change to these rules; patch notes
  * https://pathofexile2.com/community/post/683 and in-game glossary text quoted by
  * https://poe2db.tw/us/Keywords). `DPSCalc` routes each damage type through its own
  * increased and more buckets, then applies enemy resistance (exposure, penetration),
@@ -32,7 +32,7 @@
  * Not modelled: Spirit, "damage as extra <type>" / conversion, accuracy, armour on the
  * DPS path, and named support gems (their 1.0 values are entered as generic "more" %).
  */
-export const FORMULA_GAME_VERSION = "1.0.0";
+export const FORMULA_GAME_VERSION = "1.0.1";
 
 export interface DamagePipelineParams {
   /** Base damage (e.g. average of a weapon's min/max roll). */
@@ -76,10 +76,10 @@ export function computeDamageDps(params: DamagePipelineParams): number {
 }
 
 /* ───────────────────────────────────────────────────────────────────────────
- * Verified PoE2 0.5.x extensions (additive — do not touch the pipeline above).
+ * Verified PoE2 1.0.x extensions (additive — do not touch the pipeline above).
  *
  * These are independent, pure functions encoding mechanics confirmed against
- * current (mid-2026, 0.5.x: 0.5.0 "Return of the Ancients", 0.5.5 "Forbidden Rites") sources:
+ * current (1.0.0 "Full Release" through 1.0.1) sources:
  *   - Damaging ailments are a SEPARATE damage-over-time channel: they do NOT
  *     crit and are NOT hits. Magnitude is a % of the inflicting hit's
  *     pre-mitigation typed damage, then scaled only by ailment-magnitude / more

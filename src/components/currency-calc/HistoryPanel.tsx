@@ -1,6 +1,6 @@
 "use client";
 
-import type { GroupedCurrency } from "~/lib/currencies/utils";
+import { type GroupedCurrency, formatAmount } from "~/lib/currencies/utils";
 import type { CurrencyResults } from "~/types/currency";
 
 import { CurrencyIcon } from "./CurrencyIcon";
@@ -55,18 +55,12 @@ export function HistoryPanel({ history, rates }: HistoryPanelProps) {
                     <div className="truncate">
                       <div className="flex items-baseline gap-1">
                         <span className="text-sm font-medium numeric">
-                          {result.amount.toLocaleString(undefined, {
-                            minimumFractionDigits: 0,
-                            maximumFractionDigits: 0,
-                          })}
+                          {formatAmount(result.amount)}
                         </span>
                         <span className="text-xs text-muted-foreground">{fromCurrency?.name}</span>
                       </div>
                       <div className="text-xs text-muted-foreground">
-                        {(result.amount * (fromCurrency?.value || 0)).toLocaleString(undefined, {
-                          minimumFractionDigits: 0,
-                          maximumFractionDigits: 0,
-                        })}
+                        {formatAmount(result.amount * (fromCurrency?.value || 0))}
                         c
                       </div>
                     </div>
@@ -79,18 +73,12 @@ export function HistoryPanel({ history, rates }: HistoryPanelProps) {
                     <div className="truncate">
                       <div className="flex items-baseline gap-1">
                         <span className="text-sm font-medium numeric text-primary">
-                          {result.convertedAmount.toLocaleString(undefined, {
-                            minimumFractionDigits: 0,
-                            maximumFractionDigits: 2,
-                          })}
+                          {formatAmount(result.convertedAmount)}
                         </span>
                         <span className="text-xs text-muted-foreground">{toCurrency?.name}</span>
                       </div>
                       <div className="text-xs text-muted-foreground">
-                        {(result.convertedAmount * (toCurrency?.value || 0)).toLocaleString(
-                          undefined,
-                          { minimumFractionDigits: 0, maximumFractionDigits: 0 }
-                        )}
+                        {formatAmount(result.convertedAmount * (toCurrency?.value || 0))}
                         c
                       </div>
                     </div>
@@ -101,10 +89,7 @@ export function HistoryPanel({ history, rates }: HistoryPanelProps) {
                 <div className="flex items-center justify-between text-xs text-muted-foreground border-t border-border/40 pt-2">
                   <div>
                     1 {fromCurrency?.name} ={" "}
-                    {result.rate.toLocaleString(undefined, {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}{" "}
+                    {formatAmount(result.rate)}{" "}
                     {toCurrency?.name}
                   </div>
                   <div>{new Date(result.timestamp).toLocaleString()}</div>

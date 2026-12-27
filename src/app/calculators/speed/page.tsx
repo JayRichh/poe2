@@ -38,7 +38,7 @@ export default function SpeedCalcPage() {
               base values and modifiers — chill and temporal slows go in as reductions.
             </Text>
             <Text variant="body-sm" color="secondary" className="text-balance">
-              Honest-tool note: this is movement / action-speed focused. PoE2 0.5.x does not publish
+              Honest-tool note: this is movement / action-speed focused. PoE2 does not publish
               authoritative per-weapon base attack speed or a global base run speed, so those are
               your inputs rather than fabricated tables. Only the stacking math is baked in.
             </Text>

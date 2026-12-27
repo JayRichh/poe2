@@ -5,12 +5,13 @@ import { Container } from "~/components/ui/Container";
 import { Text } from "~/components/ui/Text";
 
 import { DATA_VERSION } from "~/config/game-version";
+import { PRICE_SNAPSHOT } from "~/lib/currencies/utils";
 
 const faq = [
   {
     question: "Are these live market prices?",
     answer:
-      "No. The calculator uses static chaos-denominated reference ratios, not real-time market prices. Currency values shift every league, so treat the results as rough guidance.",
+      `No. The rates are one snapshot of poe.ninja prices from the ${PRICE_SNAPSHOT.league} league, taken on ${PRICE_SNAPSHOT.date}. Prices move daily, so check a live market before a large trade. Items that few people trade have no rate.`,
   },
   {
     question: "Where is my conversion history kept?",
@@ -34,12 +35,15 @@ export default function CurrencyCalcPage() {
               Approximate ratios
             </span>
             <span className="px-3 py-1 text-sm font-medium bg-background-secondary text-foreground-secondary rounded-full">
-              Data: {DATA_VERSION.currencyCalculator} · not live prices
+              Items: {DATA_VERSION.currencyCalculator} · prices: {PRICE_SNAPSHOT.date}
             </span>
           </div>
           <p className="mt-3 text-sm text-foreground-secondary/80">
-            Note: PoE2 currency values shift every league. These are static reference ratios, not
-            real-time market prices — treat them as rough guidance.
+            Prices are a snapshot of the {PRICE_SNAPSHOT.league} league from{" "}
+            <a href={PRICE_SNAPSHOT.source} className="underline" rel="noopener noreferrer" target="_blank">
+              poe.ninja
+            </a>
+            , not live. They move daily, so check a live market before a large trade.
           </p>
         </div>
 
@@ -53,8 +57,8 @@ export default function CurrencyCalcPage() {
           <div className="max-w-7xl mx-auto text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Currency Reference</h2>
             <p className="text-lg text-muted-foreground">
-              Comprehensive list of all Path of Exile 2 currencies, their values, and usage
-              information. Hover over items to see detailed usage instructions.
+              Path of Exile 2 currency items and what they do. A chaos value is shown where the
+              snapshot has a reliable price.
             </p>
           </div>
           <CurrencyGrid />

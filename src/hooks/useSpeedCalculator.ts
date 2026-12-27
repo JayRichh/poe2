@@ -17,7 +17,7 @@ const nextId = () => `mod-${Date.now().toString(36)}-${idSeq++}`;
 /**
  * Default modifiers are illustrative COMMON SOURCES (boots %, a skill bonus, a
  * chill as a reduction) — labels and magnitudes are fully user-editable. They
- * are NOT claimed as authoritative 0.5.x base numbers; the reference doc does
+ * are NOT claimed as authoritative base numbers; the reference doc does
  * not publish those, so the user supplies their own values.
  */
 const DEFAULT_STATE: SpeedCalculatorState = {

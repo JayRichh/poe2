@@ -2534,7 +2534,7 @@
         },
         {
           "name": "Beetle Swarm",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/bufficons/beetlebite.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/BuffIcons/Beetlebite.webp",
           "url": "/us/Beetle_Swarm",
           "category": "Skill Gems Summary /570",
           "modifiers": [],
@@ -3974,7 +3974,7 @@
         },
         {
           "name": "Batwing Brume",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/bufficons/belmundsbane.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/BuffIcons/BelmundsBane.webp",
           "url": "/us/Batwing_Brume",
           "category": "Skill Gems Summary /570",
           "modifiers": [],
@@ -6431,7 +6431,7 @@
         },
         {
           "name": "Scattered Fragments",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/support/scatteredfragmentssupport.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ScatteredFragmentsSupport.webp",
           "url": "/us/Scattered_Fragments",
           "category": "Support Gems List /643",
           "modifiers": [],
@@ -6439,7 +6439,7 @@
         },
         {
           "name": "Toxic Residue",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/skillicons/support/toxicresiduesupport.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/SkillIcons/Support/ToxicResidueSupport.webp",
           "url": "/us/Toxic_Residue",
           "category": "Support Gems List /643",
           "modifiers": [],
@@ -11394,7 +11394,7 @@
           },
           "grantedSkill": {
             "name": "Batwing Brume",
-            "icon": "https://cdn.poe2db.tw/image/art/2dart/bufficons/belmundsbane.webp",
+            "icon": "https://cdn.poe2db.tw/image/Art/2DArt/BuffIcons/BelmundsBane.webp",
             "url": "/us/Batwing_Brume"
           },
           "modifiers": [
@@ -18286,7 +18286,7 @@
         },
         {
           "name": "Goldshaper",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/onehandweapons/onehandmaces/uniques/goldshaper.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Uniques/Goldshaper.webp",
           "url": "/us/Goldshaper",
           "category": "One Hand Maces Unique /12",
           "requirements": {
@@ -36781,7 +36781,7 @@
         },
         {
           "name": "Gatecrasher",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/weapons/twohandweapons/crossbows/uniques/impactcrossbow.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Weapons/TwoHandWeapons/Crossbows/Uniques/ImpactCrossbow.webp",
           "url": "/us/Gatecrasher",
           "category": "Crossbows Unique /8",
           "requirements": {
@@ -38755,7 +38755,7 @@
         },
         {
           "name": "Zalatl's Ire",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/offhand/talismans/uniques/vaalwolftalisman.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Offhand/Talismans/Uniques/VaalWolfTalisman.webp",
           "url": "/us/Zalatls_Ire",
           "category": "Talismans Unique /7",
           "requirements": {
@@ -52978,7 +52978,7 @@
           },
           "grantedSkill": {
             "name": "Beetle Swarm",
-            "icon": "https://cdn.poe2db.tw/image/art/2dart/bufficons/beetlebite.webp",
+            "icon": "https://cdn.poe2db.tw/image/Art/2DArt/BuffIcons/Beetlebite.webp",
             "url": "/us/Beetle_Swarm"
           },
           "modifiers": [
@@ -65094,7 +65094,7 @@
         },
         {
           "name": "Enriched Crimson Amulet",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/amulets/rogueexileamulet1.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/RogueExileAmulet1.webp",
           "url": "/us/Enriched_Crimson_Amulet",
           "category": "Amulets Item /28",
           "requirements": {
@@ -65105,7 +65105,7 @@
         },
         {
           "name": "Enriched Bloodstone Amulet",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/amulets/rogueexileamulet2.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Amulets/RogueExileAmulet2.webp",
           "url": "/us/Enriched_Bloodstone_Amulet",
           "category": "Amulets Item /28",
           "requirements": {
@@ -73836,7 +73836,7 @@
         },
         {
           "name": "Bloodbound Essence",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/bloodboundessence.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/BloodboundEssence.webp",
           "url": "/us/Bloodbound_Essence",
           "category": "Stackable Currency Item /164",
           "modifiers": [
@@ -74952,7 +74952,7 @@
         },
         {
           "name": "Sanguar Resin",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/sanguarresin.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/ConquerorsofWraeclast/SanguarResin.webp",
           "url": "/us/Sanguar_Resin",
           "category": "Stackable Currency Item /164",
           "modifiers": [
@@ -74992,7 +74992,7 @@
         },
         {
           "name": "Sanguar Thread",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/sanguarthread.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/ConquerorsofWraeclast/SanguarThread.webp",
           "url": "/us/Sanguar_Thread",
           "category": "Stackable Currency Item /164",
           "modifiers": [
@@ -75777,7 +75777,7 @@
         },
         {
           "name": "Essence of the Sanguar",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/sanguaressence.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SanguarEssence.webp",
           "url": "/us/Essence_of_the_Sanguar",
           "category": "Essence /97",
           "modifiers": [
@@ -76088,7 +76088,7 @@
         },
         {
           "name": "Sanguar Oil",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/currency/conquerorsofwraeclast/sanguaroil.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/ConquerorsofWraeclast/SanguarOil.webp",
           "url": "/us/Sanguar_Oil",
           "category": "Oil Item /1",
           "modifiers": [
@@ -77427,7 +77427,7 @@
         },
         {
           "name": "Essence of the Sanguar",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/sanguaressence.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SanguarEssence.webp",
           "url": "/us/Essence_of_the_Sanguar",
           "category": "Essence /97",
           "modifiers": [
@@ -77438,7 +77438,7 @@
         },
         {
           "name": "Bloodbound Essence",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/currency/essence/bloodboundessence.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/BloodboundEssence.webp",
           "url": "/us/Bloodbound_Essence",
           "category": "Essence /97",
           "modifiers": [
@@ -78821,7 +78821,7 @@
         },
         {
           "name": "Kraken's Cove Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/shipwreckhideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ShipwreckHideout.webp",
           "url": "/us/Krakens_Cove_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78829,7 +78829,7 @@
         },
         {
           "name": "Farmlands Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/farmlandshideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/FarmlandsHideout.webp",
           "url": "/us/Farmlands_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78837,7 +78837,7 @@
         },
         {
           "name": "Prison Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/prisonhideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/PrisonHideout.webp",
           "url": "/us/Prison_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78853,7 +78853,7 @@
         },
         {
           "name": "ExileCon 2023 Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/exilecon23hideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/Exilecon23Hideout.webp",
           "url": "/us/ExileCon_2023_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78861,7 +78861,7 @@
         },
         {
           "name": "Black Cathedral Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/kulemakbossarenahideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/KulemakBossArenaHideout.webp",
           "url": "/us/Black_Cathedral_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78877,7 +78877,7 @@
         },
         {
           "name": "Arcane Isle Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/arcaneislehideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ArcaneIsleHideout.webp",
           "url": "/us/Arcane_Isle_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78885,7 +78885,7 @@
         },
         {
           "name": "Sacrificial Apex Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/sacrificehideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/SacrificeHideout.webp",
           "url": "/us/Sacrificial_Apex_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78893,7 +78893,7 @@
         },
         {
           "name": "Overgrown Apex Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/verdanthideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/VerdantHideout.webp",
           "url": "/us/Overgrown_Apex_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78901,7 +78901,7 @@
         },
         {
           "name": "Civic Square Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/plainhideouturban.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/PlainHideoutUrban.webp",
           "url": "/us/Civic_Square_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78909,7 +78909,7 @@
         },
         {
           "name": "Alpine Plateau Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/plainhideoutice.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/PlainHideoutIce.webp",
           "url": "/us/Alpine_Plateau_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78917,7 +78917,7 @@
         },
         {
           "name": "Vastiri Plains Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/plainhideoutdesert.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/PlainHideoutDesert.webp",
           "url": "/us/Vastiri_Plains_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78925,7 +78925,7 @@
         },
         {
           "name": "Mausoleum Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/plainhideoutcrypt.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/PlainHideoutCrypt.webp",
           "url": "/us/Mausoleum_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78933,7 +78933,7 @@
         },
         {
           "name": "Red Queen's Chambers Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/atzirisarenahideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/AtzirisArenaHideout.webp",
           "url": "/us/Red_Queens_Chambers_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78949,7 +78949,7 @@
         },
         {
           "name": "Titan Apex Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/titanapexhideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/TitanApexHideout.webp",
           "url": "/us/Titan_Apex_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78957,7 +78957,7 @@
         },
         {
           "name": "Jungle Clearing Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/blankjunglehideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankJungleHideout.webp",
           "url": "/us/Jungle_Clearing_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78965,7 +78965,7 @@
         },
         {
           "name": "Volcanic Cave Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/blankvolcaniccavehideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/BlankVolcanicCaveHideout.webp",
           "url": "/us/Volcanic_Cave_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78973,7 +78973,7 @@
         },
         {
           "name": "Bloodreaver Manor Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/vampireinterludehideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/VampireInterludeHideout.webp",
           "url": "/us/Bloodreaver_Manor_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78981,7 +78981,7 @@
         },
         {
           "name": "Saints End Monastery Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/remidushideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/RemidusHideout.webp",
           "url": "/us/Saints_End_Monastery_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78989,7 +78989,7 @@
         },
         {
           "name": "Frozen Lake Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/frozenlakehideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/FrozenLakeHideout.webp",
           "url": "/us/Frozen_Lake_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -78997,7 +78997,7 @@
         },
         {
           "name": "Wildfire Clearing Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/firehideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/FireHideout.webp",
           "url": "/us/Wildfire_Clearing_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -79005,7 +79005,7 @@
         },
         {
           "name": "The Sovereign Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/shiphideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/ShipHideout.webp",
           "url": "/us/The_Sovereign_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -79013,7 +79013,7 @@
         },
         {
           "name": "Labyrinth Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/ashlabyrinthhideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/AshLabyrinthHideout.webp",
           "url": "/us/Labyrinth_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -79021,7 +79021,7 @@
         },
         {
           "name": "Estate Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/estatehideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/EstateHideout.webp",
           "url": "/us/Estate_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -79053,7 +79053,7 @@
         },
         {
           "name": "Apex of Divinity Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/templeofchaoshideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/TempleOfChaosHideout.webp",
           "url": "/us/Apex_of_Divinity_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -79061,7 +79061,7 @@
         },
         {
           "name": "The Fractured Church Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/orianasdreamhideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/OrianasDreamHideout.webp",
           "url": "/us/The_Fractured_Church_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -79069,7 +79069,7 @@
         },
         {
           "name": "Exilecon 2026 Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/exilecon2026hideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/Exilecon2026Hideout.webp",
           "url": "/us/Exilecon_2026_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -79077,7 +79077,7 @@
         },
         {
           "name": "Edge of Corruption Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/membranehideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/MembraneHideout.webp",
           "url": "/us/Edge_of_Corruption_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -79085,7 +79085,7 @@
         },
         {
           "name": "Colossal Viper's Den Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/giantsnakehideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/GiantSnakeHideout.webp",
           "url": "/us/Colossal_Vipers_Den_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -79093,7 +79093,7 @@
         },
         {
           "name": "Colossal Bird's Nest Hideout",
-          "icon": "https://cdn.poe2db.tw/image/art/2dart/uiimages/ingame/hideout/hideoutimages/giantbirdhideout.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DArt/UIImages/InGame/Hideout/HideoutImages/GiantBirdHideout.webp",
           "url": "/us/Colossal_Birds_Nest_Hideout",
           "category": "Hideouts /50",
           "modifiers": [],
@@ -85012,7 +85012,7 @@
         },
         {
           "name": "Garden Archway",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenarchway.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenArchway.webp",
           "url": "/us/Garden_Archway",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85020,7 +85020,7 @@
         },
         {
           "name": "Garden Bed Rectangle",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenbedrectangle.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenBedRectangle.webp",
           "url": "/us/Garden_Bed_Rectangle",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85028,7 +85028,7 @@
         },
         {
           "name": "Garden Bed Square",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenbedsquare.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenBedSquare.webp",
           "url": "/us/Garden_Bed_Square",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85036,7 +85036,7 @@
         },
         {
           "name": "Garden Bench",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenbench.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenBench.webp",
           "url": "/us/Garden_Bench",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85044,7 +85044,7 @@
         },
         {
           "name": "Garden Bench Broken",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenbenchbroken.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenBenchBroken.webp",
           "url": "/us/Garden_Bench_Broken",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85052,7 +85052,7 @@
         },
         {
           "name": "Garden Bench Curved",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenbenchcurved.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenBenchCurved.webp",
           "url": "/us/Garden_Bench_Curved",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85060,7 +85060,7 @@
         },
         {
           "name": "Garden Chair",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenchair.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenChair.webp",
           "url": "/us/Garden_Chair",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85068,7 +85068,7 @@
         },
         {
           "name": "Garden Chair Broken",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenchairbroken.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenChairBroken.webp",
           "url": "/us/Garden_Chair_Broken",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85076,7 +85076,7 @@
         },
         {
           "name": "Garden Colonnade Corner",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardencolonnadecorner.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenColonnadeCorner.webp",
           "url": "/us/Garden_Colonnade_Corner",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85084,7 +85084,7 @@
         },
         {
           "name": "Garden Colonnade Small",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardencolonnadesmall.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenColonnadeSmall.webp",
           "url": "/us/Garden_Colonnade_Small",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85092,7 +85092,7 @@
         },
         {
           "name": "Garden Colonnade Straight",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardencolonnadestright.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenColonnadeStright.webp",
           "url": "/us/Garden_Colonnade_Straight",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85100,7 +85100,7 @@
         },
         {
           "name": "Garden Dirt Pile",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardendirtpile.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenDirtPile.webp",
           "url": "/us/Garden_Dirt_Pile",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85108,7 +85108,7 @@
         },
         {
           "name": "Garden Door",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardendoor.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenDoor.webp",
           "url": "/us/Garden_Door",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85116,7 +85116,7 @@
         },
         {
           "name": "Garden Fern",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenfern.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenFern.webp",
           "url": "/us/Garden_Fern",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85124,7 +85124,7 @@
         },
         {
           "name": "Garden Gazebo",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardengazebo.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenGazebo.webp",
           "url": "/us/Garden_Gazebo",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85132,7 +85132,7 @@
         },
         {
           "name": "Garden Hedge Bush",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenhedgebush.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenHedgeBush.webp",
           "url": "/us/Garden_Hedge_Bush",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85140,7 +85140,7 @@
         },
         {
           "name": "Garden Hedge Corner",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenhedgecorner.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenHedgeCorner.webp",
           "url": "/us/Garden_Hedge_Corner",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85148,7 +85148,7 @@
         },
         {
           "name": "Garden Hedge Straight",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenhedgestright.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenHedgeStright.webp",
           "url": "/us/Garden_Hedge_Straight",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85156,7 +85156,7 @@
         },
         {
           "name": "Garden Ivy",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenivy.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenIvy.webp",
           "url": "/us/Garden_Ivy",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85164,7 +85164,7 @@
         },
         {
           "name": "Garden Monument",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenmonument.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenMonument.webp",
           "url": "/us/Garden_Monument",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85172,7 +85172,7 @@
         },
         {
           "name": "Garden Oxidised Scatter",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenoxidisedscatter.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenOxidisedScatter.webp",
           "url": "/us/Garden_Oxidised_Scatter",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85180,7 +85180,7 @@
         },
         {
           "name": "Garden Pillar",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenpillar.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenPillar.webp",
           "url": "/us/Garden_Pillar",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85188,7 +85188,7 @@
         },
         {
           "name": "Garden Planter Circular",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenplantercircular.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenPlanterCircular.webp",
           "url": "/us/Garden_Planter_Circular",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85196,7 +85196,7 @@
         },
         {
           "name": "Garden Planters",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenplanters.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenPlanters.webp",
           "url": "/us/Garden_Planters",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85204,7 +85204,7 @@
         },
         {
           "name": "Garden Planters Empty",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenplantersempty.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenPlantersEmpty.webp",
           "url": "/us/Garden_Planters_Empty",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85212,7 +85212,7 @@
         },
         {
           "name": "Garden Plant Pots",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenplantpots.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenPlantPots.webp",
           "url": "/us/Garden_Plant_Pots",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85220,7 +85220,7 @@
         },
         {
           "name": "Garden Round Table",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenroundtable.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenRoundTable.webp",
           "url": "/us/Garden_Round_Table",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85228,7 +85228,7 @@
         },
         {
           "name": "Garden Shrub",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardenshrub.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenShrub.webp",
           "url": "/us/Garden_Shrub",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85236,7 +85236,7 @@
         },
         {
           "name": "Garden Table",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardentable.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenTable.webp",
           "url": "/us/Garden_Table",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85244,7 +85244,7 @@
         },
         {
           "name": "Garden Table Broken",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardentablebroken.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenTableBroken.webp",
           "url": "/us/Garden_Table_Broken",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85252,7 +85252,7 @@
         },
         {
           "name": "Garden Tree Scatter",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardentreescatter.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenTreeScatter.webp",
           "url": "/us/Garden_Tree_Scatter",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85260,7 +85260,7 @@
         },
         {
           "name": "Garden Trellis Arch",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardentrellisarch.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenTrellisArch.webp",
           "url": "/us/Garden_Trellis_Arch",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85268,7 +85268,7 @@
         },
         {
           "name": "Garden Trellis Connection",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardentrellisconnection.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenTrellisConnection.webp",
           "url": "/us/Garden_Trellis_Connection",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85276,7 +85276,7 @@
         },
         {
           "name": "Garden Trellis Corner",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardentrelliscorner.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenTrellisCorner.webp",
           "url": "/us/Garden_Trellis_Corner",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85284,7 +85284,7 @@
         },
         {
           "name": "Garden Trellis Debris",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardentrellisdebris.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenTrellisDebris.webp",
           "url": "/us/Garden_Trellis_Debris",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85292,7 +85292,7 @@
         },
         {
           "name": "Garden Trellis Door",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardentrellisdoor.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenTrellisDoor.webp",
           "url": "/us/Garden_Trellis_Door",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85300,7 +85300,7 @@
         },
         {
           "name": "Garden Trellis Straight",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/gardentrellisstraight.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/GardenTrellisStraight.webp",
           "url": "/us/Garden_Trellis_Straight",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85308,7 +85308,7 @@
         },
         {
           "name": "Hornbeam Tree Autumn",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/hornbeamtreeautumn.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/HornbeamTreeAutumn.webp",
           "url": "/us/Hornbeam_Tree_Autumn",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85316,7 +85316,7 @@
         },
         {
           "name": "Hornbeam Tree Late Summer",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/hornbeamtreelatesummer.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/HornbeamTreeLateSummer.webp",
           "url": "/us/Hornbeam_Tree_Late_Summer",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85324,7 +85324,7 @@
         },
         {
           "name": "Hornbeam Tree Summer",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/hornbeamtreesummer.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/HornbeamTreeSummer.webp",
           "url": "/us/Hornbeam_Tree_Summer",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85332,7 +85332,7 @@
         },
         {
           "name": "Bell",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/bell.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/Bell.webp",
           "url": "/us/Bell",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85340,7 +85340,7 @@
         },
         {
           "name": "Bell Tower",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/belltower.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/BellTower.webp",
           "url": "/us/Bell_Tower",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85348,7 +85348,7 @@
         },
         {
           "name": "Bird Cage",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/birdcage.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/BirdCage.webp",
           "url": "/us/Bird_Cage",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85356,7 +85356,7 @@
         },
         {
           "name": "Bird Cage Broken",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/birdcagebroken.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/BirdCageBroken.webp",
           "url": "/us/Bird_Cage_Broken",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85364,7 +85364,7 @@
         },
         {
           "name": "Bird Cage Cluster",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/birdcagecluster.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/BirdCageCluster.webp",
           "url": "/us/Bird_Cage_Cluster",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85372,7 +85372,7 @@
         },
         {
           "name": "Bird Feeder",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/birdfeeder.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/BirdFeeder.webp",
           "url": "/us/Bird_Feeder",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85380,7 +85380,7 @@
         },
         {
           "name": "Dovecote",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/dovecote.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/Dovecote.webp",
           "url": "/us/Dovecote",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85388,7 +85388,7 @@
         },
         {
           "name": "High Tea Table Round",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/highteatableround.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/HighTeaTableRound.webp",
           "url": "/us/High_Tea_Table_Round",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85396,7 +85396,7 @@
         },
         {
           "name": "High Tea Table Square",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/highteatablesquare.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/HighTeaTableSquare.webp",
           "url": "/us/High_Tea_Table_Square",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85404,7 +85404,7 @@
         },
         {
           "name": "Leaf Scatter",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/leafscatter.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/LeafScatter.webp",
           "url": "/us/Leaf_Scatter",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85412,7 +85412,7 @@
         },
         {
           "name": "Messenger Desk",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/messengerdesk.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/MessengerDesk.webp",
           "url": "/us/Messenger_Desk",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85420,7 +85420,7 @@
         },
         {
           "name": "Nesting Towers",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/nestingtowers.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/NestingTowers.webp",
           "url": "/us/Nesting_Towers",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85428,7 +85428,7 @@
         },
         {
           "name": "Pot Plant Cluster",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/potplantcluster.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/PotPlantCluster.webp",
           "url": "/us/Pot_Plant_Cluster",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85436,7 +85436,7 @@
         },
         {
           "name": "Rooftop Construction Cluster",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/rooftopconstructioncluster.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/RooftopConstructionCluster.webp",
           "url": "/us/Rooftop_Construction_Cluster",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85444,7 +85444,7 @@
         },
         {
           "name": "Rooftop Construction Materials",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/rooftopconstructionmaterials.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/RooftopConstructionMaterials.webp",
           "url": "/us/Rooftop_Construction_Materials",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85452,7 +85452,7 @@
         },
         {
           "name": "Rooftop Ladder",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/rooftopladder.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/RooftopLadder.webp",
           "url": "/us/Rooftop_Ladder",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -85460,7 +85460,7 @@
         },
         {
           "name": "Rooftop Scaffolding",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/hideout/rooftopscaffolding.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Hideout/RooftopScaffolding.webp",
           "url": "/us/Rooftop_Scaffolding",
           "category": "Hideout Doodads /703",
           "modifiers": [],
@@ -89551,7 +89551,7 @@
         },
         {
           "name": "Bat Idol",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/currency/tormentedspiritsocketables/idolofbat.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/TormentedSpiritSocketables/IdolofBat.webp",
           "url": "/us/Bat_Idol",
           "category": "Augment Item /319",
           "requirements": {
@@ -92669,7 +92669,7 @@
         },
         {
           "name": "Anoint in Blood",
-          "icon": "https://cdn.poe2db.tw/image/art/2ditems/currency/precursortablets/precursortabletvampireunique1.webp",
+          "icon": "https://cdn.poe2db.tw/image/Art/2DItems/Currency/PrecursorTablets/PrecursorTabletVampireUnique1.webp",
           "url": "/us/Anoint_in_Blood",
           "category": "Tablet Unique /10",
           "modifiers": [

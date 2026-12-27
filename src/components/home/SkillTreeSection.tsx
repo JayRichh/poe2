@@ -20,19 +20,19 @@ const features: Feature[] = [
   {
     title: "Visual Pathfinding",
     description:
-      "Intuitive node connections with real-time path visualization and optimization suggestions",
+      "See the connections between nodes and the path to the one you pick",
   },
   {
     title: "Stat Tracking",
-    description: "Comprehensive real-time calculations of all character attributes and modifiers",
+    description: "Running totals of the stats your allocated nodes grant",
   },
   {
     title: "Build Sharing",
-    description: "Generate and share your builds instantly with unique, permanent URLs",
+    description: "Share your tree with a link that holds your allocated nodes",
   },
   {
     title: "Progress Planning",
-    description: "Map out your character's development with level-by-level progression tracking",
+    description: "Plan your allocations before you spend points in game",
   },
 ] as const;
 

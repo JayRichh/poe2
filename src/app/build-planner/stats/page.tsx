@@ -34,7 +34,7 @@ const STAT_GROUPS = [
       { name: "Physical DPS", value: 0, bonus: 0 },
       { name: "Elemental DPS", value: 0, bonus: 0 },
       { name: "Critical Strike Chance", value: 0, bonus: 0 },
-      { name: "Critical Strike Multiplier", value: 0, bonus: 0 },
+      { name: "Critical Damage Bonus", value: 0, bonus: 0 },
       { name: "Attack Speed", value: 0, bonus: 0 },
       { name: "Cast Speed", value: 0, bonus: 0 },
     ],
